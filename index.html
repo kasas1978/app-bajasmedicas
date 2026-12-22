@@ -219,11 +219,17 @@
 <li><b>Rellena el parte de solicitud completo:</b> tus datos, unidad, si es enfermedad común o por el servicio, duración prevista, si hay hospital, operación, radioterapia, quimioterapia o embarazo, y domicilio y teléfono donde estarás. Si es por el servicio, <b>pide en ese parte</b> que se declare así. <small>Instr. 1/2013, 3.º.3 y 5.º.2</small></li>
 <li><b>Entrégalo</b> con el informe médico, como máximo <b>3 días</b> después de la fecha del informe. Vale <b>cualquier medio disponible</b> que proteja tus datos médicos: en mano, en sobre cerrado, o por email si tu unidad lo admite. <small>Instr. 1/2013, 4.º.3</small></li>
 <li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
-<li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú. <small>Instr. 1/2013, 4.º.6</small></li>
-<li><b>Entrega el parte de alta</b> como máximo al <b>día siguiente</b> de su fecha. Para el alta, la norma solo habla de sobre cerrado: pregunta en tu unidad si te lo admiten por email. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
+<li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú o alguien por ti. <small>Instr. 1/2013, 4.º.6</small></li>
+<li><b>Entrega el parte de alta</b> como máximo al <b>día siguiente</b> de su fecha. La norma habla de sobre cerrado, pero hay unidades que también lo admiten por email. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
 </ol>
 <h3>¿Puedo mandarla por email?</h3>
-<p>La norma no nombra el email, pero admite <b>cualquier medio disponible</b> si se protegen tus datos médicos. Si tu unidad lo acepta, pide a qué dirección enviarlo. Solo deben poder verlo tu jefe, quien gestiona la baja y el servicio médico. Guarda el correo enviado y pide que te confirmen que lo han recibido.</p>
+<p>En la práctica, hay unidades que admiten por email los tres partes. <b>Pregunta en la tuya</b>, porque la norma no nombra el email:</p>
+<ul>
+<li><b>Baja:</b> vale cualquier medio disponible si se protegen tus datos médicos.</li>
+<li><b>Confirmación:</b> no dice por qué medio se envía.</li>
+<li><b>Alta:</b> solo habla de sobre cerrado.</li>
+</ul>
+<p>Si tu unidad lo acepta, pide a qué dirección enviarlo. Solo deben poder verlo tu jefe, quien gestiona la baja y el servicio médico. Guarda el correo enviado y pide que te confirmen que lo han recibido.</p>
 <h3>¿Desde cuándo cuenta?</h3>
 <p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino. Si estás pendiente de destino, desde la fecha del informe médico.</p>
 <h3>Si faltas pocos días sin parte de baja</h3>
@@ -471,7 +477,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='2.1';$('#ver').textContent=VERSION;
+const VERSION='2.2';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());

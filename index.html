@@ -217,11 +217,13 @@
 <ol class="pasos">
 <li><b>Avisa a tu unidad</b> al empezar la jornada y, como máximo, en <b>24 horas</b>. Puede hacerlo otra persona por ti. <small>Instr. 1/2013, 2.º.1.c</small></li>
 <li><b>Rellena el parte de solicitud completo:</b> tus datos, unidad, si es enfermedad común o por el servicio, duración prevista, si hay hospital, operación, radioterapia, quimioterapia o embarazo, y domicilio y teléfono donde estarás. Si es por el servicio, <b>pide en ese parte</b> que se declare así. <small>Instr. 1/2013, 3.º.3 y 5.º.2</small></li>
-<li><b>Entrégalo</b> con el informe médico, en <b>sobre cerrado</b>, como máximo <b>3 días</b> después de la fecha del informe. <small>Instr. 1/2013, 4.º.3</small></li>
+<li><b>Entrégalo</b> con el informe médico, como máximo <b>3 días</b> después de la fecha del informe. Vale <b>cualquier medio disponible</b> que proteja tus datos médicos: en mano, en sobre cerrado, o por email si tu unidad lo admite. <small>Instr. 1/2013, 4.º.3</small></li>
 <li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
 <li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú. <small>Instr. 1/2013, 4.º.6</small></li>
-<li><b>Entrega el parte de alta</b>, en sobre cerrado, como máximo al <b>día siguiente</b> de su fecha. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
+<li><b>Entrega el parte de alta</b> como máximo al <b>día siguiente</b> de su fecha. Para el alta, la norma solo habla de sobre cerrado: pregunta en tu unidad si te lo admiten por email. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
 </ol>
+<h3>¿Puedo mandarla por email?</h3>
+<p>La norma no nombra el email, pero admite <b>cualquier medio disponible</b> si se protegen tus datos médicos. Si tu unidad lo acepta, pide a qué dirección enviarlo. Solo deben poder verlo tu jefe, quien gestiona la baja y el servicio médico. Guarda el correo enviado y pide que te confirmen que lo han recibido.</p>
 <h3>¿Desde cuándo cuenta?</h3>
 <p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino. Si estás pendiente de destino, desde la fecha del informe médico.</p>
 <h3>Si faltas pocos días sin parte de baja</h3>
@@ -469,7 +471,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='2.0';$('#ver').textContent=VERSION;
+const VERSION='2.1';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -725,7 +727,7 @@ $('#back').onclick=()=>{if(history.state>0)history.back();else{history.replaceSt
 /* ---- Buscador ---- */
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const VAC=new Set('a al con cual cuando cuanto cuantos cuanta como de del donde el en es esta estoy hay la las lo los me mi mis no o para por puedo pueden que quien se si sin son su tengo un una y yo'.split(' '));
-const SIN={dinero:'cobr sueldo',nomina:'cobr sueldo',salario:'sueldo cobr',paga:'cobr sueldo pension',cobro:'cobr sueldo',viaje:'territorio',viajar:'territorio',vacaciones:'territorio',salir:'territorio',casa:'domicilio',
+const SIN={email:'email',correo:'email',mail:'email',enviar:'email entrega',mandar:'email entrega',dinero:'cobr sueldo',nomina:'cobr sueldo',salario:'sueldo cobr',paga:'cobr sueldo pension',cobro:'cobr sueldo',viaje:'territorio',viajar:'territorio',vacaciones:'territorio',salir:'territorio',casa:'domicilio',
   accidente:'accidente acto servicio',recurrir:'recurso recurr',reclamar:'recurso reclam',rechazar:'deneg',rechazada:'deneg',negar:'deneg',castigo:'cumples',sancion:'cumples',arresto:'cumples',multa:'cumples',tribunal:'pericial juntas tribunal',
   junta:'junta pericial',tropa:'tropa temporal',maper:'maper disponible',embarazada:'embaraz',trabajar:'trabaj actividad',jubilacion:'retiro pension',inss:'inss seguridad',psicologo:'medic',medico:'medic',vacante:'vacante destino',traslado:'destino vacante',justificante:'justific parte',papeles:'parte',plazos:'plazo dias meses',invalidez:'invalidez incapac inutilidad',retirar:'retiro',volver:'alta destino'};
 const raiz=w=>w.length>5?w.slice(0,Math.max(5,w.length-2)):w.replace(/s$/,'');

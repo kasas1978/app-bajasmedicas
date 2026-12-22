@@ -105,8 +105,13 @@
     <div id="f-exp" class="fs" hidden><label for="d-exp">Inicio del expediente</label><input type="date" id="d-exp"></div>
     <div id="f-res" class="fs" hidden>
       <p class="q">Resultado</p>
-      <div class="btns col" data-k="res"><button type="button" data-v="apto">APTO</button><button type="button" data-v="lim">ÚTIL CON LIMITACIONES</button><button type="button" data-v="ret">RETIRO</button></div>
-      <label for="d-not" id="l-not">Fecha de notificación de la resolución</label><input type="date" id="d-not">
+      <div class="btns col" data-k="res"><button type="button" data-v="apto">APTO</button><button type="button" data-v="lim">ÚTIL CON LIMITACIONES</button><button type="button" data-v="ret">RETIRO</button><button type="button" data-v="nores" id="b-nores" hidden>COMPROMISO RESUELTO, SIN RETIRO</button></div>
+      <div id="f-bod" hidden><label for="d-bod">Fecha de publicación en el BOD</label><input type="date" id="d-bod"></div>
+      <div id="f-not" hidden><label for="d-not">Fecha en que se declaró tu retiro</label><input type="date" id="d-not"></div>
+    </div>
+    <div id="f-ing" hidden>
+      <p class="q">¿Cuándo ingresaste en las FAS?</p>
+      <div class="btns" data-k="ing"><button type="button" data-v="pre">ANTES DE 2011</button><button type="button" data-v="post">DESDE 2011</button></div>
     </div>
   </section>
   <section class="card pad" id="out" hidden><div id="outb"></div></section>
@@ -128,6 +133,7 @@
       <label for="p-ret">Fecha de retiro (o la prevista)</label><input type="date" id="p-ret">
       <label for="p-edad">Edad de retiro forzoso</label><input type="number" inputmode="numeric" id="p-edad" min="50" max="70" placeholder="65">
       <p class="q">Años completos de servicio en cada grupo, del primero al último</p>
+      <p class="note">Los meses que sobren en un grupo se suman al siguiente.</p>
       <div id="p-tr"></div>
       <button type="button" class="add" id="p-add">+ AÑADIR OTRO GRUPO</button>
       <p class="note">A1: de teniente a general · A2: de sargento a suboficial mayor, y alférez · C1: tropa permanente · C2: tropa temporal (Ley 17/1999, art. 152.2).</p>
@@ -136,6 +142,39 @@
   </section>
 
   <h2 class="more">Para saber más</h2>
+
+  <details class="card" id="tramite">
+    <summary>¿Cómo se tramita la baja y quién decide?</summary>
+    <div class="body">
+      <h3>Pasos</h3>
+      <ul>
+        <li><b>Avisa a tu unidad</b> al empezar la jornada y, como máximo, en <b>24 horas</b>. Puede hacerlo otra persona por ti.</li>
+        <li><b>Entrega el parte de solicitud</b> con el informe médico, en <b>sobre cerrado</b>, como máximo <b>3 días</b> después de la fecha del informe.</li>
+        <li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
+        <li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú.</li>
+        <li><b>Entrega el parte de alta</b>, en sobre cerrado, como máximo al día siguiente de su fecha.</li>
+      </ul>
+      <p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino.</p>
+      <h3>¿Quién la concede?</h3>
+      <p>El <b>jefe de tu unidad (UCO)</b>, con un informe previo de la <b>Sanidad Militar</b> que es obligatorio y vinculante: no puede decidir en contra de él.</p>
+      <p>Si se prevé que dure <b>menos de 1 mes</b>, puede bastar el informe de tu médico del ISFAS.</p>
+      <h3>¿Me la pueden denegar?</h3>
+      <p>Sí, si el informe de la Sanidad Militar no la apoya. En las bajas de menos de 1 mes, tu jefe puede pedir a la Sanidad Militar que verifique el informe de tu médico, con una decisión motivada que te tiene que comunicar. <b>Si no coinciden, manda el de la Sanidad Militar.</b></p>
+      <h3>¿Me pueden dar el alta sin pedirla?</h3>
+      <p>Sí. Tu jefe puede acordarla, con resolución motivada, si lo solicita la Sanidad Militar o si no presentas el parte de confirmación después de que te lo reclamen.</p>
+      <h3>Si la baja es por el servicio</h3>
+      <p>Pídelo en el parte de solicitud. La Sanidad Militar verifica siempre el informe y se abre un expediente para averiguar la causa. Tu jefe resuelve en <b>10 días</b> como máximo desde que recibe el parte. Si va a decir que no es por el servicio, antes tiene que darte audiencia.</p>
+      <h3>Si no estás de acuerdo</h3>
+      <p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación.</p>
+      <h3>Mientras estás de baja</h3>
+      <ul>
+        <li>Resides en tu domicilio habitual autorizado. Para estar en otro sitio necesitas autorización expresa de tu jefe.</li>
+        <li>No puedes hacer actividad profesional.</li>
+        <li>Solo pueden ver tu parte tu jefe, quien gestiona la baja y el servicio médico de la unidad.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo</p>
+    </div>
+  </details>
 
   <details class="card">
     <summary>¿Cuánto cobro de baja?</summary>
@@ -147,8 +186,7 @@
         <li><b>Productividad, dedicación especial e incentivos al rendimiento</b> no entran en ese 100 %: cada uno sigue sus propias normas.</li>
         <li>Si tienes reducción de jornada con menos sueldo, el 100 % se calcula sobre esa cantidad reducida.</li>
       </ul>
-      <div class="box">El art. 20 del texto refundido de la Seguridad Social de las FAS regula además, desde el <b>cuarto mes</b> de baja, un subsidio del ISFAS. Si tu baja es larga, confirma con tu unidad cómo se te aplica.</div>
-      <p class="src">Fuente: Instrucción 1/2013, apartado décimo, en la redacción de la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a20" target="_blank" rel="noopener">RDL 1/2000, art. 20</a></p>
+      <p class="src">Fuente: Instrucción 1/2013, apartado décimo, en la redacción de la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p>
     </div>
   </details>
 
@@ -181,9 +219,9 @@
       <h3>Plazos</h3>
       <ul>
         <li>Máximo <b>6 meses</b> para resolver. Si pasa el plazo sin resolución, el silencio es desestimatorio.</li>
-        <li>Si te declaran con limitaciones, se revisan pasado <b>1 año</b>, salvo excepciones.</li>
+        <li>Si te declaran con limitaciones, se pueden revisar a partir de <b>1 año</b>, por mejoría o agravación, salvo que tu resolución fije un plazo menor.</li>
       </ul>
-      <h3>Si no sigues</h3>
+      <h3>Si eres temporal y no sigues</h3>
       <p>Si el expediente no acaba en retiro y se resuelve tu compromiso, tu asistencia sanitaria pasa al Sistema Nacional de Salud.</p>
       <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a120" target="_blank" rel="noopener">Ley 39/2007, arts. 120 y 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219" target="_blank" rel="noopener">RD 944/2001, arts. 8, 9, 10 y 12</a></p>
     </div>
@@ -193,17 +231,45 @@
     <summary>¿Y mi destino al terminar?</summary>
     <div class="body">
       <h3>Útil con limitaciones por el servicio</h3>
-      <p>Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas. En ese plazo no te pueden dar destino forzoso.</p>
+      <p>Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, desde el día siguiente a que se publique en el <b>BOD</b> tu cambio de situación. En ese plazo no te pueden dar destino forzoso.</p>
+      <p>Si no la pides en ese mes, pierdes este derecho y pasas a la preferencia de 6 meses.</p>
       <h3>Útil y apto, o limitaciones no derivadas del servicio</h3>
-      <p>Tienes <b>preferencia durante 6 meses</b> para vacantes en el mismo municipio, sin destino forzoso.</p>
-      <div class="box warn">Pierdes este derecho si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>
-      <p class="src">Fuente: RD 456/2011 (Reglamento de destinos), art. 18, en la redacción del RD 484/2025 (en vigor desde el 1-7-2025)</p>
+      <p>Tienes <b>preferencia durante 6 meses</b>, desde que se publica la resolución en el <b>BOD</b>, para las vacantes de concurso de méritos o antigüedad en el municipio de tu última unidad en territorio nacional. En ese plazo no te pueden dar destino forzoso.</p>
+      <div class="box warn">Pierdes esta preferencia si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-6097#a18" target="_blank" rel="noopener">RD 456/2011 (Reglamento de destinos), art. 18</a>, en la redacción del RD 484/2025 (en vigor desde el 1-7-2025)</p>
     </div>
   </details>
 
   <details class="card">
     <summary>Pensiones si no puedes seguir</summary>
     <div class="body">
+      <h3>¿Qué régimen te toca?</h3>
+      <ul>
+        <li><b>Ingresaste antes de 2011:</b> Clases Pasivas.</li>
+        <li><b>Ingresaste desde el 1 de enero de 2011:</b> Régimen General de la Seguridad Social. Si es en acto de servicio, cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">LGSS, disp. adicional 3.ª</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015</a></p>
+
+      <h3>Pensión ordinaria (no es acto de servicio)</h3>
+      <ul>
+        <li>Se suman los años que te falten hasta la edad de retiro forzoso.</li>
+        <li>Con <b>menos de 20 años de servicio</b>, si puedes trabajar en otra cosa, se reduce un <b>5 %</b> por cada año completo que te falte hasta 20. El máximo es el <b>25 %</b>, con 15 años o menos.</li>
+        <li>Si empeoras y quedas incapacitado para todo trabajo antes de la edad de retiro forzoso, puedes pedir que te quiten la reducción.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a31" target="_blank" rel="noopener">RDL 670/1987, art. 31.4</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-20744" target="_blank" rel="noopener">Ley 2/2008, disp. adicional 13.ª</a></p>
+
+      <h3>Militares temporales (ingreso antes de 2011)</h3>
+      <ul>
+        <li><b>Incapacitado para todo trabajo:</b> pensión de retiro, ordinaria o extraordinaria.</li>
+        <li><b>Incapacitado solo para la profesión militar:</b> se resuelve tu compromiso y cobras el <b>55 %</b> de la pensión anterior.</li>
+        <li><b>Limitado para algunos destinos por acto de servicio:</b> una indemnización en un solo pago.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-2147" target="_blank" rel="noopener">RD 71/2019, arts. 6, 7 y 8</a></p>
+
+      <h3>¿Puedo trabajar cobrando la pensión?</h3>
+      <p>Si no estás incapacitado para todo trabajo, sí, en una actividad distinta a la que hacías para el Estado. Mientras trabajes, cobras el <b>75 %</b> de la pensión si tenías más de 20 años de servicio, o el <b>55 %</b> si tenías menos.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a33" target="_blank" rel="noopener">RDL 670/1987, art. 33</a></p>
+
       <h3>Pensión extraordinaria (acto de servicio)</h3>
       <ul>
         <li>Se genera si la incapacidad permanente o inutilidad se produce, por accidente o enfermedad, <b>en acto de servicio o como consecuencia de él</b>.</li>
@@ -245,7 +311,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='1.2';$('#ver').textContent=VERSION;
+const VERSION='1.3';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -253,7 +319,7 @@ $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
 /* ---- Tu caso ---- */
-const KEY='bajasfas',ids=['d-ini','d-fin','d-rini','d-ralta','d-exp','d-not'];
+const KEY='bajasfas',ids=['d-ini','d-fin','d-rini','d-ralta','d-exp','d-not','d-bod'];
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const P=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -267,27 +333,28 @@ const B='https://www.boe.es/buscar/act.php?id=';
 const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 const SRC={l39:L(B+'BOE-A-2007-19880#a121','Ley 39/2007, art. 121'),rd944:L(B+'BOE-A-2001-15219','RD 944/2001'),
   i77:L('https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf','Instrucción 77/2018'),
-  r20:L(B+'BOE-A-2000-11121#a20','RDL 1/2000, art. 20'),r22:L(B+'BOE-A-2000-11121#a22','RDL 1/2000, arts. 22 y 23'),
-  cp47:L(B+'BOE-A-1987-12636#a47','RDL 670/1987, art. 47')};
+  r22:L(B+'BOE-A-2000-11121#a22','RDL 1/2000, arts. 22 y 23'),
+  cp47:L(B+'BOE-A-1987-12636#a47','RDL 670/1987, art. 47'),
+  rd456:L(B+'BOE-A-2011-6097#a18','RD 456/2011, art. 18'),rd71:L(B+'BOE-A-2019-2147','RD 71/2019'),
+  rd1087:L(B+'BOE-A-2015-13436','RD 1087/2015'),l2:L(B+'BOE-A-2008-20744','Ley 2/2008, disp. adicional 13.ª')};
 const src=s=>`<p class="src">Fuente: ${s}</p>`;
 let ev=[];
 const row=(t,d,e)=>{if(e)ev.push({d,t:e});return `<div class="row"><span>${t}<small>${falta(d)}</small></span><span class="pts">${F(d)}</span></div>`};
 
 function paint(){
   document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]===b.dataset.v)));
-  const {tipo,as,fase,res}=st;
+  const {tipo,as,fase,ing}=st,res=fase!=='res'||(st.res==='nores'&&tipo!=='t')?'':st.res;
   $('#f-baja').hidden=fase!=='baja';$('#f-exp').hidden=fase!=='exp';$('#f-res').hidden=fase!=='res';
   $('#f-fin').hidden=tipo!=='t';$('#f-rec').hidden=!st.rec;
-  $('#l-not').textContent=res==='ret'?'Fecha en que se declaró tu retiro':'Fecha de notificación de la resolución';
+  $('#b-nores').hidden=tipo!=='t';$('#f-bod').hidden=res!=='apto'&&res!=='lim';$('#f-not').hidden=res!=='ret';
+  $('#f-ing').hidden=fase!=='exp'&&res!=='ret'&&res!=='nores'&&!(res==='lim'&&tipo==='t'&&as!=='no');
   if(!tipo||!as||!fase||(fase==='res'&&!res)){$('#out').hidden=true;return}
   ev=[];let h='';
   const sv=as!=='no',dudas=as==='ns';
   // Cobro
   if(fase!=='res'){
-    const ini=P(st['d-ini']),largo=fase==='exp'||(ini&&dd(ini,hoy)>=90);
     h+=`<h3>Qué cobras</h3><span class="pts">100 %</span><p>De tus retribuciones básicas y complementarias del mes en que empezó la baja. Productividad, dedicación especial e incentivos siguen sus propias normas.</p>`
-      +(largo?`<div class="box">Con más de 3 meses de baja: el art. 20 del RDL 1/2000 regula un subsidio del ISFAS desde el cuarto mes. Confirma con tu unidad cómo se te aplica.</div>`:'')
-      +src(SRC.i77+' · '+SRC.r20);
+      +src(SRC.i77);
   }
   // Fechas de la baja
   if(fase==='baja'){
@@ -310,6 +377,7 @@ function paint(){
         +`<p class="note">Puede abrirse antes si se presume que la insuficiencia es definitiva.</p>`;
     }
     h+=`<p>Cuando se abra, cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).${tipo==='t'?' Tu compromiso se prorroga hasta que termine el expediente.':''}</p>`+src(SRC.l39);
+    h+=`<p><a href="#tramite" id="ir-tr">Cómo se tramita la baja y quién decide</a></p>`;
   }
   // Expediente abierto
   if(fase==='exp'){
@@ -322,35 +390,52 @@ function paint(){
   }
   // Destino
   if(fase==='exp'||res==='apto'||res==='lim'){
-    const n=P(st['d-not']);h+=`<h3>${fase==='exp'?'Tu destino si sigues':'Tu destino'}</h3>`;
-    const un=`Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, sin destino forzoso en ese plazo.`;
-    const seis=`Tienes <b>preferencia durante 6 meses</b> para vacantes en el mismo municipio, sin destino forzoso.`;
+    const n=fase==='res'?P(st['d-bod']):null;h+=`<h3>${fase==='exp'?'Tu destino si sigues':'Tu destino'}</h3>`;
+    const un=`Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, desde el día siguiente a que se publique en el BOD tu cambio de situación. Sin destino forzoso en ese plazo. Si no la pides, pasas a la preferencia de 6 meses.`;
+    const seis=`Tienes <b>preferencia durante 6 meses</b> desde la publicación en el BOD, para vacantes de concurso de méritos o antigüedad en el municipio de tu última unidad en territorio nacional. Sin destino forzoso en ese plazo.`;
     if(fase==='exp')h+=`<ul>${sv?`<li><b>Útil con limitaciones${dudas?', si se reconoce que son por el servicio':' por el servicio'}:</b> ${un}</li>`:''}<li><b>${sv?'Apto, o limitaciones no derivadas del servicio':'Apto o útil con limitaciones'}:</b> ${seis}</li></ul>`;
     else if(res==='lim'&&sv){h+=`<p>${dudas?'Si tus limitaciones se reconocen como consecuencia del servicio: ':''}${un}</p>`+(n?row('Fin del plazo para pedir vacante',addM(n,1),'Fin del plazo para pedir vacante habilitada'):'');
       if(dudas)h+=`<p>Si no: ${seis}</p>`+(n?row('Fin de la preferencia de destino',addM(n,6),'Fin de la preferencia de destino'):'')}
     else h+=`<p>${seis}</p>`+(n?row('Fin de la preferencia de destino',addM(n,6),'Fin de la preferencia de destino'):'');
-    if(res==='lim')h+=n?row('Revisión de tus limitaciones (1 año)',addM(n,12),'Revisión de las limitaciones psicofísicas'):`<p>Tus limitaciones se revisan pasado 1 año, salvo excepciones.</p>`;
-    if(fase==='res'&&!n)h+=`<p class="note">Pon la fecha de notificación para calcular los plazos.</p>`;
-    if(n)h+=`<p class="note">Comprueba en tu resolución desde qué fecha cuentan los plazos.</p>`;
-    h+=`<div class="box warn">Pierdes este derecho si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>`
-      +src('RD 456/2011, art. 18 (redacción RD 484/2025)'+(res==='lim'?' · '+SRC.rd944+', art. 12.6':''));
+    if(res==='lim')h+=n?row('Desde aquí se pueden revisar tus limitaciones (1 año)',addM(n,12),'Ya se pueden revisar las limitaciones psicofísicas'):`<p>Tus limitaciones se pueden revisar a partir de 1 año, salvo que tu resolución fije un plazo menor.</p>`;
+    if(fase==='res'&&!n)h+=`<p class="note">Pon la fecha del BOD para calcular los plazos.</p>`;
+    if(n)h+=`<p class="note">Los plazos de destino cuentan desde la publicación en el BOD, no desde la notificación. Si tu resolución no se ha publicado, pregunta en tu Mando o Jefatura de Personal.</p>`;
+    if(res==='lim'&&sv&&tipo==='t'&&ing!=='post')h+=`<p>${dudas?'Si se reconoce el acto de servicio y ingresaste':'Si ingresaste'} antes de 2011, tienes además derecho a una <b>indemnización en un solo pago</b>.</p>`.replace(' y ingresaste',' e ingresaste')+src(SRC.rd71+', art. 8');
+    h+=`<div class="box warn">Pierdes la <b>preferencia de 6 meses</b> si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>`
+      +src(SRC.rd456+' (redacción RD 484/2025)'+(res==='lim'?' · '+SRC.rd944+', art. 12.6':''));
   }
   // Pensiones
-  if(fase==='exp'||res==='ret'){
-    h+=`<h3>${fase==='exp'?'Si acaba en retiro':'Pensiones'}</h3>`;
-    if(sv)h+=`<p><b>Pensión extraordinaria de Clases Pasivas${dudas?', si se reconoce el acto de servicio':''}.</b> La incapacidad debe venir de un accidente o enfermedad en acto de servicio o como consecuencia de él. Se presume si ocurrió en el lugar y tiempo de trabajo. La concede el INSS. Si fue acto de servicio lo determina Defensa.</p>`+src(SRC.cp47);
-    h+=`<p><b>Pensión de inutilidad del ISFAS.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.</p>`;
-    const r=res==='ret'&&P(st['d-not']);
-    if(r)h+=row('Pídela antes de esta fecha para cobrar desde el retiro (4 años)',addM(r,48),'Límite para pedir la pensión de inutilidad del ISFAS con efectos desde el retiro');
-    else h+=`<p>Si la pides en los 4 primeros años, cobras desde el mes siguiente al retiro.</p>`;
-    h+=src(SRC.r22);
-    if(sv)h+=`<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes mantener una vinculación especial, adscrito a una unidad.</p>`+src(SRC.l39+'.5');
-    if(tipo==='t')h+=`<p class="note">Si eres temporal y tu compromiso se resuelve sin retiro, tu asistencia sanitaria pasa al Sistema Nacional de Salud (Ley 39/2007, art. 121).</p>`;
+  if(fase==='exp'||res==='ret'||res==='nores'){
+    const tmp=tipo==='t',ext=`${dudas?' Si se reconoce el acto de servicio':' Si es acto de servicio'}`;
+    h+=`<h3>${fase==='exp'?(tmp?'Si no puedes seguir':'Si acaba en retiro'):'Pensiones'}</h3>`;
+    if(!ing)h+=`<p class="note">Marca cuándo ingresaste para ver solo lo tuyo.</p>`;
+    if(ing!=='pre')h+=`<p><b>${ing?'Ingresaste desde 2011: Régimen General.':'Si ingresaste desde 2011: Régimen General.'}</b> La pensión de incapacidad la calcula el INSS con tus bases de cotización.${sv?ext+', cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.':''}</p>`+src(SRC.rd1087);
+    if(ing!=='post'){
+      const pre=s=>ing?s[0].toUpperCase()+s.slice(1):'Si ingresaste antes de 2011: '+s;
+      if(tmp){
+        if(res!=='nores')h+=`<p><b>${pre('retiro, si quedas incapacitado para todo trabajo.')}</b> Cobras pensión de Clases Pasivas${sv?', extraordinaria si es en acto de servicio':''}.</p>`;
+        if(res!=='ret')h+=`<p><b>${pre('resolución del compromiso, si solo quedas incapacitado para la profesión militar.')}</b> Cobras el 55 % de la pensión que te correspondería si estuvieras incapacitado para todo trabajo${sv?' (la extraordinaria, si es en acto de servicio)':''}.</p>`;
+        h+=src(SRC.rd71+', arts. 6 y 7');
+      }else{
+        if(as!=='si')h+=`<p><b>${pre('pensión ordinaria de Clases Pasivas.')}</b> Se suman los años que te falten hasta el retiro forzoso. Con menos de 20 años de servicio, si puedes trabajar en otra cosa, se reduce un 5 % por cada año que falte hasta 20 (máximo, el 25 %).</p>`+src(SRC.l2);
+        if(sv)h+=`<p><b>${pre('pensión extraordinaria de Clases Pasivas')}${dudas?', si se reconoce el acto de servicio':''}.</b> La incapacidad debe venir de un accidente o enfermedad en acto de servicio o como consecuencia de él. Se presume si ocurrió en el lugar y tiempo de trabajo. La concede el INSS. Si fue acto de servicio lo determina Defensa.</p>`+src(SRC.cp47);
+      }
+    }
+    if(res!=='nores'){
+      h+=`<p><b>Pensión de inutilidad del ISFAS.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.${ing!=='pre'?' Si ingresaste desde 2011, pregunta al ISFAS cómo se te calcula.':''}</p>`;
+      const r=res==='ret'&&P(st['d-not']);
+      if(r)h+=row('Pídela antes de esta fecha para cobrar desde el retiro (4 años)',addM(r,48),'Límite para pedir la pensión de inutilidad del ISFAS con efectos desde el retiro');
+      else h+=`<p>Si la pides en los 4 primeros años, cobras desde el mes siguiente al retiro.</p>`;
+      h+=src(SRC.r22);
+    }
+    if(sv)h+=`<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes pedir una vinculación especial, adscrito a una unidad.</p>`+src(SRC.l39+'.5');
+    if(tmp&&res!=='ret')h+=`<p class="note">Si tu compromiso se resuelve sin retiro, tu asistencia sanitaria pasa al Sistema Nacional de Salud (Ley 39/2007, art. 121).</p>`;
   }
   ev=ev.filter(e=>e.d>=hoy);
   if(ev.length)h+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes.</p>`;
   $('#outb').innerHTML=h;$('#out').hidden=false;
   const c=$('#cal');if(c)c.onclick=ics;
+  const tr=$('#ir-tr');if(tr)tr.onclick=()=>{$('#tramite').open=true};
 }
 function ics(){
   const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
@@ -395,8 +480,8 @@ function ppaint(){
 }
 function pcalc(){
   const o=$('#p-out');
-  if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
-  if(pe.ing==='pre'&&pe.rel==='temp'){o.innerHTML=`<div class="box" style="margin-top:16px">Los militares <b>temporales</b> ingresados antes de 2011 tienen un cálculo propio de su pensión de incapacidad (RD 71/2019), distinto al de carrera. No lo calculamos aquí.</div>`+src('RDL 670/1987, art. 52 bis · RD 71/2019');return}
+  if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. Si es en acto de servicio, cobras además un complemento que la iguala a la extraordinaria de Clases Pasivas. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
+  if(pe.ing==='pre'&&pe.rel==='temp'){o.innerHTML=`<div class="box" style="margin-top:16px">Los militares <b>temporales</b> ingresados antes de 2011 tienen un cálculo propio de su pensión de incapacidad (RD 71/2019), distinto al de carrera: pensión de retiro si no puedes hacer ningún trabajo, o el 55 % de ella si solo quedas incapacitado para la profesión militar. No lo calculamos aquí.</div>`+src('RDL 670/1987, art. 52 bis · RD 71/2019');return}
   if(!(pe.ing==='pre'&&pe.rel==='perm')){o.innerHTML='';return}
   const nac=P(pe['p-nac']),ret=P(pe['p-ret'])||hoy,ed=+(pe['p-edad']||65),tr=pe.tr.map(t=>({g:t.g,y:Math.max(0,Math.floor(+t.y||0))})),serv=tr.reduce((s,t)=>s+t.y,0);
   if(!pe.as||!pe.abs||!nac||!serv){o.innerHTML=`<p class="note" style="margin-top:14px">Contesta las preguntas y pon tu fecha de nacimiento y tus años de servicio.</p>`;return}
@@ -404,14 +489,18 @@ function pcalc(){
   tr[tr.length-1].y+=falt;
   const k=pe.as==='si'?2:1;let P1=0,prevR=0;
   tr.forEach((t,i)=>{const yrs=tr.slice(i).reduce((s,x)=>s+x.y,0),R=HR[t.g]*k;P1+=(R-prevR)*pc(yrs);prevR=R});
+  // Ley 2/2008, disp. ad. 13.ª: 5 % por año que falte hasta 20 (máx. 25 %), solo pensión ordinaria sin incapacidad absoluta
+  const quita=pe.as==='no'&&pe.abs==='no'&&serv<20?Math.min(25,(20-serv)*5):0,P0=P1;P1*=1-quita/100;
   const tot=serv+falt,cap=P1>LIM,anual=Math.min(P1,LIM);
   let h=`<h3 style="margin-top:18px">Resultado (datos de 2026)</h3>
     <div class="row"><span>Años de servicio</span><span class="pts">${serv}</span></div>
     <div class="row"><span>Años hasta el retiro forzoso que se suman<small>años completos hasta los ${ed}</small></span><span class="pts">${falt}</span></div>
     <div class="row"><span>Total computado<small>${Math.min(35,tot)>=35?'35 o más: 100 %':'porcentaje del haber regulador: '+PCT[Math.min(35,tot)].toLocaleString('es-ES')+' %'}</small></span><span class="pts">${tot}</span></div>
     ${k===2?'<p class="note">Acto de servicio: el haber regulador se toma al 200 %.</p>':''}
+    ${quita?`<div class="row"><span>Reducción por menos de 20 años de servicio<small>${E(P0)} al año antes de reducir</small></span><span class="pts">−${quita} %</span></div>`:''}
     <div class="row"><span><b>Pensión de Clases Pasivas</b><small>${E(anual)} al año, en 14 pagas</small></span><span class="pts big">${E(anual/14)}</span></div>
     ${cap?`<div class="box">El cálculo da ${E(P1)} al año, pero se aplica el <b>límite máximo de pensiones públicas</b>: ${E(LIM)} al año.</div>`:''}`;
+  if(pe.abs==='no')h+=`<p class="note">Si trabajas en otra cosa mientras la cobras, baja al ${serv>20?'75':'55'} % (art. 33).${serv===20?' Con 20 años justos, confírmalo con el INSS.':''}</p>`;
   if(pe.abs==='si'){
     const last=HR[tr[tr.length-1].g];let inut=Math.max(last-P1,0.07*last);
     const red=anual+inut>LIM;if(red)inut=Math.max(0,LIM-anual);
@@ -420,7 +509,7 @@ function pcalc(){
       +`<p class="note">Diferencia entre tu pensión y el 100 % del haber regulador de tu último grupo, con un mínimo del 7 %. Solo si al retirarte estabas en servicio activo, servicios especiales o en reserva con destino.</p>`;
   }
   h+=`<div class="box warn">Es una estimación. La cifra oficial es la de tu resolución de Clases Pasivas. No suma los años que falten si te retiran estando en excedencia voluntaria o suspensión firme. Los cambios de grupo por ascenso dentro de tu carrera pueden no contar como cambio (art. 30.2).</div>`
-    +src(L(B+'BOE-A-1987-12636#a31','RDL 670/1987, arts. 30, 31 y 49')+' · Ley 17/1999, art. 152.2 (equivalencias de empleos) · RD 241/2026 (haberes y límite 2026) · '+SRC.r22);
+    +src(L(B+'BOE-A-1987-12636#a31','RDL 670/1987, arts. 30, 31, 33 y 49')+' · '+SRC.l2+' · Ley 17/1999, art. 152.2 (equivalencias de empleos) · RD 241/2026 (haberes y límite 2026) · '+SRC.r22);
   o.innerHTML=h;
 }
 ['p-nac','p-ret','p-edad'].forEach(i=>{$('#'+i).value=pe[i]||''});

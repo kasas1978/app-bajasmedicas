@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bajas FAS</title>
+<meta name="description" content="Bajas médicas y expediente psicofísico en las Fuerzas Armadas: qué cobras, plazos, destino y pensiones, con su norma.">
+<meta name="theme-color" content="#7e22ce">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bajas FAS">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root{--bg:#111827;--card:#1f2937;--input:#2d3748;--orange:#f97316;--purple:#a78bfa;
+    --text:#f9fafb;--muted:#9ca3af;--red:#ef4444;--green:#22c55e}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--text);line-height:1.5;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{background:linear-gradient(90deg,#7e22ce,#f97316);text-align:center;
+    padding:calc(env(safe-area-inset-top) + 28px) 16px 24px}
+  header h1{margin:0;font-size:2rem;font-weight:900;letter-spacing:.08em}
+  header p{margin:6px 0 0;font-weight:700;letter-spacing:.06em;opacity:.9;font-size:.85rem}
+  main{max-width:520px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border-left:5px solid var(--orange);border-radius:14px;margin-bottom:18px}
+  .intro{padding:16px 18px}
+  details>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;
+    gap:10px;padding:16px 18px;min-height:56px;color:var(--purple);font-weight:800;text-transform:uppercase;
+    letter-spacing:.04em;font-size:.95rem}
+  details>summary::-webkit-details-marker{display:none}
+  details>summary::after{content:"+";color:var(--orange);font-size:1.6rem;font-weight:900;line-height:1}
+  details[open]>summary::after{content:"−"}
+  summary:focus-visible,a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--orange);border-radius:10px}
+  .body{padding:0 18px 18px}
+  .body p{margin:0 0 12px}
+  .body ul{margin:0 0 12px;padding-left:20px}
+  .body li{margin-bottom:8px}
+  h3{color:var(--text);font-size:1rem;margin:16px 0 8px;font-weight:800}
+  .pts{display:inline-block;background:var(--orange);color:#fff;font-weight:900;border-radius:8px;padding:5px 12px;margin-bottom:12px}
+  .box{background:var(--input);border-radius:10px;padding:12px 14px;margin:0 0 12px;font-size:.95rem}
+  .warn{border-left:4px solid var(--red)}
+  .src{font-size:.85rem;color:var(--muted);border-top:1px solid #374151;padding-top:10px;margin-top:6px}
+  .note{font-size:.85rem;color:var(--muted)}
+  a{color:var(--orange);font-weight:700}
+  b{color:#fff}
+  .pad{padding:18px}
+  .title{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:.95rem;margin:0 0 6px}
+  .q{font-weight:800;margin:16px 0 8px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btns.col{flex-direction:column}
+  .btns button{flex:1;min-height:48px;border-radius:10px;padding:12px 8px;font-size:1rem;font-weight:800;font-family:inherit;
+    cursor:pointer;background:var(--input);color:var(--text);border:1px solid #4b5563}
+  .btns button.on{background:var(--orange);border-color:var(--orange)}
+  .fs label{display:block;color:var(--purple);font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.04em;margin:16px 0 6px}
+  .fs label.chk{display:flex;gap:10px;align-items:flex-start;text-transform:none;color:var(--text);font-weight:600;font-size:.95rem;letter-spacing:0}
+  .chk input{width:22px;height:22px;flex:0 0 22px;margin-top:2px;accent-color:var(--orange)}
+  input[type=date]{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.1rem;
+    padding:12px 14px;font-family:inherit;color-scheme:dark;min-height:48px}
+  input:focus-visible{outline:none;box-shadow:0 0 0 2px var(--orange)}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--input);border-radius:10px;padding:10px 12px;margin:0 0 8px}
+  .row .pts{margin:0}
+  .row small{display:block;color:var(--muted)}
+  .cal{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--orange);color:#fff;font-weight:900;font-size:1rem;font-family:inherit;margin-top:6px;cursor:pointer}
+  #outb h3:first-child{margin-top:0}
+  select,input[type=number]{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.1rem;
+    padding:12px 14px;font-family:inherit;min-height:48px}
+  select:focus-visible{outline:none;box-shadow:0 0 0 2px var(--orange)}
+  .tr{display:grid;grid-template-columns:1fr 92px 44px;gap:8px;align-items:end;margin-bottom:8px}
+  .tr label{margin-top:8px}
+  .del{min-height:48px;border-radius:10px;border:1px solid #4b5563;background:var(--input);color:var(--text);font-size:1.3rem;font-weight:900;cursor:pointer}
+  .add{width:100%;min-height:44px;border-radius:10px;border:1px dashed var(--orange);background:transparent;color:var(--orange);font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer;margin-top:4px}
+  .big{font-size:1.4rem}
+  .more{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:28px 0 12px;text-align:center}
+  footer{text-align:center;font-size:.85rem;color:var(--muted);padding:0 16px 20px}
+  #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
+    padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  #upd[hidden]{display:none}
+  #upd button{background:#fff;color:#7e22ce;border:0;border-radius:8px;padding:8px 14px;min-height:40px;font-weight:900;font-family:inherit}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
+<header><h1>BAJAS FAS</h1><p>BAJAS Y EXPEDIENTES · v<span id="ver"></span></p></header>
+<main>
+  <section class="card intro">
+    <p class="note" style="margin:0">Información orientativa sacada del BOE y del BOD, con la norma de cada dato. No es una web oficial: ante cualquier duda, pregunta en tu unidad, en la Subdelegación de Defensa o en el ISFAS.</p>
+  </section>
+
+  <section class="card pad" id="wiz">
+    <span class="title">Tu caso</span>
+    <p class="q">1. ¿Eres de carrera o temporal?</p>
+    <div class="btns" data-k="tipo"><button type="button" data-v="c">CARRERA</button><button type="button" data-v="t">TEMPORAL</button></div>
+    <p class="q">2. ¿La baja viene de un acto de servicio?</p>
+    <div class="btns" data-k="as"><button type="button" data-v="si">SÍ</button><button type="button" data-v="no">NO</button><button type="button" data-v="ns">NO LO SÉ</button></div>
+    <p class="q">3. ¿En qué punto estás?</p>
+    <div class="btns col" data-k="fase"><button type="button" data-v="baja">DE BAJA</button><button type="button" data-v="exp">CON EXPEDIENTE ABIERTO</button><button type="button" data-v="res">EXPEDIENTE RESUELTO</button></div>
+    <div id="f-baja" class="fs" hidden>
+      <label for="d-ini">Inicio de la baja</label><input type="date" id="d-ini">
+      <div id="f-fin" hidden><label for="d-fin">Fin de tu compromiso (si lo sabes)</label><input type="date" id="d-fin"></div>
+      <label class="chk" for="rec"><input type="checkbox" id="rec">Es una recaída: tuve otra baja por el mismo proceso y el alta fue hace menos de 6 meses</label>
+      <div id="f-rec" hidden><label for="d-rini">Inicio de la baja anterior</label><input type="date" id="d-rini"><label for="d-ralta">Alta de la baja anterior</label><input type="date" id="d-ralta"></div>
+    </div>
+    <div id="f-exp" class="fs" hidden><label for="d-exp">Inicio del expediente</label><input type="date" id="d-exp"></div>
+    <div id="f-res" class="fs" hidden>
+      <p class="q">Resultado</p>
+      <div class="btns col" data-k="res"><button type="button" data-v="apto">APTO</button><button type="button" data-v="lim">ÚTIL CON LIMITACIONES</button><button type="button" data-v="ret">RETIRO</button></div>
+      <label for="d-not" id="l-not">Fecha de notificación de la resolución</label><input type="date" id="d-not">
+    </div>
+  </section>
+  <section class="card pad" id="out" hidden><div id="outb"></div></section>
+
+  <section class="card pad" id="pen">
+    <span class="title">Calcula tu pensión por incapacidad</span>
+    <p class="q">¿Cuándo ingresaste en las FAS?</p>
+    <div class="btns" data-p="ing"><button type="button" data-v="pre">ANTES DE 2011</button><button type="button" data-v="post">DESDE 2011</button></div>
+    <div id="p-rel" hidden>
+      <p class="q">¿Tu relación de servicios?</p>
+      <div class="btns col" data-p="rel"><button type="button" data-v="perm">CARRERA O PERMANENTE</button><button type="button" data-v="temp">TEMPORAL</button></div>
+    </div>
+    <div id="p-form" class="fs" hidden>
+      <p class="q">¿Fue en acto de servicio?</p>
+      <div class="btns" data-p="as"><button type="button" data-v="si">SÍ</button><button type="button" data-v="no">NO</button></div>
+      <p class="q">¿Te incapacita para cualquier trabajo?</p>
+      <div class="btns" data-p="abs"><button type="button" data-v="si">SÍ</button><button type="button" data-v="no">NO</button></div>
+      <label for="p-nac">Fecha de nacimiento</label><input type="date" id="p-nac">
+      <label for="p-ret">Fecha de retiro (o la prevista)</label><input type="date" id="p-ret">
+      <label for="p-edad">Edad de retiro forzoso</label><input type="number" inputmode="numeric" id="p-edad" min="50" max="70" placeholder="65">
+      <p class="q">Años completos de servicio en cada grupo, del primero al último</p>
+      <div id="p-tr"></div>
+      <button type="button" class="add" id="p-add">+ AÑADIR OTRO GRUPO</button>
+      <p class="note">A1: de teniente a general · A2: de sargento a suboficial mayor, y alférez · C1: tropa permanente · C2: tropa temporal (Ley 17/1999, art. 152.2).</p>
+    </div>
+    <div id="p-out"></div>
+  </section>
+
+  <h2 class="more">Para saber más</h2>
+
+  <details class="card">
+    <summary>¿Cuánto cobro de baja?</summary>
+    <div class="body">
+      <span class="pts">100 %</span>
+      <p>Cobras el <b>100 % de tus retribuciones básicas y complementarias</b>, calculadas sobre las ordinarias del <b>mes en que empieza la baja</b>.</p>
+      <ul>
+        <li>La Instrucción no distingue entre enfermedad común y acto de servicio.</li>
+        <li><b>Productividad, dedicación especial e incentivos al rendimiento</b> no entran en ese 100 %: cada uno sigue sus propias normas.</li>
+        <li>Si tienes reducción de jornada con menos sueldo, el 100 % se calcula sobre esa cantidad reducida.</li>
+      </ul>
+      <div class="box">El art. 20 del texto refundido de la Seguridad Social de las FAS regula además, desde el <b>cuarto mes</b> de baja, un subsidio del ISFAS. Si tu baja es larga, confirma con tu unidad cómo se te aplica.</div>
+      <p class="src">Fuente: Instrucción 1/2013, apartado décimo, en la redacción de la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a20" target="_blank" rel="noopener">RDL 1/2000, art. 20</a></p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>¿Cuándo me abren expediente psicofísico?</summary>
+    <div class="body">
+      <h3>Militar de carrera</h3>
+      <p>Cuando se presuma que la insuficiencia es <b>definitiva</b> y, en todo caso, a los <b>12 meses</b> de baja.</p>
+      <h3>Militar temporal</h3>
+      <p>Cuando se presuma definitiva, a los <b>6 meses</b> de baja o al <b>terminar el compromiso</b>.</p>
+      <h3>Recaídas</h3>
+      <p>Si vuelves a estar de baja por el mismo proceso antes de que pasen 6 meses, los periodos se suman.</p>
+      <div class="box">El RD 944/2001 (art. 8.4) habla de 2 años y 1 año. La Ley 39/2007, posterior y de rango superior, fija 12 y 6 meses.</div>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219#a8" target="_blank" rel="noopener">RD 944/2001, art. 8</a></p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>¿Qué pasa durante el expediente?</summary>
+    <div class="body">
+      <ul>
+        <li><b>Cesas en tu destino</b>, si lo tienes, y sigues en la misma situación administrativa hasta que acabe el expediente.</li>
+        <li>Si eres <b>temporal</b>, tu compromiso se prorroga hasta que termine.</li>
+      </ul>
+      <h3>«Disponible»</h3>
+      <p>Durante el expediente cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).</p>
+      <p class="note">Fuente: guías de desvinculación de cada Ejército. Es una gestión interna, no una situación administrativa regulada.</p>
+      <h3>Quién decide</h3>
+      <p>Un <b>órgano médico pericial</b> emite dictamen y un <b>órgano de evaluación</b> de tu Ejército informa. Resuelve el <b>Ministro de Defensa</b>.</p>
+      <h3>Plazos</h3>
+      <ul>
+        <li>Máximo <b>6 meses</b> para resolver. Si pasa el plazo sin resolución, el silencio es desestimatorio.</li>
+        <li>Si te declaran con limitaciones, se revisan pasado <b>1 año</b>, salvo excepciones.</li>
+      </ul>
+      <h3>Si no sigues</h3>
+      <p>Si el expediente no acaba en retiro y se resuelve tu compromiso, tu asistencia sanitaria pasa al Sistema Nacional de Salud.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a120" target="_blank" rel="noopener">Ley 39/2007, arts. 120 y 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219" target="_blank" rel="noopener">RD 944/2001, arts. 8, 9, 10 y 12</a></p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>¿Y mi destino al terminar?</summary>
+    <div class="body">
+      <h3>Útil con limitaciones por el servicio</h3>
+      <p>Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas. En ese plazo no te pueden dar destino forzoso.</p>
+      <h3>Útil y apto, o limitaciones no derivadas del servicio</h3>
+      <p>Tienes <b>preferencia durante 6 meses</b> para vacantes en el mismo municipio, sin destino forzoso.</p>
+      <div class="box warn">Pierdes este derecho si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>
+      <p class="src">Fuente: RD 456/2011 (Reglamento de destinos), art. 18, en la redacción del RD 484/2025 (en vigor desde el 1-7-2025)</p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Pensiones si no puedes seguir</summary>
+    <div class="body">
+      <h3>Pensión extraordinaria (acto de servicio)</h3>
+      <ul>
+        <li>Se genera si la incapacidad permanente o inutilidad se produce, por accidente o enfermedad, <b>en acto de servicio o como consecuencia de él</b>.</li>
+        <li>Si es enfermedad, debe constar como adquirida directamente en acto de servicio o por la naturaleza del servicio.</li>
+        <li>Se <b>presume acto de servicio</b>, salvo prueba en contrario, si ocurre en el lugar y tiempo de trabajo.</li>
+        <li>La concede el <b>INSS</b>. Si fue acto de servicio lo determina <b>Defensa</b>.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a47" target="_blank" rel="noopener">RDL 670/1987 (Clases Pasivas), art. 47</a></p>
+
+      <h3>Pensión de inutilidad del ISFAS</h3>
+      <ul>
+        <li>Solo si quedas incapacitado de forma <b>absoluta y permanente para todo trabajo</b>, oficio o profesión.</li>
+        <li>Al declararse el retiro debes estar en <b>servicio activo</b> o servicios especiales. En reserva, solo si ocupabas destino (también si cesaste en él al abrirse el expediente).</li>
+        <li>Cobras la diferencia entre tu pensión de Clases Pasivas y el <b>100 % del haber regulador</b>. Si la causa es acto de servicio, la pensión de Clases Pasivas se calcula sobre el 200 %. Mínimo: el 7 % del haber regulador.</li>
+        <li>Puedes pedirla en cualquier momento. Si la pides en los <b>4 primeros años</b>, cobras desde el mes siguiente al retiro.</li>
+        <li>Si el grado no es absoluto, puedes pedir revisión a los <b>3 años</b> del retiro, si no has llegado a la edad de retiro forzoso.</li>
+      </ul>
+      <h3>Gran invalidez</h3>
+      <p>Si necesitas a otra persona para los actos esenciales de la vida: el 50 % de la pensión de Clases Pasivas, con un tope.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a22" target="_blank" rel="noopener">RDL 1/2000, arts. 22 y 23</a></p>
+
+      <h3>Seguir vinculado a las FAS</h3>
+      <p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes mantener una vinculación especial, adscrito a una unidad.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121.5</a></p>
+    </div>
+  </details>
+
+  <details class="card">
+    <summary>Lo que no encontrarás aquí</summary>
+    <div class="body">
+      <ul>
+        <li><b>Tiempos de espera del hospital militar:</b> no hay fuente oficial publicada.</li>
+        <li><b>Definición de «acto de servicio»:</b> estas normas no la dan; lo determina Defensa en cada caso.</li>
+        <li><b>Cuantía exacta de tu pensión:</b> depende de tu haber regulador y tus años de servicio.</li>
+      </ul>
+    </div>
+  </details>
+</main>
+<footer>Revisado: diciembre de 2026</footer>
+<script>
+const $=s=>document.querySelector(s);
+const VERSION='1.2';$('#ver').textContent=VERSION;
+async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+  if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
+$('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
+  await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
+['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
+/* ---- Tu caso ---- */
+const KEY='bajasfas',ids=['d-ini','d-fin','d-rini','d-ralta','d-exp','d-not'];
+let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const P=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addM=(t,n)=>{const d=new Date(t.getFullYear(),t.getMonth()+n,1);d.setDate(Math.min(t.getDate(),new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return d};
+const addD=(t,n)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+n);
+const F=d=>d.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
+const dd=(a,b)=>Math.round((b-a)/864e5);
+const hoy=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
+const falta=d=>{const n=dd(hoy,d);return n>0?'faltan '+n+' días':n===0?'es hoy':'ya pasó'};
+const B='https://www.boe.es/buscar/act.php?id=';
+const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const SRC={l39:L(B+'BOE-A-2007-19880#a121','Ley 39/2007, art. 121'),rd944:L(B+'BOE-A-2001-15219','RD 944/2001'),
+  i77:L('https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf','Instrucción 77/2018'),
+  r20:L(B+'BOE-A-2000-11121#a20','RDL 1/2000, art. 20'),r22:L(B+'BOE-A-2000-11121#a22','RDL 1/2000, arts. 22 y 23'),
+  cp47:L(B+'BOE-A-1987-12636#a47','RDL 670/1987, art. 47')};
+const src=s=>`<p class="src">Fuente: ${s}</p>`;
+let ev=[];
+const row=(t,d,e)=>{if(e)ev.push({d,t:e});return `<div class="row"><span>${t}<small>${falta(d)}</small></span><span class="pts">${F(d)}</span></div>`};
+
+function paint(){
+  document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]===b.dataset.v)));
+  const {tipo,as,fase,res}=st;
+  $('#f-baja').hidden=fase!=='baja';$('#f-exp').hidden=fase!=='exp';$('#f-res').hidden=fase!=='res';
+  $('#f-fin').hidden=tipo!=='t';$('#f-rec').hidden=!st.rec;
+  $('#l-not').textContent=res==='ret'?'Fecha en que se declaró tu retiro':'Fecha de notificación de la resolución';
+  if(!tipo||!as||!fase||(fase==='res'&&!res)){$('#out').hidden=true;return}
+  ev=[];let h='';
+  const sv=as!=='no',dudas=as==='ns';
+  // Cobro
+  if(fase!=='res'){
+    const ini=P(st['d-ini']),largo=fase==='exp'||(ini&&dd(ini,hoy)>=90);
+    h+=`<h3>Qué cobras</h3><span class="pts">100 %</span><p>De tus retribuciones básicas y complementarias del mes en que empezó la baja. Productividad, dedicación especial e incentivos siguen sus propias normas.</p>`
+      +(largo?`<div class="box">Con más de 3 meses de baja: el art. 20 del RDL 1/2000 regula un subsidio del ISFAS desde el cuarto mes. Confirma con tu unidad cómo se te aplica.</div>`:'')
+      +src(SRC.i77+' · '+SRC.r20);
+  }
+  // Fechas de la baja
+  if(fase==='baja'){
+    h+=`<h3>Cuándo se abre tu expediente</h3>`;
+    const ini=P(st['d-ini']);
+    if(!ini)h+=`<p class="note">Pon la fecha de inicio de la baja para calcularlo.</p>`;
+    else if(ini>hoy)h+=`<div class="box warn">La fecha de inicio de la baja es posterior a hoy.</div>`;
+    else{
+      const M=tipo==='c'?12:6;let prev=0,aviso='';
+      if(st.rec){const ri=P(st['d-rini']),ra=P(st['d-ralta']);
+        if(!ri||!ra)aviso='Pon las dos fechas de la baja anterior para sumarla.';
+        else if(ra<ri||ra>ini)aviso='Revisa las fechas de la baja anterior: el alta debe ser posterior a su inicio y anterior a la baja actual.';
+        else if(addM(ra,6)<=ini)aviso='Entre el alta anterior y esta baja pasaron 6 meses o más: no se suman.';
+        else prev=dd(ri,ra)}
+      let ap=addD(addM(ini,M),-prev),porFin=false;const fin=P(st['d-fin']);
+      if(tipo==='t'&&fin&&fin<ap){ap=fin;porFin=true}
+      h+=`<div class="row"><span>Días de baja${prev?' (con la anterior)':''}</span><span class="pts">${dd(ini,hoy)+prev}</span></div>`
+        +row(porFin?'Fin de tu compromiso: se abre el expediente':`Como tarde (${M} meses de baja)`,ap,'Fecha máxima de apertura del expediente psicofísico')
+        +(aviso?`<div class="box warn">${aviso}</div>`:'')
+        +`<p class="note">Puede abrirse antes si se presume que la insuficiencia es definitiva.</p>`;
+    }
+    h+=`<p>Cuando se abra, cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).${tipo==='t'?' Tu compromiso se prorroga hasta que termine el expediente.':''}</p>`+src(SRC.l39);
+  }
+  // Expediente abierto
+  if(fase==='exp'){
+    h+=`<h3>Tu expediente</h3>`;const ex=P(st['d-exp']);
+    h+=ex?row('Plazo máximo para resolver (6 meses)',addM(ex,6),'Plazo máximo para resolver el expediente psicofísico'):`<p class="note">Pon la fecha de inicio del expediente para calcular el plazo.</p>`;
+    h+=`<ul><li>Si pasa el plazo sin resolución, el silencio es desestimatorio. Comprueba en tu notificación desde qué fecha cuenta.</li>
+      <li>Dictamina un órgano médico pericial, informa un órgano de evaluación de tu Ejército y resuelve el Ministro de Defensa.</li>
+      <li>Has cesado en tu destino y sigues en servicio activo («disponible»).${tipo==='t'?' Tu compromiso está prorrogado hasta que termine.':''}</li></ul>`
+      +src(SRC.rd944+', arts. 9, 10 y 12 · '+SRC.l39);
+  }
+  // Destino
+  if(fase==='exp'||res==='apto'||res==='lim'){
+    const n=P(st['d-not']);h+=`<h3>${fase==='exp'?'Tu destino si sigues':'Tu destino'}</h3>`;
+    const un=`Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, sin destino forzoso en ese plazo.`;
+    const seis=`Tienes <b>preferencia durante 6 meses</b> para vacantes en el mismo municipio, sin destino forzoso.`;
+    if(fase==='exp')h+=`<ul>${sv?`<li><b>Útil con limitaciones${dudas?', si se reconoce que son por el servicio':' por el servicio'}:</b> ${un}</li>`:''}<li><b>${sv?'Apto, o limitaciones no derivadas del servicio':'Apto o útil con limitaciones'}:</b> ${seis}</li></ul>`;
+    else if(res==='lim'&&sv){h+=`<p>${dudas?'Si tus limitaciones se reconocen como consecuencia del servicio: ':''}${un}</p>`+(n?row('Fin del plazo para pedir vacante',addM(n,1),'Fin del plazo para pedir vacante habilitada'):'');
+      if(dudas)h+=`<p>Si no: ${seis}</p>`+(n?row('Fin de la preferencia de destino',addM(n,6),'Fin de la preferencia de destino'):'')}
+    else h+=`<p>${seis}</p>`+(n?row('Fin de la preferencia de destino',addM(n,6),'Fin de la preferencia de destino'):'');
+    if(res==='lim')h+=n?row('Revisión de tus limitaciones (1 año)',addM(n,12),'Revisión de las limitaciones psicofísicas'):`<p>Tus limitaciones se revisan pasado 1 año, salvo excepciones.</p>`;
+    if(fase==='res'&&!n)h+=`<p class="note">Pon la fecha de notificación para calcular los plazos.</p>`;
+    if(n)h+=`<p class="note">Comprueba en tu resolución desde qué fecha cuentan los plazos.</p>`;
+    h+=`<div class="box warn">Pierdes este derecho si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>`
+      +src('RD 456/2011, art. 18 (redacción RD 484/2025)'+(res==='lim'?' · '+SRC.rd944+', art. 12.6':''));
+  }
+  // Pensiones
+  if(fase==='exp'||res==='ret'){
+    h+=`<h3>${fase==='exp'?'Si acaba en retiro':'Pensiones'}</h3>`;
+    if(sv)h+=`<p><b>Pensión extraordinaria de Clases Pasivas${dudas?', si se reconoce el acto de servicio':''}.</b> La incapacidad debe venir de un accidente o enfermedad en acto de servicio o como consecuencia de él. Se presume si ocurrió en el lugar y tiempo de trabajo. La concede el INSS. Si fue acto de servicio lo determina Defensa.</p>`+src(SRC.cp47);
+    h+=`<p><b>Pensión de inutilidad del ISFAS.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.</p>`;
+    const r=res==='ret'&&P(st['d-not']);
+    if(r)h+=row('Pídela antes de esta fecha para cobrar desde el retiro (4 años)',addM(r,48),'Límite para pedir la pensión de inutilidad del ISFAS con efectos desde el retiro');
+    else h+=`<p>Si la pides en los 4 primeros años, cobras desde el mes siguiente al retiro.</p>`;
+    h+=src(SRC.r22);
+    if(sv)h+=`<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes mantener una vinculación especial, adscrito a una unidad.</p>`+src(SRC.l39+'.5');
+    if(tipo==='t')h+=`<p class="note">Si eres temporal y tu compromiso se resuelve sin retiro, tu asistencia sanitaria pasa al Sistema Nacional de Salud (Ley 39/2007, art. 121).</p>`;
+  }
+  ev=ev.filter(e=>e.d>=hoy);
+  if(ev.length)h+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes.</p>`;
+  $('#outb').innerHTML=h;$('#out').hidden=false;
+  const c=$('#cal');if(c)c.onclick=ics;
+}
+function ics(){
+  const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bajas FAS//ES\r\nCALSCALE:GREGORIAN\r\n';
+  ev.forEach((e,i)=>{s+=`BEGIN:VEVENT\r\nUID:bajasfas-${f(e.d)}-${i}@appsfas.com\r\nDTSTAMP:${f(hoy)}T000000Z\r\nDTSTART;VALUE=DATE:${f(e.d)}\r\nDTEND;VALUE=DATE:${f(addD(e.d,1))}\r\nSUMMARY:${e.t}\r\nBEGIN:VALARM\r\nTRIGGER:-P7D\r\nACTION:DISPLAY\r\nDESCRIPTION:${e.t}\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
+  s+='END:VCALENDAR\r\n';
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));
+  a.download='bajas-fas.ics';document.body.appendChild(a);a.click();a.remove();
+}
+document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[g.dataset.k]=b.dataset.v;save();paint()}));
+ids.forEach(i=>$('#'+i).addEventListener('input',e=>{st[i]=e.target.value;save();paint()}));
+$('#rec').addEventListener('change',e=>{st.rec=e.target.checked;save();paint()});
+ids.forEach(i=>{$('#'+i).value=st[i]||''});$('#rec').checked=!!st.rec;
+paint();
+
+/* ---- Calculadora de pensión (Clases Pasivas, datos 2026) ---- */
+const HR={A1:52697.06,A2:41473.91,C1:31852.67,C2:25200.74};
+const GN={A1:'A1 · Oficial',A2:'A2 · Suboficial',C1:'C1 · Tropa perm.',C2:'C2 · Tropa temp.'};
+const PCT=[0,1.24,2.55,3.88,5.31,6.83,8.43,10.11,11.88,13.73,15.67,17.71,19.86,22.10,24.45,26.92,30.57,34.23,37.88,41.54,45.19,48.84,52.50,56.15,59.81,63.46,67.11,70.77,74.42,78.08,81.73,85.38,89.04,92.69,96.35,100];
+const LIM=47034.40;
+const pc=n=>PCT[Math.min(35,Math.max(0,n))]/100;
+const E=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const PK='bajasfas-pen';
+let pe={};try{pe=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
+if(!pe.tr)pe.tr=[{g:'A2',y:''}];
+const psave=()=>{try{localStorage.setItem(PK,JSON.stringify(pe))}catch(e){}};
+const fullY=(a,b)=>{let y=b.getFullYear()-a.getFullYear();if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate()))y--;return Math.max(0,y)};
+function trRows(){
+  $('#p-tr').innerHTML=pe.tr.map((t,i)=>`<div class="tr"><div><label for="tg${i}">Grupo ${i+1}</label><select id="tg${i}" data-i="${i}">${Object.keys(GN).map(k=>`<option value="${k}"${t.g===k?' selected':''}>${GN[k]}</option>`).join('')}</select></div>
+    <div><label for="ty${i}">Años</label><input type="number" inputmode="numeric" min="0" max="45" id="ty${i}" data-i="${i}" value="${t.y}" placeholder="0"></div>
+    <button type="button" class="del" data-i="${i}" aria-label="Quitar grupo ${i+1}"${pe.tr.length<2?' hidden':''}>×</button></div>`).join('');
+  $('#p-add').hidden=pe.tr.length>=4;
+}
+$('#p-tr').addEventListener('input',e=>{const i=+e.target.dataset.i;if(e.target.tagName==='SELECT')pe.tr[i].g=e.target.value;else pe.tr[i].y=e.target.value;psave();pcalc()});
+$('#p-tr').addEventListener('click',e=>{if(!e.target.classList.contains('del'))return;pe.tr.splice(+e.target.dataset.i,1);psave();trRows();pcalc()});
+$('#p-add').onclick=()=>{pe.tr.push({g:pe.tr[pe.tr.length-1].g,y:''});psave();trRows();pcalc()};
+document.querySelectorAll('[data-p]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pe[g.dataset.p]=b.dataset.v;psave();ppaint()}));
+['p-nac','p-ret','p-edad'].forEach(i=>$('#'+i).addEventListener('input',e=>{pe[i]=e.target.value;psave();pcalc()}));
+function ppaint(){
+  document.querySelectorAll('[data-p]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',pe[g.dataset.p]===b.dataset.v)));
+  $('#p-rel').hidden=pe.ing!=='pre';$('#p-form').hidden=!(pe.ing==='pre'&&pe.rel==='perm');pcalc();
+}
+function pcalc(){
+  const o=$('#p-out');
+  if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
+  if(pe.ing==='pre'&&pe.rel==='temp'){o.innerHTML=`<div class="box" style="margin-top:16px">Los militares <b>temporales</b> ingresados antes de 2011 tienen un cálculo propio de su pensión de incapacidad (RD 71/2019), distinto al de carrera. No lo calculamos aquí.</div>`+src('RDL 670/1987, art. 52 bis · RD 71/2019');return}
+  if(!(pe.ing==='pre'&&pe.rel==='perm')){o.innerHTML='';return}
+  const nac=P(pe['p-nac']),ret=P(pe['p-ret'])||hoy,ed=+(pe['p-edad']||65),tr=pe.tr.map(t=>({g:t.g,y:Math.max(0,Math.floor(+t.y||0))})),serv=tr.reduce((s,t)=>s+t.y,0);
+  if(!pe.as||!pe.abs||!nac||!serv){o.innerHTML=`<p class="note" style="margin-top:14px">Contesta las preguntas y pon tu fecha de nacimiento y tus años de servicio.</p>`;return}
+  const cumple=new Date(nac.getFullYear()+ed,nac.getMonth(),nac.getDate()),falt=ret<cumple?fullY(ret,cumple):0;
+  tr[tr.length-1].y+=falt;
+  const k=pe.as==='si'?2:1;let P1=0,prevR=0;
+  tr.forEach((t,i)=>{const yrs=tr.slice(i).reduce((s,x)=>s+x.y,0),R=HR[t.g]*k;P1+=(R-prevR)*pc(yrs);prevR=R});
+  const tot=serv+falt,cap=P1>LIM,anual=Math.min(P1,LIM);
+  let h=`<h3 style="margin-top:18px">Resultado (datos de 2026)</h3>
+    <div class="row"><span>Años de servicio</span><span class="pts">${serv}</span></div>
+    <div class="row"><span>Años hasta el retiro forzoso que se suman<small>años completos hasta los ${ed}</small></span><span class="pts">${falt}</span></div>
+    <div class="row"><span>Total computado<small>${Math.min(35,tot)>=35?'35 o más: 100 %':'porcentaje del haber regulador: '+PCT[Math.min(35,tot)].toLocaleString('es-ES')+' %'}</small></span><span class="pts">${tot}</span></div>
+    ${k===2?'<p class="note">Acto de servicio: el haber regulador se toma al 200 %.</p>':''}
+    <div class="row"><span><b>Pensión de Clases Pasivas</b><small>${E(anual)} al año, en 14 pagas</small></span><span class="pts big">${E(anual/14)}</span></div>
+    ${cap?`<div class="box">El cálculo da ${E(P1)} al año, pero se aplica el <b>límite máximo de pensiones públicas</b>: ${E(LIM)} al año.</div>`:''}`;
+  if(pe.abs==='si'){
+    const last=HR[tr[tr.length-1].g];let inut=Math.max(last-P1,0.07*last);
+    const red=anual+inut>LIM;if(red)inut=Math.max(0,LIM-anual);
+    h+=`<div class="row"><span><b>Pensión de inutilidad del ISFAS</b><small>${E(inut)} al año, en 12 pagas</small></span><span class="pts big">${E(inut/12)}</span></div>`
+      +(red?`<p class="note">Reducida para no superar el límite máximo junto con la de Clases Pasivas.</p>`:'')
+      +`<p class="note">Diferencia entre tu pensión y el 100 % del haber regulador de tu último grupo, con un mínimo del 7 %. Solo si al retirarte estabas en servicio activo, servicios especiales o en reserva con destino.</p>`;
+  }
+  h+=`<div class="box warn">Es una estimación. La cifra oficial es la de tu resolución de Clases Pasivas. No suma los años que falten si te retiran estando en excedencia voluntaria o suspensión firme. Los cambios de grupo por ascenso dentro de tu carrera pueden no contar como cambio (art. 30.2).</div>`
+    +src(L(B+'BOE-A-1987-12636#a31','RDL 670/1987, arts. 30, 31 y 49')+' · Ley 17/1999, art. 152.2 (equivalencias de empleos) · RD 241/2026 (haberes y límite 2026) · '+SRC.r22);
+  o.innerHTML=h;
+}
+['p-nac','p-ret','p-edad'].forEach(i=>{$('#'+i).value=pe[i]||''});
+trRows();ppaint();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
+</script>
+</body>
+</html>

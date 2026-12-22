@@ -290,7 +290,7 @@
       <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a47" target="_blank" rel="noopener">RDL 670/1987 (Clases Pasivas), art. 47</a></p>
 
       <h3>Pensión de inutilidad del ISFAS</h3>
-      <div class="box warn">Está pensada para quien cobra de Clases Pasivas (ingreso <b>antes de 2011</b>). Si ingresaste desde 2011, <b>todo apunta a que no te corresponde</b>: confírmalo con el ISFAS.</div>
+      <div class="box warn">Si ingresaste <b>desde 2011, también puedes pedirla</b>: la ley del ISFAS no te excluye y hay juristas que entienden que conservas sus prestaciones. No está claro cómo se calcula en tu caso, porque la ley usa la pensión de Clases Pasivas. Solicítala y pide la respuesta por escrito.</div>
       <ul>
         <li>Solo si quedas incapacitado de forma <b>absoluta y permanente para todo trabajo</b>, oficio o profesión.</li>
         <li>Al declararse el retiro debes estar en <b>servicio activo</b> o servicios especiales. En reserva, solo si ocupabas destino (también si cesaste en él al abrirse el expediente).</li>
@@ -322,7 +322,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='1.5';$('#ver').textContent=VERSION;
+const VERSION='1.6';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -433,9 +433,9 @@ function paint(){
         if(sv)h+=`<p><b>${pre('pensión extraordinaria de Clases Pasivas')}${dudas?', si se reconoce el acto de servicio':''}.</b> La incapacidad debe venir de un accidente o enfermedad en acto de servicio o como consecuencia de él. Se presume si ocurrió en el lugar y tiempo de trabajo. La concede el INSS. Si fue acto de servicio lo determina Defensa.</p>`+src(SRC.cp47);
       }
     }
-    if(ing==='post')h+=`<p><b>Ayudas del ISFAS.</b> Si necesitas a otra persona para los actos esenciales de la vida, la gran invalidez depende del ISFAS: pregúntale cuánto te corresponde. La pensión de inutilidad del ISFAS se calcula sobre la de Clases Pasivas, así que todo apunta a que no te corresponde: confírmalo con el ISFAS.</p>`+src(SRC.rd1087+', art. 3 · '+SRC.r22);
+    if(ing==='post'&&res!=='nores')h+=`<p><b>Ayudas del ISFAS.</b> Si necesitas a otra persona para los actos esenciales de la vida, la gran invalidez depende del ISFAS.</p><p>Si quedas incapacitado de forma absoluta y permanente para todo trabajo, <b>pide también la pensión de inutilidad</b>: la ley del ISFAS no te excluye y hay juristas que entienden que conservas sus prestaciones. No está claro cómo se calculan las dos en tu caso, así que pide la respuesta por escrito. Hazlo en los 4 primeros años desde el retiro, para no perder atrasos.</p>`+src(SRC.rd1087+', art. 3 · '+SRC.r22);
     else if(res!=='nores'){
-      h+=`<p><b>Pensión de inutilidad del ISFAS${ing?'':' (si ingresaste antes de 2011)'}.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.${ing!=='pre'?' Si ingresaste desde 2011, todo apunta a que la pensión de inutilidad no te corresponde, pero la gran invalidez sí depende del ISFAS: pregúntale.':''}</p>`;
+      h+=`<p><b>Pensión de inutilidad del ISFAS.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.${ing!=='pre'?' Si ingresaste desde 2011, también puedes pedirla: la ley no te excluye, pero no está claro cómo se calcula. Pide la respuesta por escrito.':''}</p>`;
       const r=res==='ret'&&P(st['d-not']);
       if(r)h+=row('Pídela antes de esta fecha para cobrar desde el retiro (4 años)',addM(r,48),'Límite para pedir la pensión de inutilidad del ISFAS con efectos desde el retiro');
       else h+=`<p>Si la pides en los 4 primeros años, cobras desde el mes siguiente al retiro.</p>`;

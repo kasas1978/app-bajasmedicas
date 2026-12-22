@@ -102,6 +102,10 @@
   .tema h3{color:var(--purple);font-size:1.05rem;margin:24px 0 8px;scroll-margin-top:76px}
   .tema small{color:var(--muted)}
   .ap{border-top:1px solid #374151;scroll-margin-top:66px}.ap>summary{padding:12px 0;text-transform:none;letter-spacing:0;line-height:1.35}
+  input[type=text],textarea{width:100%;background:var(--input);color:var(--text);border:0;border-radius:10px;font-size:1.05rem;padding:12px 14px;font-family:inherit;min-height:48px;resize:vertical}
+  input::placeholder{color:var(--muted)}textarea:focus-visible{outline:none;box-shadow:0 0 0 2px var(--orange)}
+  #pf h3{margin:26px 0 4px;font-size:1.1rem;border-top:1px solid #374151;padding-top:18px}
+  #b-fir{display:block;width:100%;height:auto;background:#fff;border-radius:10px;touch-action:none}
   .ap .le{padding-left:18px}
   .hu{display:inline-block;width:64px;border-bottom:1px dashed var(--muted);vertical-align:baseline}
   .pasos ul{list-style:disc;padding-left:18px;margin:8px 0 0}
@@ -135,6 +139,7 @@
     <a class="tile hero" href="#caso" id="h-caso"><span class="ic" aria-hidden="true">🎯</span><span><b id="hc-t">Tu caso</b><small id="hc-s">3 preguntas y te digo tus fechas, lo que cobras y tus derechos</small></span></a>
     <a class="tile hero" href="#pension"><span class="ic" aria-hidden="true">🧮</span><span><b>Calcula tu pensión</b><small>Si te retiran por incapacidad (ingreso antes de 2011)</small></span></a>
 <h2 class="grp">1. Estoy de baja</h2>
+<a class="tile" href="#parte"><span class="ic" aria-hidden="true">✍️</span><span><b>Rellenar el parte de baja</b><small>El modelo oficial, en PDF y listo para enviar</small></span></a>
 <a class="tile" href="#pasos"><span class="ic" aria-hidden="true">📝</span><span><b>Pedir la baja, paso a paso</b><small>Qué entregas, a quién y en qué plazo</small></span></a>
 <a class="tile" href="#decide"><span class="ic" aria-hidden="true">⚖️</span><span><b>Quién decide y cómo recurrir</b><small>Si te la deniegan o te dan el alta</small></span></a>
 <a class="tile" href="#sueldo"><span class="ic" aria-hidden="true">💶</span><span><b>Cuánto cobro de baja</b><small>El 100 % y qué queda fuera</small></span></a>
@@ -218,6 +223,55 @@
   </section>
   </section>
 
+  <section class="scr" id="s-parte" data-t="Rellenar el parte de baja" hidden>
+    <section class="card pad fs" id="pf">
+      <p class="note" style="margin:0">Es el modelo del <a href="#norma/18">anexo II</a>. Rellénalo y saca el PDF para enviarlo o imprimirlo. Lo que dejes vacío sale con puntos, para escribirlo a mano.</p>
+      <div class="box" style="margin-top:12px"><b>Tus datos no salen del móvil</b>, salvo que tú envíes el PDF. Solo se guardan los personales y los de tu unidad. Los de la baja y la firma se borran al cerrar la app.</div>
+      <h3>Tus datos</h3>
+      <label for="b-nom">Nombre y apellidos</label><input type="text" id="b-nom" data-g autocomplete="name">
+      <label for="b-emp">Empleo</label><input type="text" id="b-emp" data-g placeholder="Ej.: sargento">
+      <label for="b-esc">Escala</label><input type="text" id="b-esc" data-g placeholder="Ej.: suboficiales">
+      <label for="b-cue">Cuerpo</label><input type="text" id="b-cue" data-g placeholder="Ej.: Cuerpo General">
+      <label for="b-tim">TIM</label><input type="text" id="b-tim" data-g autocomplete="off">
+      <label for="b-dni">DNI</label><input type="text" id="b-dni" data-g autocomplete="off">
+      <label for="b-des">Unidad de destino</label><input type="text" id="b-des" data-g>
+      <label for="b-com">Unidad en comisión de servicio (si la tienes)</label><input type="text" id="b-com" data-g>
+      <label for="b-tra">Tratamiento de tu jefe</label><select id="b-tra" data-g><option value="Ud.">Ud.</option><option value="V.I.">V.I.</option><option value="V.E.">V.E.</option></select>
+      <h3>La asistencia médica</h3>
+      <label for="b-dia">Día en que te atendió el médico</label><input type="date" id="b-dia">
+      <label for="b-med">Nombre del médico</label><input type="text" id="b-med" autocomplete="off">
+      <label for="b-ent">A qué pertenece el médico</label><input type="text" id="b-ent" autocomplete="off" placeholder="Sanidad Militar, ISFAS o tu entidad médica">
+      <label for="b-cod">Código CIE-9-MC</label><input type="text" id="b-cod" autocomplete="off"><p class="note" style="margin:6px 0 0">Cópialo del informe médico. Si no viene, déjalo vacío.</p>
+      <label for="b-dap">Días aproximados que no podrás trabajar</label><input type="number" inputmode="numeric" min="1" id="b-dap">
+      <h3>El motivo</h3>
+      <div class="btns col" data-b="con"><button type="button" data-v="c">CONTINGENCIA COMÚN</button><button type="button" data-v="p">CONTINGENCIA PROFESIONAL (POR EL SERVICIO)</button></div>
+      <div id="b-hecw" hidden><label for="b-hec">Describe los hechos que la motivan</label><textarea id="b-hec" rows="5"></textarea></div>
+      <label for="b-sit">¿Hay alguna de estas situaciones?</label><select id="b-sit"><option value="">Ninguna</option>
+        <option value="Requiere hospitalización.">Hospitalización</option><option value="Requiere intervención quirúrgica.">Operación</option>
+        <option value="Es consecuencia de tratamiento de radioterapia.">Radioterapia</option><option value="Es consecuencia de tratamiento de quimioterapia.">Quimioterapia</option>
+        <option value="Se inicia durante el embarazo.">Empezó durante el embarazo</option><option value="-Baja por riesgo durante el embarazo.">Riesgo durante el embarazo</option><option value="-Baja por riesgo durante la lactancia natural.">Riesgo durante la lactancia natural</option></select>
+      <h3>Dónde estarás y cuánto</h3>
+      <label for="b-dir">Dirección, localidad y teléfono donde estás ahora</label><textarea id="b-dir" rows="2"></textarea>
+      <label for="b-dso">Días de baja que solicitas</label><input type="number" inputmode="numeric" min="1" id="b-dso">
+      <label class="chk" for="b-igu"><input type="checkbox" id="b-igu" checked>Pasaré la baja en esa misma dirección</label>
+      <div id="b-resw" hidden><label for="b-res">Domicilio y teléfono donde la pasarás</label><textarea id="b-res" rows="2"></textarea></div>
+      <h3>Fecha y firma</h3>
+      <label for="b-lug">Lugar</label><input type="text" id="b-lug" autocomplete="off">
+      <label for="b-fec">Fecha</label><input type="date" id="b-fec">
+      <label for="b-fir">Firma con el dedo (opcional)</label>
+      <canvas id="b-fir" width="640" height="240" aria-label="Recuadro para firmar con el dedo"></canvas>
+      <button type="button" class="add" id="b-lim">BORRAR LA FIRMA</button>
+      <p class="note">Si tu unidad no admite esta firma, déjala vacía y firma el PDF como te pidan.</p>
+    </section>
+    <section class="card pad">
+      <p id="b-fal" class="note" aria-live="polite" style="margin-top:0"></p>
+      <button type="button" class="cal" id="b-env" hidden>ENVIAR O COMPARTIR EL PDF</button>
+      <button type="button" class="cal" id="b-des2">DESCARGAR EL PDF</button>
+      <p class="note">Une el informe médico y entrégalo en <b>3 días</b> como máximo desde que se expidió. Lleva datos de salud: revisa bien a quién lo envías.</p>
+    </section>
+    <button type="button" class="add" id="b-bor">BORRAR TODOS LOS DATOS</button>
+  </section>
+
   <section class="scr" id="s-pasos" data-t="Pedir la baja, paso a paso" data-g="b" hidden>
 <div class="card body tema">
 <ol class="pasos">
@@ -231,7 +285,8 @@
 <li>Duración prevista.</li>
 <li>Si requiere hospitalización u operación, si es por radioterapia o quimioterapia, o si empieza durante el embarazo.</li>
 <li>Domicilio o residencia donde estarás, con teléfono.</li>
-</ul></li>
+</ul>
+<a class="bt" href="#parte" style="margin-top:10px">RELLENARLO AQUÍ</a></li>
 <li><b>Entrega el parte a tu jefe de unidad</b> en <b>3 días</b> como máximo desde que se expidió el informe médico, por <b>cualquier medio disponible</b> que proteja tus datos médicos. La norma habla de sobre cerrado; hay unidades que lo admiten <b>por email</b>. <small>4.º.3</small></li>
 <li><b>Tu jefe acuerda la baja y te la comunica</b> en los <b>3 días</b> siguientes a recibir el parte. Si no la acuerda en ese plazo, se entiende concedida. <small>4.º.4</small></li>
 <li><b>Confirmación cada 15 días.</b> Si te atiende la Sanidad Militar, el servicio médico envía el parte a tu jefe. Si no, envías tú un informe médico de confirmación, y puede hacerlo otra persona por ti. <small>4.º.6</small></li>
@@ -642,6 +697,7 @@
 <p><a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf#page=8" target="_blank" rel="noopener">Ver el modelo oficial en PDF</a></p>
 </details>
 <details class="ap an"><summary>Anexo II. Parte de solicitud de baja temporal para el servicio</summary>
+<a class="bt" href="#parte" style="margin-bottom:12px">RELLENARLO AQUÍ</a>
 <p>D/Dª <i class="hu"></i> (nombre y apellidos, empleo, escala, cuerpo y TIM), con destino en <i class="hu"></i> a <i class="hu"></i> (VE/VI/Ud) da parte de que el día <i class="hu"></i> ha sido asistido por el médico <i class="hu"></i> perteneciente a <i class="hu"></i> (Sanidad Militar, Régimen Especial de Seguridad Social incluidos los de las entidades concertadas), dictaminando contingencia según código CIE-9-MC: <i class="hu"></i>, y adjuntado el correspondiente parte médico, por lo que se encuentra en <i class="hu"></i> ( dirección, localidad y teléfono), imposibilitado para desempeñar las funciones o actividades que le corresponden durante aproximadamente <i class="hu"></i> días.</p>
 <p>La incapacidad se ha producido como consecuencia de (marcar lo que corresponda):</p>
 <p><span class="ck">☐</span> contingencia común.</p>
@@ -740,7 +796,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='2.4';$('#ver').textContent=VERSION;
+const VERSION='2.5';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -966,6 +1022,83 @@ function pcalc(){
 ['p-nac','p-ret','p-edad'].forEach(i=>{$('#'+i).value=pe[i]||''});
 trRows();ppaint();
 
+/* ---- Parte de solicitud de baja (anexo II) en PDF, hecho en el propio móvil ---- */
+const BW=[[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584],
+  [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]];
+const anc=(s,b,t)=>{let w=0;for(const c of s){const k=c.normalize('NFD').charCodeAt(0);w+=k>31&&k<127?BW[b][k-32]:c==='ª'||c==='º'?368:556}return w*t/1000};
+const lat=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/€/g,'EUR').replace(/\s+/g,' ').normalize('NFC').replace(/[^\x20-\x7e\xa1-\xff]/g,'');
+const PB='bajasfas-parte',BID=[...document.querySelectorAll('#pf input,#pf select,#pf textarea')].map(e=>e.id),b$=i=>$('#b-'+i);
+let con='',tra=[];
+const hoyISO=()=>{const p=n=>String(n).padStart(2,'0');return hoy.getFullYear()+'-'+p(hoy.getMonth()+1)+'-'+p(hoy.getDate())};
+function partePDF(){
+  const v=i=>lat(b$(i).value).trim(),T=11,LH=17,X0=64,AN=467,PH=842,H='.'.repeat(24);
+  const D=(i,h)=>{const s=typeof i==='string'&&document.getElementById('b-'+i)?v(i):i;return s?[s,1]:[h||H,0]};
+  const pg=[];let o='',y=PH-70;
+  const nueva=()=>{pg.push(o);o='';y=PH-70},baja=n=>{y-=n;if(y<70)nueva()};
+  const esc=s=>s.replace(/[\\()]/g,'\\$&'),tx=(x,s,b,t=T)=>{o+=`BT /F${b+1} ${t} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${esc(s)}) Tj ET\n`};
+  const centro=(s,t)=>{tx((595-anc(s,1,t))/2,s,1,t);baja(LH+3)};
+  /* párrafo con trozos [texto, negrita]; parte las palabras que no caben */
+  const par=(tr,x0=X0,des=10)=>{const W=X0+AN-x0;let ln=[],w=0;
+    const saca=()=>{let x=x0;ln.forEach(([s,b])=>{if(s!==' ')tx(x,s,b);x+=anc(s,b,T)});ln=[];w=0;baja(LH)};
+    tr.forEach(([s,b])=>s.split(/( )/).forEach(p=>{if(!p)return;
+      while(anc(p,b,T)>W){let n=p.length;while(anc(p.slice(0,n),b,T)>W-w&&n>0)n--;if(!n){saca();continue}ln.push([p.slice(0,n),b]);p=p.slice(n);saca()}
+      const a=anc(p,b,T);
+      /* la puntuación va pegada al trozo anterior */
+      if(w+a>W){if(p===' ')return saca();const u=ln.length&&ln[ln.length-1][0]!==' '?ln.pop():null;while(ln.length&&ln[ln.length-1][0]===' ')ln.pop();if(ln.length)saca();if(u){ln.push(u);w=anc(u[0],u[1],T)}}
+      if(p===' '&&!ln.length)return;ln.push([p,b]);w+=anc(p,b,T)}));
+    if(ln.length)saca();baja(des)};
+  const caja=(on,tr)=>{if(y<100)nueva();const a=X0+4,c=y-1.5;o+=`0.8 w ${a} ${c.toFixed(2)} 10 10 re S\n`;if(on)o+=`1.6 w ${a+2} ${(c+2).toFixed(2)} m ${a+8} ${(c+8).toFixed(2)} l S ${a+2} ${(c+8).toFixed(2)} m ${a+8} ${(c+2).toFixed(2)} l S\n`;par(tr,X0+24,6)};
+  const N=s=>[s,0],f=i=>{const d=P(b$(i).value);return d?F(d):''};
+  const sit=b$('sit').value,rie=sit[0]==='-',dir=v('dir'),res=b$('igu').checked?dir:v('res');
+  centro('ANEXO II',13);centro('PARTE DE SOLICITUD DE BAJA TEMPORAL PARA EL SERVICIO',12);baja(12);
+  const quien=[v('nom'),v('emp'),v('esc')&&'escala '+v('esc'),v('cue'),v('tim')&&'TIM '+v('tim'),v('dni')&&'DNI '+v('dni')].filter(Boolean);
+  par([N('D/Dª '),D(v('nom'),H+H),N(' ('),[quien.slice(v('nom')?1:0).join(', ')||'empleo, escala, cuerpo y TIM',quien.length>(v('nom')?1:0)?1:0],N('), con destino en '),D('des',H+H),
+    ...(v('com')?[N(' y en comisión de servicio en '),[v('com'),1]]:[]),N(' a '),[v('tra'),1],N(' da parte de que el día '),D(f('dia')),N(' ha sido asistido por el médico '),D('med',H+H),N(' perteneciente a '),D('ent',H+H),
+    N(', dictaminando contingencia según código CIE-9-MC: '),D('cod'),N(', y adjuntado el correspondiente parte médico, por lo que se encuentra en '),D(dir,H+H+H),
+    N(', imposibilitado para desempeñar las funciones o actividades que le corresponden durante aproximadamente '),D('dap','.........'),N(' días.')]);
+  par([N('La incapacidad se ha producido como consecuencia de (marcar lo que corresponda):')]);
+  caja(con==='c',[N('contingencia común.')]);
+  caja(con==='p',[N('contingencia profesional (describir los hechos que la motivan)'),N(con==='p'&&v('hec')?': ':' '),...(con==='p'?[D('hec',H+H+H)]:[N(H+H)])]);
+  caja(sit&&!rie,[N('resto de situaciones incluidas en el apartado décimo. 3, párrafos b), c) y d) de la Instrucción por la que dictan normas sobre la determinación y el control de las bajas temporales para el servicio del personal militar.'),...(sit&&!rie?[N(' '),[sit,1]]:[])]);
+  if(rie)par([[sit.slice(1),1]],X0+24,6);
+  baja(8);
+  par([N('En virtud de las atribuciones que tiene conferidas, solicita le sea concedida la baja temporal durante '),D('dso','.........'),N(' días, proponiendo como lugar de residencia durante dicha baja '),D(res,H+H+H),N('.')]);
+  if(y<210)nueva();
+  baja(8);par([N('En '),D('lug'),N(', a '),D(f('fec')),N('.')]);baja(6);tx(X0+200,'Firma',0);
+  if(tra.length){const e=200/640,yb=y-8;o+='1.3 w 1 J 1 j\n';tra.forEach(t=>{t.forEach(([a,b],i)=>{o+=`${(X0+200+a*e).toFixed(1)} ${(yb-b*e).toFixed(1)} ${i?'l':'m'} `});if(t.length===1)o+=`${(X0+200.5+t[0][0]*e).toFixed(1)} ${(yb-t[0][1]*e).toFixed(1)} l `;o+='S\n'})}
+  pg.push(o);
+  /* archivo PDF */
+  const O=['<</Type/Catalog/Pages 2 0 R/Lang(es-ES)>>',`<</Type/Pages/Kids[${pg.map((_,i)=>5+i*2+' 0 R').join(' ')}]/Count ${pg.length}>>`,
+    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+  pg.forEach((c,i)=>O.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+i*2} 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`));
+  let s='%PDF-1.4\n';const x=O.map((c,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${c}\nendobj\n`;return p}),k=s.length;
+  s+=`xref\n0 ${O.length+1}\n0000000000 65535 f \n`+x.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${O.length+1}/Root 1 0 R>>\nstartxref\n${k}\n%%EOF`;
+  return new File([Uint8Array.from(s,c=>c.charCodeAt(0))],'parte-solicitud-baja.pdf',{type:'application/pdf'});
+}
+function bpinta(){
+  document.querySelectorAll('[data-b] button').forEach(b=>{b.classList.toggle('on',b.dataset.v===con);b.setAttribute('aria-pressed',b.dataset.v===con)});
+  $('#b-hecw').hidden=con!=='p';$('#b-resw').hidden=b$('igu').checked;
+  const R={nom:'nombre',emp:'empleo',esc:'escala',cue:'cuerpo',tim:'TIM',dni:'DNI',des:'unidad de destino',dia:'día de la asistencia',med:'médico',ent:'a qué pertenece el médico',cod:'código CIE-9-MC',dap:'días aproximados',dir:'dirección actual',dso:'días que solicitas',lug:'lugar',fec:'fecha'};
+  const q=Object.keys(R).filter(i=>!b$(i).value.trim()).map(i=>R[i]);if(!con)q.push('contingencia común o profesional');if(con==='p'&&!b$('hec').value.trim())q.push('hechos');if(!b$('igu').checked&&!b$('res').value.trim())q.push('domicilio de la baja');if(!tra.length)q.push('firma');
+  $('#b-fal').textContent=q.length?'Sin rellenar: '+q.join(', ')+'.':'Está todo relleno.';
+}
+{let g={};try{g=JSON.parse(localStorage.getItem(PB))||{}}catch(e){}
+  BID.forEach(i=>{const e=$('#'+i);if('g' in e.dataset&&g[i])e.value=g[i]});b$('fec').value=hoyISO();
+  $('#pf').addEventListener('input',()=>{const s={};BID.forEach(i=>{const e=$('#'+i);if('g' in e.dataset)s[i]=e.value});try{localStorage.setItem(PB,JSON.stringify(s))}catch(e){}bpinta()});
+  $('[data-b]').onclick=e=>{const b=e.target.closest('button');if(b){con=con===b.dataset.v?'':b.dataset.v;bpinta()}};
+  const c=b$('fir'),k=c.getContext('2d');let t=null;k.lineWidth=4;k.lineCap=k.lineJoin='round';k.strokeStyle='#111827';
+  const pt=e=>{const r=c.getBoundingClientRect(),l=(v,m)=>Math.max(0,Math.min(m,v));return[l((e.clientX-r.left)*640/r.width,640),l((e.clientY-r.top)*240/r.height,240)]};
+  const raya=(a,b)=>{k.beginPath();k.moveTo(...a);k.lineTo(...b);k.stroke()};
+  c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);t=[pt(e)];tra.push(t);raya(t[0],t[0])};
+  c.onpointermove=e=>{if(!t)return;const p=pt(e);raya(t[t.length-1],p);t.push(p)};
+  c.onpointerup=c.onpointercancel=()=>{t=null;bpinta()};
+  const limpia=()=>{tra=[];k.clearRect(0,0,640,240);bpinta()};$('#b-lim').onclick=limpia;
+  $('#b-des2').onclick=()=>{const f=partePDF(),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+  try{b$('env').hidden=!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}))}catch(e){}
+  b$('env').onclick=()=>navigator.share({files:[partePDF()],title:'Parte de solicitud de baja'}).catch(e=>{if(e.name!=='AbortError')$('#b-des2').click()});
+  $('#b-bor').onclick=()=>{if(!confirm('¿Borrar todo lo que has puesto en el parte?'))return;BID.forEach(i=>{const e=$('#'+i);if(e.type==='checkbox')e.checked=true;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});b$('fec').value=hoyISO();con='';try{localStorage.removeItem(PB)}catch(e){}limpia();scrollTo(0,0)};
+  bpinta()}
+
 /* ---- Pantallas ---- */
 const VIEJO={tramite:'pasos'},scrs=[...document.querySelectorAll('.scr')],temas=scrs.filter(s=>s.dataset.g);
 temas.forEach((s,i)=>{const n=temas[i+1];
@@ -1004,7 +1137,7 @@ const IDX=[];
 temas.forEach(s=>{const id=s.id.slice(2);let c={id,n:'',t:s.dataset.t,h:'',x:''},k=-1;
   [...s.firstElementChild.children].forEach(e=>{if(e.classList.contains('ap')){if(c.x)IDX.push(c);k++;const g=e.firstElementChild.textContent;IDX.push({id,n:'/'+k,t:s.dataset.t,h:g,x:e.textContent.slice(g.length).replace(/\s+/g,' ').trim()});c={x:''}}else if(e.tagName==='H3'){if(c.x)IDX.push(c);k++;c={id,n:'/'+k,t:s.dataset.t,h:e.textContent,x:''}}else if(!e.classList.contains('src'))c.x+=e.textContent.replace(/\s+/g,' ').trim()+' '});
   if(c.x)IDX.push(c)});
-[['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
+[['parte','Rellenar el parte de baja','Formulario para rellenar la solicitud de baja (anexo II), firmarla y sacarla en PDF'],['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
 IDX.forEach(c=>{c.H=nz(c.h||c.t);c.T=nz(c.t);c.X=nz(c.x)});
 function buscar(){
   const v=$('#bus').value.trim(),r=$('#res'),ws=nz(v).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!VAC.has(w));

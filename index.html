@@ -71,6 +71,43 @@
   .del{min-height:48px;border-radius:10px;border:1px solid #4b5563;background:var(--input);color:var(--text);font-size:1.3rem;font-weight:900;cursor:pointer}
   .add{width:100%;min-height:44px;border-radius:10px;border:1px dashed var(--orange);background:transparent;color:var(--orange);font-weight:800;font-family:inherit;font-size:.95rem;cursor:pointer;margin-top:4px}
   .big{font-size:1.4rem}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  [hidden]{display:none!important}
+  main{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  body.in header{display:none}
+  #bar{position:sticky;top:0;z-index:4;background:linear-gradient(90deg,#7e22ce,#c2410c);display:flex;align-items:center;gap:6px;
+    padding:calc(env(safe-area-inset-top) + 6px) 12px 6px 6px}
+  #bar h2{margin:0;font-size:1.1rem;font-weight:900;line-height:1.2;outline:none}
+  #back{width:48px;height:48px;flex:0 0 48px;border:0;background:transparent;color:#fff;font-size:2.2rem;line-height:1;font-weight:700;cursor:pointer}
+  #nav{position:fixed;left:0;right:0;bottom:0;z-index:4;background:var(--card);border-top:1px solid #374151;display:flex;justify-content:center;
+    padding-bottom:env(safe-area-inset-bottom)}
+  #nav a{flex:1;max-width:130px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    color:var(--muted);text-decoration:none;font-size:.8rem;font-weight:800}
+  #nav a span{font-size:1.25rem;line-height:1.2}
+  #nav a.on{color:var(--orange);box-shadow:inset 0 3px 0 var(--orange)}
+  #bus{width:100%;background:var(--input);color:var(--text);border:1px solid #4b5563;border-radius:12px;font-size:1.05rem;padding:12px 14px;
+    min-height:52px;font-family:inherit;margin-bottom:14px}
+  #bus::placeholder{color:var(--muted)}
+  .grp{color:var(--purple);font-size:.95rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;margin:26px 0 10px}
+  .tile{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px;min-height:62px;margin-bottom:8px;
+    color:var(--text);text-decoration:none;font-weight:400}
+  .tile b{display:block;line-height:1.25}.tile small{display:block;color:var(--muted);font-size:.85rem;line-height:1.35;margin-top:2px}
+  .tile::after{content:"›";margin-left:auto;color:var(--orange);font-size:1.6rem;font-weight:900;line-height:1}
+  .tile .ic{font-size:1.45rem;flex:0 0 32px;text-align:center}
+  .tile.hero{border-left:5px solid var(--orange);padding:16px 14px}.tile.hero b{font-size:1.1rem}
+  .tile:active{background:var(--input)}
+  .aviso{margin:24px 0 0}
+  .tema{padding:18px}.tema>:first-child{margin-top:0}.tema>:last-child{margin-bottom:0}
+  .tema h3{color:var(--purple);font-size:1.05rem;margin:24px 0 8px;scroll-margin-top:76px}
+  .tema small{color:var(--muted)}
+  .pasos{list-style:none;counter-reset:p;margin:0 0 12px;padding:0}
+  .body .pasos li{counter-increment:p;position:relative;padding-left:44px;margin-bottom:16px;min-height:32px}
+  .pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;
+    font-weight:900;display:flex;align-items:center;justify-content:center}
+  .bt{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;background:var(--input);border:1px solid #4b5563;color:var(--text);text-decoration:none;font-weight:800}
+  #outb details{border-top:1px solid #374151}#outb details>summary{padding:12px 0;min-height:52px}
+  #outb .src{border:0;padding-top:0}
   .more{color:var(--muted);font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;margin:28px 0 12px;text-align:center}
   footer{text-align:center;font-size:.85rem;color:var(--muted);padding:0 16px 20px}
   #upd{position:fixed;top:0;left:0;right:0;z-index:5;background:var(--orange);color:#fff;font-weight:800;
@@ -83,19 +120,49 @@
 <body>
 <div id="upd" hidden role="status"><span id="updt">Hay una versión nueva</span><button id="updb" type="button">Actualizar</button></div>
 <header><h1>BAJAS FAS</h1><p>BAJAS Y EXPEDIENTES · v<span id="ver"></span></p></header>
+<div id="bar" hidden><button type="button" id="back" aria-label="Volver">‹</button><h2 id="bart" tabindex="-1"></h2></div>
 <main>
-  <section class="card intro">
-    <p class="note" style="margin:0">Información orientativa sacada del BOE y del BOD, con la norma de cada dato. No es una web oficial: ante cualquier duda, pregunta en tu unidad, en la Subdelegación de Defensa o en el ISFAS.</p>
+  <section class="scr" id="s-inicio">
+    <label class="vh" for="bus">Buscar en la app</label>
+    <input type="search" id="bus" enterkeyhint="search" autocomplete="off" placeholder="🔍 Busca: recaída, sueldo, plazo…">
+    <div id="res" aria-live="polite" hidden></div>
+    <div id="menu">
+    <a class="tile hero" href="#caso" id="h-caso"><span class="ic" aria-hidden="true">🎯</span><span><b id="hc-t">Tu caso</b><small id="hc-s">3 preguntas y te digo tus fechas, lo que cobras y tus derechos</small></span></a>
+    <a class="tile hero" href="#pension"><span class="ic" aria-hidden="true">🧮</span><span><b>Calcula tu pensión</b><small>Si te retiran por incapacidad (ingreso antes de 2011)</small></span></a>
+<h2 class="grp">1. Estoy de baja</h2>
+<a class="tile" href="#pasos"><span class="ic" aria-hidden="true">📝</span><span><b>Pedir la baja, paso a paso</b><small>Qué entregas, a quién y en qué plazo</small></span></a>
+<a class="tile" href="#decide"><span class="ic" aria-hidden="true">⚖️</span><span><b>Quién decide y cómo recurrir</b><small>Si te la deniegan o te dan el alta</small></span></a>
+<a class="tile" href="#sueldo"><span class="ic" aria-hidden="true">💶</span><span><b>Cuánto cobro de baja</b><small>El 100 % y qué queda fuera</small></span></a>
+<a class="tile" href="#durante"><span class="ic" aria-hidden="true">🏠</span><span><b>Mientras estás de baja</b><small>Dónde estar, tus derechos y sanciones</small></span></a>
+<a class="tile" href="#especiales"><span class="ic" aria-hidden="true">🔎</span><span><b>Casos especiales</b><small>Por el servicio, recaída, embarazo, extranjero…</small></span></a>
+<h2 class="grp">2. Expediente psicofísico</h2>
+<a class="tile" href="#abre"><span class="ic" aria-hidden="true">📂</span><span><b>Cuándo me abren expediente</b><small>A los 12 meses, a los 6 o antes</small></span></a>
+<a class="tile" href="#expediente"><span class="ic" aria-hidden="true">⏳</span><span><b>Qué pasa durante el expediente</b><small>Tu situación, quién decide y plazos</small></span></a>
+<a class="tile" href="#destino"><span class="ic" aria-hidden="true">📍</span><span><b>Mi destino al terminar</b><small>Preferencias y plazos para pedir vacante</small></span></a>
+<h2 class="grp">3. Si no puedo seguir: pensiones</h2>
+<a class="tile" href="#regimen"><span class="ic" aria-hidden="true">🧭</span><span><b>Qué pensión me toca</b><small>Según cuándo ingresaste</small></span></a>
+<a class="tile" href="#clases"><span class="ic" aria-hidden="true">🏛️</span><span><b>Ingresé antes de 2011</b><small>Clases Pasivas: ordinaria y extraordinaria</small></span></a>
+<a class="tile" href="#desde2011"><span class="ic" aria-hidden="true">🏥</span><span><b>Ingresé desde 2011</b><small>Seguridad Social: quién paga y plazos</small></span></a>
+<a class="tile" href="#isfas"><span class="ic" aria-hidden="true">🤝</span><span><b>Ayudas del ISFAS</b><small>Pensión de inutilidad y gran invalidez</small></span></a>
+<h2 class="grp">Normas</h2>
+<a class="tile" href="#normas"><span class="ic" aria-hidden="true">📚</span><span><b>Toda la legislación</b><small>Las normas, con enlace al BOE</small></span></a>
+    <p class="note aviso">Información orientativa sacada del BOE y del BOD, con la norma de cada dato. No es una web oficial: ante cualquier duda, pregunta en tu unidad, en la Subdelegación de Defensa o en el ISFAS.</p>
+    </div>
   </section>
 
+  <section class="scr" id="s-caso" data-t="Tu caso" hidden>
   <section class="card pad" id="wiz">
-    <span class="title">Tu caso</span>
+    <p class="note" style="margin:0">Responde y te digo solo lo tuyo. Se guarda en tu móvil: no se envía a nadie.</p>
     <p class="q">1. ¿Eres de carrera o temporal?</p>
     <div class="btns" data-k="tipo"><button type="button" data-v="c">CARRERA</button><button type="button" data-v="t">TEMPORAL</button></div>
+    <div id="q-as" hidden>
     <p class="q">2. ¿La baja viene de un acto de servicio?</p>
     <div class="btns" data-k="as"><button type="button" data-v="si">SÍ</button><button type="button" data-v="no">NO</button><button type="button" data-v="ns">NO LO SÉ</button></div>
+    </div>
+    <div id="q-fase" hidden>
     <p class="q">3. ¿En qué punto estás?</p>
     <div class="btns col" data-k="fase"><button type="button" data-v="baja">DE BAJA</button><button type="button" data-v="exp">CON EXPEDIENTE ABIERTO</button><button type="button" data-v="res">EXPEDIENTE RESUELTO</button></div>
+    </div>
     <div id="f-baja" class="fs" hidden>
       <label for="d-ini">Inicio de la baja</label><input type="date" id="d-ini">
       <div id="f-fin" hidden><label for="d-fin">Fin de tu compromiso (si lo sabes)</label><input type="date" id="d-fin"></div>
@@ -116,8 +183,11 @@
   </section>
   <section class="card pad" id="out" hidden><div id="outb"></div></section>
 
+  <button type="button" class="add" id="reset" hidden>EMPEZAR DE NUEVO</button>
+  </section>
+
+  <section class="scr" id="s-pension" data-t="Calcula tu pensión" hidden>
   <section class="card pad" id="pen">
-    <span class="title">Calcula tu pensión por incapacidad</span>
     <p class="q">¿Cuándo ingresaste en las FAS?</p>
     <div class="btns" data-p="ing"><button type="button" data-v="pre">ANTES DE 2011</button><button type="button" data-v="post">DESDE 2011</button></div>
     <div id="p-rel" hidden>
@@ -140,88 +210,225 @@
     </div>
     <div id="p-out"></div>
   </section>
+  </section>
 
-  <h2 class="more">Para saber más</h2>
+  <section class="scr" id="s-pasos" data-t="Pedir la baja, paso a paso" data-g="b" hidden>
+<div class="card body tema">
+<ol class="pasos">
+<li><b>Avisa a tu unidad</b> al empezar la jornada y, como máximo, en <b>24 horas</b>. Puede hacerlo otra persona por ti. <small>Instr. 1/2013, 2.º.1.c</small></li>
+<li><b>Rellena el parte de solicitud completo:</b> tus datos, unidad, si es enfermedad común o por el servicio, duración prevista, si hay hospital, operación, radioterapia, quimioterapia o embarazo, y domicilio y teléfono donde estarás. Si es por el servicio, <b>pide en ese parte</b> que se declare así. <small>Instr. 1/2013, 3.º.3 y 5.º.2</small></li>
+<li><b>Entrégalo</b> con el informe médico, en <b>sobre cerrado</b>, como máximo <b>3 días</b> después de la fecha del informe. <small>Instr. 1/2013, 4.º.3</small></li>
+<li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
+<li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú. <small>Instr. 1/2013, 4.º.6</small></li>
+<li><b>Entrega el parte de alta</b>, en sobre cerrado, como máximo al <b>día siguiente</b> de su fecha. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
+</ol>
+<h3>¿Desde cuándo cuenta?</h3>
+<p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino. Si estás pendiente de destino, desde la fecha del informe médico.</p>
+<h3>Si faltas pocos días sin parte de baja</h3>
+<p>Tienes hasta <b>4 días al año</b> por enfermedad sin descuento, con un máximo de 3 seguidos. Justifícalo a tu jefe nada más volver.</p>
+      <p class="src">Fuente: Instr. 1/2013, 9.º.2 · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15701" target="_blank" rel="noopener">Orden HAP/2802/2012, art. 3</a></p>
+<p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
+  </section>
 
-  <details class="card" id="tramite">
-    <summary>¿Cómo se tramita la baja y quién decide?</summary>
-    <div class="body">
-      <h3>Pasos</h3>
-      <ul>
-        <li><b>Avisa a tu unidad</b> al empezar la jornada y, como máximo, en <b>24 horas</b>. Puede hacerlo otra persona por ti.</li>
-        <li><b>Entrega el parte de solicitud</b> con el informe médico, en <b>sobre cerrado</b>, como máximo <b>3 días</b> después de la fecha del informe.</li>
-        <li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
-        <li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú.</li>
-        <li><b>Entrega el parte de alta</b>, en sobre cerrado, como máximo al día siguiente de su fecha.</li>
-      </ul>
-      <p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino. Si estás pendiente de destino, desde la fecha del informe médico.</p>
-      <h3>¿Quién la concede?</h3>
-      <p>El <b>jefe de tu unidad (UCO)</b>, con un informe previo de la <b>Sanidad Militar</b> que es obligatorio y vinculante: no puede decidir en contra de él.</p>
+  <section class="scr" id="s-decide" data-t="Quién decide y cómo recurrir" data-g="b" hidden>
+<div class="card body tema">
+<h3>¿Quién la concede?</h3>
+<p>El <b>jefe de tu unidad (UCO)</b>, con un informe previo de la <b>Sanidad Militar</b> que es obligatorio y vinculante: no puede decidir en contra de él.</p>
       <p>Si se prevé que dure <b>menos de 1 mes</b>, puede bastar el informe de tu médico del ISFAS.</p>
       <p>Si estás en activo <b>pendiente de destino</b>, hace de jefe el <b>Delegado o Subdelegado de Defensa</b> donde estés adscrito, o el jefe de la unidad de la que dependas.</p>
-      <h3>¿Me la pueden denegar?</h3>
-      <p>Sí, si el informe de la Sanidad Militar no la apoya. En las bajas de menos de 1 mes, tu jefe puede pedir a la Sanidad Militar que verifique el informe de tu médico, con una decisión motivada que te tiene que comunicar. <b>Si no coinciden, manda el de la Sanidad Militar.</b></p>
-      <h3>¿Me pueden dar el alta sin pedirla?</h3>
-      <p>Sí. Tu jefe puede acordarla, con resolución motivada, si lo solicita la Sanidad Militar o si no presentas el parte de confirmación después de que te lo reclamen.</p>
-      <h3>Si la baja es por el servicio</h3>
-      <p>Pídelo en el parte de solicitud. La Sanidad Militar verifica siempre el informe y se abre un expediente para averiguar la causa. Tu jefe resuelve en <b>10 días</b> como máximo desde que recibe el parte. Si va a decir que no es por el servicio, antes tiene que darte audiencia.</p>
-      <h3>Si no estás de acuerdo</h3>
-      <p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación.</p>
-      <h3>Mientras estás de baja</h3>
+<h3>¿Me la pueden denegar?</h3>
+<p>Sí, si el informe de la Sanidad Militar no la apoya. En las bajas de menos de 1 mes, tu jefe puede pedir a la Sanidad Militar que verifique el informe de tu médico, con una decisión motivada que te tiene que comunicar. <b>Si no coinciden, manda el de la Sanidad Militar.</b></p>
+<h3>¿Me pueden dar el alta sin pedirla?</h3>
+<p>Sí. Tu jefe puede acordarla, con resolución motivada, si lo solicita la Sanidad Militar o si no presentas el parte de confirmación después de que te lo reclamen.</p>
+<h3>Si no estás de acuerdo: recurso</h3>
+<p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación.</p>
+<p>Si no contestan en 3 meses, se entiende desestimado y puedes ir a los tribunales. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a122" target="_blank" rel="noopener">Ley 39/2015, art. 122</a></small></p>
+<p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
+  </section>
+
+  <section class="scr" id="s-sueldo" data-t="Cuánto cobro de baja" data-g="b" hidden>
+<div class="card body tema">
+<span class="pts">100 %</span>
+      <p>Cobras el <b>100 % de tus retribuciones básicas y complementarias</b>, calculadas sobre las ordinarias del <b>mes en que empieza la baja</b>.</p>
       <ul>
+        <li>La Instrucción no distingue entre enfermedad común y acto de servicio.</li>
+        <li><b>Productividad, dedicación especial e incentivos al rendimiento</b> no entran en ese 100 %: cada uno sigue sus propias normas.</li>
+        <li>Si tienes reducción de jornada con menos sueldo, el 100 % se calcula sobre esa cantidad reducida.</li>
+      </ul>
+      <p class="src">Fuente: Instrucción 1/2013, apartado décimo, en la redacción de la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-durante" data-t="Mientras estás de baja" data-g="b" hidden>
+<div class="card body tema">
+<h3>Lo que debes cumplir</h3>
+<ul>
         <li>Resides en tu domicilio habitual autorizado. Para estar en otro sitio, siempre dentro del territorio nacional, necesitas autorización expresa de tu jefe y un informe médico previo de la Sanidad Militar.</li>
         <li>No puedes hacer actividad profesional.</li>
         <li>Solo pueden ver tu parte tu jefe, quien gestiona la baja y el servicio médico de la unidad.</li>
       </ul>
-      <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p>
-    </div>
-  </details>
-
-  <details class="card" id="normas">
-    <summary>Toda la legislación de las bajas y qué te obliga a hacer</summary>
-    <div class="body">
-      <h3>Lo que tienes que hacer</h3>
-      <ul>
-        <li><b>Avisar</b> a tu unidad al empezar la jornada y antes de <b>24 horas</b>. <small>Instr. 1/2013, 2.º.1.c</small></li>
-        <li><b>Entregar el parte de solicitud</b> con el informe médico, en sobre cerrado, en <b>3 días</b>. <small>Instr. 1/2013, 4.º.3</small></li>
-        <li><b>Rellenarlo completo:</b> tus datos, unidad, si es enfermedad común o por el servicio, duración prevista, si hay hospital, operación, radioterapia, quimioterapia o embarazo, y domicilio y teléfono donde estarás. <small>Instr. 1/2013, 3.º.3</small></li>
-        <li><b>Pedir en ese parte</b> que se declare por el servicio, si lo es. <small>Instr. 1/2013, 5.º.2</small></li>
-        <li><b>Enviar la confirmación cada 15 días</b>, si no te atiende la Sanidad Militar. <small>Instr. 1/2013, 4.º.6</small></li>
-        <li><b>Residir en tu domicilio autorizado</b> y no trabajar en otra cosa. <small>Instr. 1/2013, 2.º.1.e y g</small></li>
-        <li><b>Entregar el alta</b> como máximo al <b>día siguiente</b>. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
+      
+<h3>Seguimiento médico</h3>
+<p>El servicio médico informa a tu jefe de tu situación a los <b>21 días</b> de baja. Para hacerte un seguimiento más directo, como pedirte informes o que acudas, necesita <b>tu consentimiento</b>. <small>Instr. 1/2013, 6.º</small></p>
+<h3>Tus derechos</h3>
+<ul>
+        <li><b>Confidencialidad</b> de tus datos médicos y copia de tu historia clínica. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a7" target="_blank" rel="noopener">Ley 41/2002, art. 7</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a18" target="_blank" rel="noopener">18</a></small></li>
+        <li><b>Vigilancia de tu salud</b> según los riesgos de tu puesto. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-899#a14" target="_blank" rel="noopener">RD 1755/2007, art. 14</a></small></li>
       </ul>
-      <p>El servicio médico informa a tu jefe de tu situación a los <b>21 días</b> de baja. Para hacerte un seguimiento más directo, como pedirte informes o que acudas, necesita <b>tu consentimiento</b>. <small>Instr. 1/2013, 6.º</small></p>
+<h3>Qué pasa si no cumples</h3>
+<ul>
+        <li><b>Falta leve:</b> no cumplir con exactitud las normas de la baja, no avisar en 24 horas sin causa justificada o faltar sin justificar menos de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a6" target="_blank" rel="noopener">LO 8/2014, art. 6.17, 19 y 20</a></small></li>
+        <li><b>Falta grave:</b> ampararte en una enfermedad supuesta, alargar la baja sin justificación o faltar sin justificar más de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a7" target="_blank" rel="noopener">LO 8/2014, art. 7.21 y 22</a></small></li>
+        <li><b>Falta muy grave:</b> negarte sin justificación a un reconocimiento médico ordenado legítimamente para comprobar si puedes prestar servicio. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a8" target="_blank" rel="noopener">LO 8/2014, art. 8.9</a></small></li>
+        <li><b>Delito:</b> faltar más de 3 días incumpliendo la normativa (3 meses y 1 día a 2 años de prisión) o simular una enfermedad para librarte del servicio (4 meses a 3 años). <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a56" target="_blank" rel="noopener">Código Penal Militar, art. 56</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a59" target="_blank" rel="noopener">59</a></small></li>
+      </ul>
+<p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
+  </section>
 
-      <h3>Si faltas pocos días sin parte de baja</h3>
-      <p>Tienes hasta <b>4 días al año</b> por enfermedad sin descuento, con un máximo de 3 seguidos. Justifícalo a tu jefe nada más volver.</p>
-      <p class="src">Fuente: Instr. 1/2013, 9.º.2 · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15701" target="_blank" rel="noopener">Orden HAP/2802/2012, art. 3</a></p>
-
-      <h3>Casos especiales</h3>
-      <ul>
+  <section class="scr" id="s-especiales" data-t="Casos especiales" data-g="b" hidden>
+<div class="card body tema">
+<h3>Si la baja es por el servicio</h3>
+<p>Pídelo en el parte de solicitud. La Sanidad Militar verifica siempre el informe y se abre un expediente para averiguar la causa. Tu jefe resuelve en <b>10 días</b> como máximo desde que recibe el parte. Si va a decir que no es por el servicio, antes tiene que darte audiencia.</p>
+<h3>Otros casos</h3>
+<ul>
         <li><b>En el extranjero:</b> vale el informe de un médico del lugar en vez del de la Sanidad Militar. <small>Instr. 1/2013, disp. adicional 1.ª</small></li>
         <li><b>Riesgo en el embarazo o la lactancia:</b> mismo trámite, indicándolo en el parte. <small>Instr. 1/2013, disp. adicional 2.ª</small></li>
         <li><b>Pendiente de destino, en activo:</b> entregas los partes en la Delegación o Subdelegación de Defensa donde estés adscrito, o al jefe de la unidad de la que dependas. La baja cuenta desde la fecha del informe médico. El expediente psicofísico lo abre el Mando o Jefatura de Personal. <small>Instr. 1/2013, disp. adicional 3.ª, añadida por la Instr. 35/2016</small></li>
         <li><b>Recaída:</b> si vuelves a estar de baja por lo mismo en menos de 6 meses, el médico debe marcarlo en el informe. No empieza una baja nueva. <small>Instr. 1/2013, 10.º.2 y anexo I</small></li>
         <li><b>Violencia de género:</b> cobras el 100 %, como en el resto de bajas. <small>Instr. 1/2013, 10.º.1</small></li>
       </ul>
+<p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
+  </section>
 
-      <h3>Qué pasa si no cumples</h3>
-      <ul>
-        <li><b>Falta leve:</b> no cumplir con exactitud las normas de la baja, no avisar en 24 horas sin causa justificada o faltar sin justificar menos de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a6" target="_blank" rel="noopener">LO 8/2014, art. 6.17, 19 y 20</a></small></li>
-        <li><b>Falta grave:</b> ampararte en una enfermedad supuesta, alargar la baja sin justificación o faltar sin justificar más de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a7" target="_blank" rel="noopener">LO 8/2014, art. 7.21 y 22</a></small></li>
-        <li><b>Falta muy grave:</b> negarte sin justificación a un reconocimiento médico ordenado legítimamente para comprobar si puedes prestar servicio. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a8" target="_blank" rel="noopener">LO 8/2014, art. 8.9</a></small></li>
-        <li><b>Delito:</b> faltar más de 3 días incumpliendo la normativa (3 meses y 1 día a 2 años de prisión) o simular una enfermedad para librarte del servicio (4 meses a 3 años). <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a56" target="_blank" rel="noopener">Código Penal Militar, art. 56</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a59" target="_blank" rel="noopener">59</a></small></li>
+  <section class="scr" id="s-abre" data-t="Cuándo me abren expediente" data-g="e" hidden>
+<div class="card body tema">
+
+<h3>Militar de carrera</h3>
+<p>Cuando se presuma que la insuficiencia es <b>definitiva</b> y, en todo caso, a los <b>12 meses</b> de baja.</p>
+<h3>Militar temporal</h3>
+<p>Cuando se presuma definitiva, a los <b>6 meses</b> de baja o al <b>terminar el compromiso</b>.</p>
+<h3>Recaídas</h3>
+<p>Si vuelves a estar de baja por el mismo proceso antes de que pasen 6 meses, los periodos se suman.</p>
+      <div class="box">El RD 944/2001 (art. 8.4) habla de 2 años y 1 año. La Ley 39/2007, posterior y de rango superior, fija 12 y 6 meses.</div>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219#a8" target="_blank" rel="noopener">RD 944/2001, art. 8</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-expediente" data-t="Qué pasa durante el expediente" data-g="e" hidden>
+<div class="card body tema">
+<ul>
+        <li><b>Cesas en tu destino</b>, si lo tienes, y sigues en la misma situación administrativa hasta que acabe el expediente.</li>
+        <li>Si eres <b>temporal</b>, tu compromiso se prorroga hasta que termine.</li>
       </ul>
-
-      <h3>Tus derechos</h3>
-      <ul>
-        <li><b>Confidencialidad</b> de tus datos médicos y copia de tu historia clínica. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a7" target="_blank" rel="noopener">Ley 41/2002, art. 7</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a18" target="_blank" rel="noopener">18</a></small></li>
-        <li><b>Recurso de alzada</b> en 1 mes. Si no contestan en 3 meses, se entiende desestimado y puedes ir a los tribunales. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a122" target="_blank" rel="noopener">Ley 39/2015, art. 122</a></small></li>
-        <li><b>Vigilancia de tu salud</b> según los riesgos de tu puesto. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-899#a14" target="_blank" rel="noopener">RD 1755/2007, art. 14</a></small></li>
+<h3>«Disponible»</h3>
+<p>Durante el expediente cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).</p>
+      <p class="note">Fuente: guías de desvinculación de cada Ejército. Es una gestión interna, no una situación administrativa regulada.</p>
+<h3>Quién decide</h3>
+<p>Un <b>órgano médico pericial</b> emite dictamen y un <b>órgano de evaluación</b> de tu Ejército informa. Resuelve el <b>Ministro de Defensa</b>.</p>
+<h3>Plazos</h3>
+<ul>
+        <li>Máximo <b>6 meses</b> para resolver. Si pasa el plazo sin resolución, el silencio es desestimatorio.</li>
+        <li>Si te declaran con limitaciones, se pueden revisar a partir de <b>1 año</b>, por mejoría o agravación, salvo que tu resolución fije un plazo menor.</li>
       </ul>
+<h3>Si eres temporal y no sigues</h3>
+<p>Si el expediente no acaba en retiro y se resuelve tu compromiso, tu asistencia sanitaria pasa al Sistema Nacional de Salud.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a120" target="_blank" rel="noopener">Ley 39/2007, arts. 120 y 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219" target="_blank" rel="noopener">RD 944/2001, arts. 8, 9, 10 y 12</a></p>
+</div>
+  </section>
 
-      <h3>Todas las normas</h3>
-      <p><b>La baja</b></p>
+  <section class="scr" id="s-destino" data-t="Mi destino al terminar" data-g="e" hidden>
+<div class="card body tema">
+
+<h3>Útil con limitaciones por el servicio</h3>
+<p>Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, desde el día siguiente a que se publique en el <b>BOD</b> tu cambio de situación. En ese plazo no te pueden dar destino forzoso.</p>
+      <p>Si no la pides en ese mes, pierdes este derecho y pasas a la preferencia de 6 meses.</p>
+<h3>Útil y apto, o limitaciones no derivadas del servicio</h3>
+<p>Tienes <b>preferencia durante 6 meses</b>, desde que se publica la resolución en el <b>BOD</b>, para las vacantes de concurso de méritos o antigüedad en el municipio de tu última unidad en territorio nacional. En ese plazo no te pueden dar destino forzoso.</p>
+      <div class="box warn">Pierdes esta preferencia si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-6097#a18" target="_blank" rel="noopener">RD 456/2011 (Reglamento de destinos), art. 18</a>, en la redacción del RD 484/2025 (en vigor desde el 1-7-2025)</p>
+</div>
+  </section>
+
+  <section class="scr" id="s-regimen" data-t="Qué pensión me toca" data-g="p" hidden>
+<div class="card body tema">
+
+<h3>¿Qué régimen te toca?</h3>
+<ul>
+        <li><b>Ingresaste antes de 2011:</b> Clases Pasivas.</li>
+        <li><b>Ingresaste desde el 1 de enero de 2011:</b> Régimen General de la Seguridad Social. Si es en acto de servicio, cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">LGSS, disp. adicional 3.ª</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015</a></p>
+<div class="btns col"><a class="bt" href="#clases">INGRESÉ ANTES DE 2011</a><a class="bt" href="#desde2011">INGRESÉ DESDE 2011</a></div>
+<h3>Seguir vinculado a las FAS</h3>
+<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes mantener una vinculación especial, adscrito a una unidad.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121.5</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-clases" data-t="Ingresé antes de 2011" data-g="p" hidden>
+<div class="card body tema">
+<h3>Pensión ordinaria (no es acto de servicio)</h3>
+<ul>
+        <li>Se suman los años que te falten hasta la edad de retiro forzoso.</li>
+        <li>Con <b>menos de 20 años de servicio</b>, si puedes trabajar en otra cosa, se reduce un <b>5 %</b> por cada año completo que te falte hasta 20. El máximo es el <b>25 %</b>, con 15 años o menos.</li>
+        <li>Si empeoras y quedas incapacitado para todo trabajo antes de la edad de retiro forzoso, puedes pedir que te quiten la reducción.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a31" target="_blank" rel="noopener">RDL 670/1987, art. 31.4</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-20744" target="_blank" rel="noopener">Ley 2/2008, disp. adicional 13.ª</a></p>
+<h3>Pensión extraordinaria (acto de servicio)</h3>
+<ul>
+        <li>Se genera si la incapacidad permanente o inutilidad se produce, por accidente o enfermedad, <b>en acto de servicio o como consecuencia de él</b>.</li>
+        <li>Si es enfermedad, debe constar como adquirida directamente en acto de servicio o por la naturaleza del servicio.</li>
+        <li>Se <b>presume acto de servicio</b>, salvo prueba en contrario, si ocurre en el lugar y tiempo de trabajo.</li>
+        <li>La concede el <b>INSS</b>. Si fue acto de servicio lo determina <b>Defensa</b>.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a47" target="_blank" rel="noopener">RDL 670/1987 (Clases Pasivas), art. 47</a></p>
+<h3>Si eres militar temporal</h3>
+<ul>
+        <li><b>Incapacitado para todo trabajo:</b> pensión de retiro, ordinaria o extraordinaria.</li>
+        <li><b>Incapacitado solo para la profesión militar:</b> se resuelve tu compromiso y cobras el <b>55 %</b> de la pensión anterior.</li>
+        <li><b>Limitado para algunos destinos por acto de servicio:</b> una indemnización en un solo pago.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-2147" target="_blank" rel="noopener">RD 71/2019, arts. 6, 7 y 8</a></p>
+<h3>¿Puedo trabajar cobrando la pensión?</h3>
+<p>Si no estás incapacitado para todo trabajo, sí, en una actividad distinta a la que hacías para el Estado. Mientras trabajes, cobras el <b>75 %</b> de la pensión si tenías más de 20 años de servicio, o el <b>55 %</b> si tenías menos.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a33" target="_blank" rel="noopener">RDL 670/1987, art. 33</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-desde2011" data-t="Ingresé desde 2011" data-g="p" hidden>
+<div class="card body tema">
+<h3>Quién paga y plazos</h3>
+<ul>
+        <li><b>Pensión de incapacidad</b> (total o absoluta) y complemento por acto de servicio: la <b>Seguridad Social</b>.</li>
+        <li><b>Gran invalidez</b> y <b>lesiones permanentes no invalidantes</b> (estas, en acto de servicio): el <b>ISFAS</b>.</li>
+        <li><b>Pídela tú al INSS</b> cuando Defensa resuelva tu retiro o el fin de tu compromiso. Si es acto de servicio, puede tocar pedirla a la mutua que lo cubra.</li>
+        <li>Tienes <b>3 meses</b> desde esa resolución para cobrar desde el día siguiente a ella. Si la pides más tarde, solo te pagan 3 meses de atrasos como máximo.</li>
+        <li>Si el INSS no contesta en <b>135 días</b>, se entiende denegada y puedes reclamar.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015, arts. 3, 7, 8, 13 y 14</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-isfas" data-t="Ayudas del ISFAS" data-g="p" hidden>
+<div class="card body tema">
+<h3>Pensión de inutilidad del ISFAS</h3>
+<div class="box warn">Si ingresaste <b>desde 2011, también puedes pedirla</b>: la ley del ISFAS no te excluye y hay juristas que entienden que conservas sus prestaciones. No está claro cómo se calcula en tu caso, porque la ley usa la pensión de Clases Pasivas. Solicítala y pide la respuesta por escrito.</div>
+      <ul>
+        <li>Solo si quedas incapacitado de forma <b>absoluta y permanente para todo trabajo</b>, oficio o profesión.</li>
+        <li>Al declararse el retiro debes estar en <b>servicio activo</b> o servicios especiales. En reserva, solo si ocupabas destino (también si cesaste en él al abrirse el expediente).</li>
+        <li>Cobras la diferencia entre tu pensión de Clases Pasivas y el <b>100 % del haber regulador</b>. Si la causa es acto de servicio, la pensión de Clases Pasivas se calcula sobre el 200 %. Mínimo: el 7 % del haber regulador.</li>
+        <li>Puedes pedirla en cualquier momento. Si la pides en los <b>4 primeros años</b>, cobras desde el mes siguiente al retiro.</li>
+        <li>Si el grado no es absoluto, puedes pedir revisión a los <b>3 años</b> del retiro, si no has llegado a la edad de retiro forzoso.</li>
+      </ul>
+<h3>Gran invalidez</h3>
+<p>Si necesitas a otra persona para los actos esenciales de la vida: el 50 % de la pensión de Clases Pasivas, con un tope. Si ingresaste desde 2011 también depende del ISFAS, pero pregúntale sobre qué cantidad se calcula.</p>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a22" target="_blank" rel="noopener">RDL 1/2000, arts. 22 y 23</a></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-normas" data-t="Toda la legislación" data-g="n" hidden>
+<div class="card body tema">
+<p><b>La baja</b></p>
       <ul>
         <li><a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013</a>: el trámite completo.</li>
         <li><b>Instrucción 35/2016</b> (BOD núm. 108, de 3-6-2016): bajas de los pendientes de destino y casilla de recaída en el informe médico.</li>
@@ -248,156 +455,21 @@
         <li><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121" target="_blank" rel="noopener">RDL 1/2000</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-22306" target="_blank" rel="noopener">RD 1726/2007</a>: prestaciones del ISFAS.</li>
       </ul>
       <p class="note">Cotejado con el BOE y el BOD en diciembre de 2026.</p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>¿Cuánto cobro de baja?</summary>
-    <div class="body">
-      <span class="pts">100 %</span>
-      <p>Cobras el <b>100 % de tus retribuciones básicas y complementarias</b>, calculadas sobre las ordinarias del <b>mes en que empieza la baja</b>.</p>
-      <ul>
-        <li>La Instrucción no distingue entre enfermedad común y acto de servicio.</li>
-        <li><b>Productividad, dedicación especial e incentivos al rendimiento</b> no entran en ese 100 %: cada uno sigue sus propias normas.</li>
-        <li>Si tienes reducción de jornada con menos sueldo, el 100 % se calcula sobre esa cantidad reducida.</li>
-      </ul>
-      <p class="src">Fuente: Instrucción 1/2013, apartado décimo, en la redacción de la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>¿Cuándo me abren expediente psicofísico?</summary>
-    <div class="body">
-      <h3>Militar de carrera</h3>
-      <p>Cuando se presuma que la insuficiencia es <b>definitiva</b> y, en todo caso, a los <b>12 meses</b> de baja.</p>
-      <h3>Militar temporal</h3>
-      <p>Cuando se presuma definitiva, a los <b>6 meses</b> de baja o al <b>terminar el compromiso</b>.</p>
-      <h3>Recaídas</h3>
-      <p>Si vuelves a estar de baja por el mismo proceso antes de que pasen 6 meses, los periodos se suman.</p>
-      <div class="box">El RD 944/2001 (art. 8.4) habla de 2 años y 1 año. La Ley 39/2007, posterior y de rango superior, fija 12 y 6 meses.</div>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219#a8" target="_blank" rel="noopener">RD 944/2001, art. 8</a></p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>¿Qué pasa durante el expediente?</summary>
-    <div class="body">
-      <ul>
-        <li><b>Cesas en tu destino</b>, si lo tienes, y sigues en la misma situación administrativa hasta que acabe el expediente.</li>
-        <li>Si eres <b>temporal</b>, tu compromiso se prorroga hasta que termine.</li>
-      </ul>
-      <h3>«Disponible»</h3>
-      <p>Durante el expediente cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).</p>
-      <p class="note">Fuente: guías de desvinculación de cada Ejército. Es una gestión interna, no una situación administrativa regulada.</p>
-      <h3>Quién decide</h3>
-      <p>Un <b>órgano médico pericial</b> emite dictamen y un <b>órgano de evaluación</b> de tu Ejército informa. Resuelve el <b>Ministro de Defensa</b>.</p>
-      <h3>Plazos</h3>
-      <ul>
-        <li>Máximo <b>6 meses</b> para resolver. Si pasa el plazo sin resolución, el silencio es desestimatorio.</li>
-        <li>Si te declaran con limitaciones, se pueden revisar a partir de <b>1 año</b>, por mejoría o agravación, salvo que tu resolución fije un plazo menor.</li>
-      </ul>
-      <h3>Si eres temporal y no sigues</h3>
-      <p>Si el expediente no acaba en retiro y se resuelve tu compromiso, tu asistencia sanitaria pasa al Sistema Nacional de Salud.</p>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a120" target="_blank" rel="noopener">Ley 39/2007, arts. 120 y 121</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2001-15219" target="_blank" rel="noopener">RD 944/2001, arts. 8, 9, 10 y 12</a></p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>¿Y mi destino al terminar?</summary>
-    <div class="body">
-      <h3>Útil con limitaciones por el servicio</h3>
-      <p>Tienes <b>1 mes</b> para pedir una vacante habilitada en el municipio que elijas, desde el día siguiente a que se publique en el <b>BOD</b> tu cambio de situación. En ese plazo no te pueden dar destino forzoso.</p>
-      <p>Si no la pides en ese mes, pierdes este derecho y pasas a la preferencia de 6 meses.</p>
-      <h3>Útil y apto, o limitaciones no derivadas del servicio</h3>
-      <p>Tienes <b>preferencia durante 6 meses</b>, desde que se publica la resolución en el <b>BOD</b>, para las vacantes de concurso de méritos o antigüedad en el municipio de tu última unidad en territorio nacional. En ese plazo no te pueden dar destino forzoso.</p>
-      <div class="box warn">Pierdes esta preferencia si ascendiste durante el expediente y cesaste por ello, o si no tenías destino cuando se abrió.</div>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2011-6097#a18" target="_blank" rel="noopener">RD 456/2011 (Reglamento de destinos), art. 18</a>, en la redacción del RD 484/2025 (en vigor desde el 1-7-2025)</p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>Pensiones si no puedes seguir</summary>
-    <div class="body">
-      <h3>¿Qué régimen te toca?</h3>
-      <ul>
-        <li><b>Ingresaste antes de 2011:</b> Clases Pasivas.</li>
-        <li><b>Ingresaste desde el 1 de enero de 2011:</b> Régimen General de la Seguridad Social. Si es en acto de servicio, cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.</li>
-      </ul>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">LGSS, disp. adicional 3.ª</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015</a></p>
-
-      <h3>Si ingresaste desde 2011: quién paga y plazos</h3>
-      <ul>
-        <li><b>Pensión de incapacidad</b> (total o absoluta) y complemento por acto de servicio: la <b>Seguridad Social</b>.</li>
-        <li><b>Gran invalidez</b> y <b>lesiones permanentes no invalidantes</b> (estas, en acto de servicio): el <b>ISFAS</b>.</li>
-        <li><b>Pídela tú al INSS</b> cuando Defensa resuelva tu retiro o el fin de tu compromiso. Si es acto de servicio, puede tocar pedirla a la mutua que lo cubra.</li>
-        <li>Tienes <b>3 meses</b> desde esa resolución para cobrar desde el día siguiente a ella. Si la pides más tarde, solo te pagan 3 meses de atrasos como máximo.</li>
-        <li>Si el INSS no contesta en <b>135 días</b>, se entiende denegada y puedes reclamar.</li>
-      </ul>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015, arts. 3, 7, 8, 13 y 14</a></p>
-
-      <h3>Pensión ordinaria de Clases Pasivas (no es acto de servicio)</h3>
-      <ul>
-        <li>Se suman los años que te falten hasta la edad de retiro forzoso.</li>
-        <li>Con <b>menos de 20 años de servicio</b>, si puedes trabajar en otra cosa, se reduce un <b>5 %</b> por cada año completo que te falte hasta 20. El máximo es el <b>25 %</b>, con 15 años o menos.</li>
-        <li>Si empeoras y quedas incapacitado para todo trabajo antes de la edad de retiro forzoso, puedes pedir que te quiten la reducción.</li>
-      </ul>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a31" target="_blank" rel="noopener">RDL 670/1987, art. 31.4</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-20744" target="_blank" rel="noopener">Ley 2/2008, disp. adicional 13.ª</a></p>
-
-      <h3>Militares temporales (ingreso antes de 2011)</h3>
-      <ul>
-        <li><b>Incapacitado para todo trabajo:</b> pensión de retiro, ordinaria o extraordinaria.</li>
-        <li><b>Incapacitado solo para la profesión militar:</b> se resuelve tu compromiso y cobras el <b>55 %</b> de la pensión anterior.</li>
-        <li><b>Limitado para algunos destinos por acto de servicio:</b> una indemnización en un solo pago.</li>
-      </ul>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2019-2147" target="_blank" rel="noopener">RD 71/2019, arts. 6, 7 y 8</a></p>
-
-      <h3>¿Puedo trabajar cobrando la pensión?</h3>
-      <p>Si no estás incapacitado para todo trabajo, sí, en una actividad distinta a la que hacías para el Estado. Mientras trabajes, cobras el <b>75 %</b> de la pensión si tenías más de 20 años de servicio, o el <b>55 %</b> si tenías menos.</p>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a33" target="_blank" rel="noopener">RDL 670/1987, art. 33</a></p>
-
-      <h3>Pensión extraordinaria (acto de servicio)</h3>
-      <ul>
-        <li>Se genera si la incapacidad permanente o inutilidad se produce, por accidente o enfermedad, <b>en acto de servicio o como consecuencia de él</b>.</li>
-        <li>Si es enfermedad, debe constar como adquirida directamente en acto de servicio o por la naturaleza del servicio.</li>
-        <li>Se <b>presume acto de servicio</b>, salvo prueba en contrario, si ocurre en el lugar y tiempo de trabajo.</li>
-        <li>La concede el <b>INSS</b>. Si fue acto de servicio lo determina <b>Defensa</b>.</li>
-      </ul>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a47" target="_blank" rel="noopener">RDL 670/1987 (Clases Pasivas), art. 47</a></p>
-
-      <h3>Pensión de inutilidad del ISFAS</h3>
-      <div class="box warn">Si ingresaste <b>desde 2011, también puedes pedirla</b>: la ley del ISFAS no te excluye y hay juristas que entienden que conservas sus prestaciones. No está claro cómo se calcula en tu caso, porque la ley usa la pensión de Clases Pasivas. Solicítala y pide la respuesta por escrito.</div>
-      <ul>
-        <li>Solo si quedas incapacitado de forma <b>absoluta y permanente para todo trabajo</b>, oficio o profesión.</li>
-        <li>Al declararse el retiro debes estar en <b>servicio activo</b> o servicios especiales. En reserva, solo si ocupabas destino (también si cesaste en él al abrirse el expediente).</li>
-        <li>Cobras la diferencia entre tu pensión de Clases Pasivas y el <b>100 % del haber regulador</b>. Si la causa es acto de servicio, la pensión de Clases Pasivas se calcula sobre el 200 %. Mínimo: el 7 % del haber regulador.</li>
-        <li>Puedes pedirla en cualquier momento. Si la pides en los <b>4 primeros años</b>, cobras desde el mes siguiente al retiro.</li>
-        <li>Si el grado no es absoluto, puedes pedir revisión a los <b>3 años</b> del retiro, si no has llegado a la edad de retiro forzoso.</li>
-      </ul>
-      <h3>Gran invalidez</h3>
-      <p>Si necesitas a otra persona para los actos esenciales de la vida: el 50 % de la pensión de Clases Pasivas, con un tope. Si ingresaste desde 2011 también depende del ISFAS, pero pregúntale sobre qué cantidad se calcula.</p>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a22" target="_blank" rel="noopener">RDL 1/2000, arts. 22 y 23</a></p>
-
-      <h3>Seguir vinculado a las FAS</h3>
-      <p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes mantener una vinculación especial, adscrito a una unidad.</p>
-      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2007-19880#a121" target="_blank" rel="noopener">Ley 39/2007, art. 121.5</a></p>
-    </div>
-  </details>
-
-  <details class="card">
-    <summary>Lo que no encontrarás aquí</summary>
-    <div class="body">
-      <ul>
+<h3>Lo que no encontrarás aquí</h3>
+<ul>
         <li><b>Tiempos de espera del hospital militar:</b> no hay fuente oficial publicada.</li>
         <li><b>Definición de «acto de servicio»:</b> estas normas no la dan; lo determina Defensa en cada caso.</li>
         <li><b>Cuantía exacta de tu pensión:</b> depende de tu haber regulador y tus años de servicio.</li>
       </ul>
-    </div>
-  </details>
+</div>
+  </section>
+
 </main>
+<nav id="nav" aria-label="Principal"><a href="#inicio"><span aria-hidden="true">🏠</span>Inicio</a><a href="#caso"><span aria-hidden="true">🎯</span>Tu caso</a><a href="#pension"><span aria-hidden="true">🧮</span>Pensión</a><a href="#normas"><span aria-hidden="true">📚</span>Normas</a></nav>
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='1.8';$('#ver').textContent=VERSION;
+const VERSION='2.0';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -427,14 +499,31 @@ const src=s=>`<p class="src">Fuente: ${s}</p>`;
 let ev=[];
 const row=(t,d,e)=>{if(e)ev.push({d,t:e});return `<div class="row"><span>${t}<small>${falta(d)}</small></span><span class="pts">${F(d)}</span></div>`};
 
+/* Cada apartado del resultado se pliega; se abren solos el primero y los que piden un dato */
+let prox=null,abiertos={};
+const MAS={'Qué cobras':'sueldo','Cuándo se abre tu expediente':'abre','Tu expediente':'expediente','Tu destino si sigues':'destino','Tu destino':'destino',
+  'Si no puedes seguir':'regimen','Si acaba en retiro':'regimen','Pensiones':'regimen'};
+function bloques(h){
+  const p=h.split(/<h3>(.*?)<\/h3>/);let o='';
+  for(let i=1;i<p.length;i+=2){const t=p[i],c=p[i+1],ab=t in abiertos?abiertos[t]:i===1||/Pon la fecha|Pon las dos|Revisa las fechas|posterior a hoy|no se suman|Marca cuándo/.test(c);
+    o+=`<details${ab?' open':''}><summary>${t}</summary>${c}${MAS[t]?`<p><a href="#${MAS[t]}">Más sobre esto</a></p>`:''}</details>`}
+  return o;
+}
+/* Resumen de tu caso en el inicio */
+function casa(){
+  const ok=!$('#out').hidden,N={c:'De carrera',t:'Temporal',baja:'de baja',exp:'con expediente abierto',res:'expediente resuelto'};
+  $('#hc-t').textContent=ok?'Tu caso: '+N[st.tipo].toLowerCase()+', '+N[st.fase]:'Tu caso';
+  $('#hc-s').textContent=!ok?'3 preguntas y te digo tus fechas, lo que cobras y tus derechos':prox?prox.t+': '+F(prox.d)+' ('+falta(prox.d)+')':'Toca para verlo o cambiarlo';
+}
 function paint(){
   document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]===b.dataset.v)));
+  $('#q-as').hidden=!st.tipo;$('#q-fase').hidden=!st.tipo||!st.as;$('#reset').hidden=!st.tipo;
   const {tipo,as,fase,ing}=st,res=fase!=='res'||(st.res==='nores'&&tipo!=='t')?'':st.res;
   $('#f-baja').hidden=fase!=='baja';$('#f-exp').hidden=fase!=='exp';$('#f-res').hidden=fase!=='res';
   $('#f-fin').hidden=tipo!=='t';$('#f-rec').hidden=!st.rec;
   $('#b-nores').hidden=tipo!=='t';$('#f-bod').hidden=res!=='apto'&&res!=='lim';$('#f-not').hidden=res!=='ret';
   $('#f-ing').hidden=fase!=='exp'&&res!=='ret'&&res!=='nores'&&!(res==='lim'&&tipo==='t'&&as!=='no');
-  if(!tipo||!as||!fase||(fase==='res'&&!res)){$('#out').hidden=true;return}
+  if(!tipo||!as||!fase||(fase==='res'&&!res)){$('#out').hidden=true;prox=null;casa();return}
   ev=[];let h='';
   const sv=as!=='no',dudas=as==='ns';
   // Cobro
@@ -463,7 +552,7 @@ function paint(){
         +`<p class="note">Puede abrirse antes si se presume que la insuficiencia es definitiva.</p>`;
     }
     h+=`<p>Cuando se abra, cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).${tipo==='t'?' Tu compromiso se prorroga hasta que termine el expediente.':''}</p>`+src(SRC.l39);
-    h+=`<p><a href="#tramite" id="ir-tr">Cómo se tramita la baja y quién decide</a></p>`;
+    h+=`<p><a href="#pasos">Cómo se pide la baja, paso a paso</a></p>`;
   }
   // Expediente abierto
   if(fase==='exp'){
@@ -519,11 +608,13 @@ function paint(){
     if(sv)h+=`<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes pedir una vinculación especial, adscrito a una unidad.</p>`+src(SRC.l39+'.5');
     if(tmp&&res!=='ret')h+=`<p class="note">Si tu compromiso se resuelve sin retiro, tu asistencia sanitaria pasa al Sistema Nacional de Salud (Ley 39/2007, art. 121).</p>`;
   }
-  ev=ev.filter(e=>e.d>=hoy);
-  if(ev.length)h+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes.</p>`;
-  $('#outb').innerHTML=h;$('#out').hidden=false;
+  const fe=ev.slice().sort((a,b)=>a.d-b.d);ev=ev.filter(e=>e.d>=hoy);prox=fe.find(e=>e.d>=hoy)||null;
+  h=bloques(h);let c0='';
+  if(fe.length)c0=`<span class="title">Tus fechas</span>`+fe.map(e=>row(e.t,e.d)).join('');
+  if(ev.length)c0+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes.</p>`;
+  $('#outb').innerHTML=c0+h;$('#out').hidden=false;casa();
+  $('#outb').querySelectorAll('summary').forEach(s=>s.onclick=()=>{abiertos[s.textContent]=!s.parentNode.open});
   const c=$('#cal');if(c)c.onclick=ics;
-  const tr=$('#ir-tr');if(tr)tr.onclick=()=>{$('#tramite').open=true};
 }
 function ics(){
   const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
@@ -537,6 +628,7 @@ document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{
 ids.forEach(i=>$('#'+i).addEventListener('input',e=>{st[i]=e.target.value;save();paint()}));
 $('#rec').addEventListener('change',e=>{st.rec=e.target.checked;save();paint()});
 ids.forEach(i=>{$('#'+i).value=st[i]||''});$('#rec').checked=!!st.rec;
+$('#reset').onclick=()=>{if(!confirm('¿Borrar tus respuestas de «Tu caso»?'))return;st={};abiertos={};save();ids.forEach(i=>{$('#'+i).value=''});$('#rec').checked=false;paint();scrollTo(0,0)};
 paint();
 
 /* ---- Calculadora de pensión (Clases Pasivas, datos 2026) ---- */
@@ -602,6 +694,61 @@ function pcalc(){
 }
 ['p-nac','p-ret','p-edad'].forEach(i=>{$('#'+i).value=pe[i]||''});
 trRows();ppaint();
+
+/* ---- Pantallas ---- */
+const VIEJO={tramite:'pasos'},scrs=[...document.querySelectorAll('.scr')],temas=scrs.filter(s=>s.dataset.g);
+temas.forEach((s,i)=>{const n=temas[i+1];
+  if(n&&n.dataset.g===s.dataset.g)s.insertAdjacentHTML('beforeend',`<a class="tile" href="#${n.id.slice(2)}"><span><small>Siguiente</small><b>${n.dataset.t}</b></span></a>`)});
+let act='',nav=0,yIni=0,volver=false;
+history.scrollRestoration='manual';
+function ir(){
+  let [id,n]=decodeURIComponent(location.hash.slice(1)).split('/');id=VIEJO[id]||id;
+  if(!document.getElementById('s-'+id)||!id)id='inicio';
+  if(act==='inicio')yIni=yAnt;
+  const s=$('#s-'+id),ini=id==='inicio',primera=!act;act=id;
+  scrs.forEach(x=>x.hidden=x!==s);document.body.classList.toggle('in',!ini);$('#bar').hidden=ini;
+  $('#bart').textContent=s.dataset.t||'';document.title=ini?'Bajas FAS':s.dataset.t+' · Bajas FAS';
+  document.querySelectorAll('#nav a').forEach(a=>{const o=a.hash==='#'+id;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
+  const h=n!==undefined&&s.querySelectorAll('h3')[+n];
+  if(h)h.scrollIntoView();else scrollTo(0,ini&&volver?yIni:0);
+  if(!ini&&!primera)$('#bart').focus({preventScroll:true});
+  volver=false;yAnt=scrollY;
+}
+let yAnt=0;addEventListener('scroll',()=>{yAnt=scrollY},{passive:true});
+addEventListener('popstate',()=>{volver=true});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();
+  if(a.hash==='#'+act){scrollTo(0,0);return}
+  nav++;history.pushState(nav,'',a.hash);ir()});
+addEventListener('hashchange',ir);
+$('#back').onclick=()=>{if(history.state>0)history.back();else{history.replaceState(0,'','#inicio');ir()}};
+
+/* ---- Buscador ---- */
+const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const VAC=new Set('a al con cual cuando cuanto cuantos cuanta como de del donde el en es esta estoy hay la las lo los me mi mis no o para por puedo pueden que quien se si sin son su tengo un una y yo'.split(' '));
+const SIN={dinero:'cobr sueldo',nomina:'cobr sueldo',salario:'sueldo cobr',paga:'cobr sueldo pension',cobro:'cobr sueldo',viaje:'territorio',viajar:'territorio',vacaciones:'territorio',salir:'territorio',casa:'domicilio',
+  accidente:'accidente acto servicio',recurrir:'recurso recurr',reclamar:'recurso reclam',rechazar:'deneg',rechazada:'deneg',negar:'deneg',castigo:'cumples',sancion:'cumples',arresto:'cumples',multa:'cumples',tribunal:'pericial juntas tribunal',
+  junta:'junta pericial',tropa:'tropa temporal',maper:'maper disponible',embarazada:'embaraz',trabajar:'trabaj actividad',jubilacion:'retiro pension',inss:'inss seguridad',psicologo:'medic',medico:'medic',vacante:'vacante destino',traslado:'destino vacante',justificante:'justific parte',papeles:'parte',plazos:'plazo dias meses',invalidez:'invalidez incapac inutilidad',retirar:'retiro',volver:'alta destino'};
+const raiz=w=>w.length>5?w.slice(0,Math.max(5,w.length-2)):w.replace(/s$/,'');
+const IDX=[];
+temas.forEach(s=>{const id=s.id.slice(2);let c={id,n:'',t:s.dataset.t,h:'',x:''},k=-1;
+  [...s.firstElementChild.children].forEach(e=>{if(e.tagName==='H3'){if(c.x)IDX.push(c);k++;c={id,n:'/'+k,t:s.dataset.t,h:e.textContent,x:''}}else if(!e.classList.contains('src'))c.x+=e.textContent.replace(/\s+/g,' ').trim()+' '});
+  if(c.x)IDX.push(c)});
+[['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
+IDX.forEach(c=>{c.H=nz(c.h||c.t);c.T=nz(c.t);c.X=nz(c.x)});
+function buscar(){
+  const v=$('#bus').value.trim(),r=$('#res'),ws=nz(v).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!VAC.has(w));
+  const on=v.length>1&&ws.length>0;$('#menu').hidden=on;r.hidden=!on;r.textContent='';if(!on)return;
+  const gs=ws.map(w=>[raiz(w),...(SIN[w]||'').split(' ').filter(Boolean)]),en=(s,k)=>(' '+s).search(new RegExp('[^a-z0-9]'+k));
+  const L=IDX.map(c=>{let p=0;for(const g of gs){let m=0;g.forEach((k,i)=>{if(en(c.H,k)>=0)m=Math.max(m,i?6:7);else if(en(c.T,k)>=0)m=Math.max(m,i?3:5);else if(en(c.X,k)>=0)m=Math.max(m,i?1:2)});if(!m)return null;p+=m}return {c,p}}).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,12);
+  if(!L.length){const p=document.createElement('p');p.className='note';p.textContent='No hay nada con «'+v+'». Prueba con otra palabra, por ejemplo «plazo» o «sueldo».';r.append(p);return}
+  L.forEach(({c})=>{const a=document.createElement('a'),s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');
+    a.className='tile';a.href='#'+c.id+c.n;b.textContent=c.h||c.t;
+    let i=0;for(const k of gs.flat()){const j=en(c.X,k);if(j>=0){i=j;break}}
+    i=i>40?c.x.lastIndexOf(' ',i-25)+1:0;
+    m.textContent=(c.h?c.t+' · ':'')+(i?'…':'')+c.x.slice(i,i+90).trim()+'…';s.append(b,m);a.append(s);r.append(a)});
+}
+$('#bus').addEventListener('input',buscar);
+ir();
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
 </script>
 </body>

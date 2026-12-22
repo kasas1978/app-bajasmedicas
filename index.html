@@ -101,6 +101,10 @@
   .tema{padding:18px}.tema>:first-child{margin-top:0}.tema>:last-child{margin-bottom:0}
   .tema h3{color:var(--purple);font-size:1.05rem;margin:24px 0 8px;scroll-margin-top:76px}
   .tema small{color:var(--muted)}
+  .ap{border-top:1px solid #374151;scroll-margin-top:66px}.ap>summary{padding:12px 0;text-transform:none;letter-spacing:0;line-height:1.35}
+  .ap .le{padding-left:18px}
+  .pasos ul{list-style:disc;padding-left:18px;margin:8px 0 0}
+  .body .pasos ul li{padding:0;margin-bottom:6px;min-height:0;counter-increment:none}.pasos ul li::before{content:none}
   .pasos{list-style:none;counter-reset:p;margin:0 0 12px;padding:0}
   .body .pasos li{counter-increment:p;position:relative;padding-left:44px;margin-bottom:16px;min-height:32px}
   .pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;
@@ -145,6 +149,7 @@
 <a class="tile" href="#desde2011"><span class="ic" aria-hidden="true">🏥</span><span><b>Ingresé desde 2011</b><small>Seguridad Social: quién paga y plazos</small></span></a>
 <a class="tile" href="#isfas"><span class="ic" aria-hidden="true">🤝</span><span><b>Ayudas del ISFAS</b><small>Pensión de inutilidad y gran invalidez</small></span></a>
 <h2 class="grp">Normas</h2>
+<a class="tile" href="#norma"><span class="ic" aria-hidden="true">📖</span><span><b>La norma, punto por punto</b><small>Texto completo de la Instrucción 1/2013, actualizado</small></span></a>
 <a class="tile" href="#normas"><span class="ic" aria-hidden="true">📚</span><span><b>Toda la legislación</b><small>Las normas, con enlace al BOE</small></span></a>
     <p class="note aviso">Información orientativa sacada del BOE y del BOD, con la norma de cada dato. No es una web oficial: ante cualquier duda, pregunta en tu unidad, en la Subdelegación de Defensa o en el ISFAS.</p>
     </div>
@@ -215,42 +220,76 @@
   <section class="scr" id="s-pasos" data-t="Pedir la baja, paso a paso" data-g="b" hidden>
 <div class="card body tema">
 <ol class="pasos">
-<li><b>Avisa a tu unidad</b> al empezar la jornada y, como máximo, en <b>24 horas</b>. Puede hacerlo otra persona por ti. <small>Instr. 1/2013, 2.º.1.c</small></li>
-<li><b>Rellena el parte de solicitud completo:</b> tus datos, unidad, si es enfermedad común o por el servicio, duración prevista, si hay hospital, operación, radioterapia, quimioterapia o embarazo, y domicilio y teléfono donde estarás. Si es por el servicio, <b>pide en ese parte</b> que se declare así. <small>Instr. 1/2013, 3.º.3 y 5.º.2</small></li>
-<li><b>Entrégalo</b> con el informe médico, como máximo <b>3 días</b> después de la fecha del informe. Vale <b>cualquier medio disponible</b> que proteja tus datos médicos: en mano, en sobre cerrado, o por email si tu unidad lo admite. <small>Instr. 1/2013, 4.º.3</small></li>
-<li><b>Tu jefe de unidad resuelve en 3 días.</b> Si no lo hace, la baja se entiende concedida.</li>
-<li><b>Cada 15 días</b> hay que enviar el parte de confirmación. Si no te atiende la Sanidad Militar, lo envías tú o alguien por ti. <small>Instr. 1/2013, 4.º.6</small></li>
-<li><b>Entrega el parte de alta</b> como máximo al <b>día siguiente</b> de su fecha. La norma habla de sobre cerrado, pero hay unidades que también lo admiten por email. <small>Instr. 1/2013, 4.º.8 y 5.º.6</small></li>
+<li><b>Avisa a tu unidad</b> al inicio de la jornada y, en todo caso, antes de <b>24 horas</b>. Puedes hacerlo tú u otra persona. <small>2.º.1.c</small></li>
+<li><b>Pide el informe médico.</b> Si te atiende la Sanidad Militar, es el modelo del anexo I. Si te atiende otro médico, el modelo del ISFAS. <small>3.º.2</small></li>
+<li><b>Rellena el parte de solicitud</b> (anexo II) y une el informe médico. Si no puedes, lo rellena otra persona. Lleva, como mínimo: <small>3.º.3</small>
+<ul>
+<li>Empleo, nombre, apellidos y DNI.</li>
+<li>Unidad de destino y, si la tienes, la de comisión de servicio.</li>
+<li>Si es contingencia común o profesional. Si es por el servicio, pide en el parte que se declare así. <small>5.º.2</small></li>
+<li>Duración prevista.</li>
+<li>Si requiere hospitalización u operación, si es por radioterapia o quimioterapia, o si empieza durante el embarazo.</li>
+<li>Domicilio o residencia donde estarás, con teléfono.</li>
+</ul></li>
+<li><b>Entrega el parte a tu jefe de unidad</b>, como máximo en <b>3 días</b> desde que se expidió el informe médico. La norma dice: «por cualquier medio disponible, siempre que se garantice el grado de protección que la legislación en materia sanitaria y de protección de datos le atribuya, en sobre cerrado». <small>4.º.3</small></li>
+<li><b>Tu jefe acuerda la baja y te la comunica</b> en los <b>3 días</b> siguientes a recibir el parte. Si no la acuerda en ese plazo, se entiende concedida. <small>4.º.4</small></li>
+<li><b>Confirmación cada 15 días.</b> Si te atiende la Sanidad Militar, el servicio médico envía el parte a tu jefe. Si no, envías tú un informe médico de confirmación, y puede hacerlo otra persona por ti. <small>4.º.6</small></li>
+<li><b>Entrega el informe médico de alta</b> a tu jefe, en sobre cerrado, como máximo al <b>día siguiente</b> de su expedición. <small>4.º.8</small> En la baja por el servicio el plazo es el mismo, y ese punto no menciona el sobre. <small>5.º.6</small></li>
 </ol>
 <h3>¿Puedo mandarla por email?</h3>
-<p>En la práctica, hay unidades que admiten por email los tres partes. <b>Pregunta en la tuya</b>, porque la norma no nombra el email:</p>
-<ul>
-<li><b>Baja:</b> vale cualquier medio disponible si se protegen tus datos médicos.</li>
-<li><b>Confirmación:</b> no dice por qué medio se envía.</li>
-<li><b>Alta:</b> solo habla de sobre cerrado.</li>
-</ul>
-<p>Si tu unidad lo acepta, pide a qué dirección enviarlo. Solo deben poder verlo tu jefe, quien gestiona la baja y el servicio médico. Guarda el correo enviado y pide que te confirmen que lo han recibido.</p>
+<p>La norma <b>no nombra el email</b>. Para la baja admite cualquier medio disponible, con las condiciones del paso 4. Para la confirmación no dice el medio. Para el alta dice sobre cerrado.</p>
+<div class="box"><b>Práctica, no norma:</b> hay unidades que admiten por email los tres partes. Pregunta en la tuya.</div>
 <h3>¿Desde cuándo cuenta?</h3>
-<p>La baja cuenta desde el <b>primer día que no te presentas</b> en tu destino. Si estás pendiente de destino, desde la fecha del informe médico.</p>
+<ul>
+<li><b>La baja:</b> desde el primer día que no te presentas en tu destino. Si estás en activo pendiente de destino, desde el día que figure en el informe médico. <small>8.º.1 y disp. adicional 3.ª.4</small></li>
+<li><b>El alta:</b> desde la fecha que figure en el parte de alta médica. <small>8.º.2</small></li>
+</ul>
 <h3>Si faltas pocos días sin parte de baja</h3>
-<p>Tienes hasta <b>4 días al año</b> por enfermedad sin descuento, con un máximo de 3 seguidos. Justifícalo a tu jefe nada más volver.</p>
-      <p class="src">Fuente: Instr. 1/2013, 9.º.2 · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15701" target="_blank" rel="noopener">Orden HAP/2802/2012, art. 3</a></p>
+<p>Hasta <b>4 días al año natural</b>, 3 de ellos seguidos como máximo, sin descuento de sueldo. Al volver, justifica la enfermedad a tu jefe de manera inmediata. Las demás ausencias siguen el régimen de esta Instrucción.</p>
+<p class="src">Fuente: Instr. 1/2013, 9.º.2 · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15701" target="_blank" rel="noopener">Orden HAP/2802/2012, art. 3</a></p>
+<h3>¿A quién se aplica?</h3>
+<ul>
+<li>Militares profesionales en servicio activo o en reserva, destinados o en comisión de servicio en el Ministerio de Defensa.</li>
+<li>Alumnos de los centros docentes militares de formación.</li>
+<li>Reservistas, cuando estén incorporados a las Fuerzas Armadas.</li>
+<li>Militares en servicio activo pendientes de destino, con sus propias reglas. <a href="#especiales">Ver casos especiales</a></li>
+</ul>
+<p>No regula las limitaciones temporales que te impiden algún cometido pero no te hacen faltar al trabajo. Esas las regula cada Ejército. <small>1.º.2 y 3</small></p>
+<p><a href="#norma">Leer el texto completo de la norma</a></p>
 <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
   </section>
 
   <section class="scr" id="s-decide" data-t="Quién decide y cómo recurrir" data-g="b" hidden>
 <div class="card body tema">
 <h3>¿Quién la concede?</h3>
-<p>El <b>jefe de tu unidad (UCO)</b>, con un informe previo de la <b>Sanidad Militar</b> que es obligatorio y vinculante: no puede decidir en contra de él.</p>
-      <p>Si se prevé que dure <b>menos de 1 mes</b>, puede bastar el informe de tu médico del ISFAS.</p>
-      <p>Si estás en activo <b>pendiente de destino</b>, hace de jefe el <b>Delegado o Subdelegado de Defensa</b> donde estés adscrito, o el jefe de la unidad de la que dependas.</p>
+<p>El <b>jefe de tu unidad (UCO)</b>, con un dictamen o informe previo de la <b>Sanidad Militar</b> que es preceptivo y vinculante: obligatorio, y tiene que seguirlo. <small>4.º.1</small></p>
+<p>Si se prevé que dure <b>menos de 1 mes</b>, tu jefe puede prescindir del informe de la Sanidad Militar si hay informe de tu médico (el que te corresponda por el ISFAS). <small>4.º.2</small></p>
+<p>Si estás en activo <b>pendiente de destino</b>, hace de jefe el <b>Delegado o Subdelegado de Defensa</b> donde estés adscrito o, en su caso, el jefe de la unidad de dependencia. <small>Disp. adicional 3.ª.2</small></p>
+<h3>¿Quién propone y verifica por la Sanidad Militar?</h3>
+<p>El servicio médico de la unidad, los órganos médico periciales y los médicos de los hospitales militares. Vale para bajas, confirmaciones y propuestas de alta. <small>7.º</small></p>
 <h3>¿Me la pueden denegar?</h3>
-<p>Sí, si el informe de la Sanidad Militar no la apoya. En las bajas de menos de 1 mes, tu jefe puede pedir a la Sanidad Militar que verifique el informe de tu médico, con una decisión motivada que te tiene que comunicar. <b>Si no coinciden, manda el de la Sanidad Militar.</b></p>
+<p>La norma no tiene un apartado sobre denegaciones. Dice esto:</p>
+<ul>
+<li>El informe de la Sanidad Militar es vinculante para tu jefe. <small>4.º.1</small></li>
+<li>En las bajas de menos de 1 mes, tu jefe puede pedir a la Sanidad Militar que verifique el informe de tu médico. Debe hacerlo con una decisión motivada y comunicártela. <small>4.º.2</small></li>
+<li>Si los dos informes no coinciden, <b>es determinante el de la Sanidad Militar</b>. <small>4.º.2</small></li>
+<li>Si tu jefe no acuerda nada en 3 días, se entiende concedida. <small>4.º.4</small></li>
+</ul>
+<h3>¿Quién me da el alta?</h3>
+<ul>
+<li><b>Contingencia común:</b> tu jefe, con informe médico previo y obligatorio. <small>4.º.7</small></li>
+<li><b>Por el servicio:</b> tu jefe, con informe previo, obligatorio y vinculante de la Sanidad Militar cuando sea posible. Si en la plaza no hay Sanidad Militar disponible, vale el de tu médico. <small>5.º.5</small></li>
+</ul>
 <h3>¿Me pueden dar el alta sin pedirla?</h3>
-<p>Sí. Tu jefe puede acordarla, con resolución motivada, si lo solicita la Sanidad Militar o si no presentas el parte de confirmación después de que te lo reclamen.</p>
+<p>Sí, con resolución motivada, en dos casos:</p>
+<ul>
+<li>El servicio médico de la Sanidad Militar solicita extinguir o revocar la baja. <small>4.º.9.a</small></li>
+<li>Te han requerido el parte de confirmación y no lo has presentado. <small>4.º.9.b y 5.º.7</small></li>
+</ul>
 <h3>Si no estás de acuerdo: recurso</h3>
-<p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación.</p>
+<p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación. La resolución no es definitiva en vía administrativa. <small>Anexos III, IV y V</small></p>
 <p>Si no contestan en 3 meses, se entiende desestimado y puedes ir a los tribunales. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565#a122" target="_blank" rel="noopener">Ley 39/2015, art. 122</a></small></p>
+<p><a href="#norma">Leer el texto completo de la norma</a></p>
 <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
   </section>
 
@@ -269,42 +308,74 @@
 
   <section class="scr" id="s-durante" data-t="Mientras estás de baja" data-g="b" hidden>
 <div class="card body tema">
-<h3>Lo que debes cumplir</h3>
+<h3>Dónde tienes que estar</h3>
 <ul>
-        <li>Resides en tu domicilio habitual autorizado. Para estar en otro sitio, siempre dentro del territorio nacional, necesitas autorización expresa de tu jefe y un informe médico previo de la Sanidad Militar.</li>
-        <li>No puedes hacer actividad profesional.</li>
-        <li>Solo pueden ver tu parte tu jefe, quien gestiona la baja y el servicio médico de la unidad.</li>
-      </ul>
-      
+<li>En el lugar donde tengas autorizado tu <b>domicilio habitual</b>, salvo informe médico desfavorable.</li>
+<li>Si la baja te pilla en otra plaza, tienes derecho a residir en tu domicilio habitual, si el informe médico no lo desaconseja o lo impide.</li>
+<li>En navegaciones, ejercicios u operaciones, puedes tener que quedarte en los servicios de sanidad de la base o en el lugar habilitado. Será si la situación y el servicio lo requieren y lo propone el servicio médico de la unidad.</li>
+<li>Para residir en otro lugar, siempre <b>dentro del territorio nacional</b>, necesitas antes autorización expresa de tu jefe y un informe médico justificativo de la Sanidad Militar.</li>
+</ul>
+<p><small>2.º.1.e</small></p>
+<h3>Lo que no puedes hacer</h3>
+<p>Actividad profesional durante la baja. <small>2.º.1.g</small></p>
 <h3>Seguimiento médico</h3>
-<p>El servicio médico informa a tu jefe de tu situación a los <b>21 días</b> de baja. Para hacerte un seguimiento más directo, como pedirte informes o que acudas, necesita <b>tu consentimiento</b>. <small>Instr. 1/2013, 6.º</small></p>
+<ul>
+<li>El servicio médico de la unidad hace el seguimiento, sobre todo si las bajas se repiten. <small>6.º.1</small></li>
+<li>A los <b>21 días</b> de baja informa a tu jefe de tu situación, en todos los casos. <small>6.º.2</small></li>
+<li>Si necesita un seguimiento más directo, puede pedirte informes y que acudas, <b>con tu consentimiento</b>. <small>6.º.3 y 2.º.1.f</small></li>
+<li>Si estás en una plaza distinta a la de tu destino, tu jefe puede pedir apoyo a la Sanidad Militar de esa plaza. <small>6.º.3</small></li>
+</ul>
+<h3>Quién ve tus datos y dónde quedan</h3>
+<ul>
+<li>El parte de baja y el de alta solo los pueden ver tu jefe, el personal que gestiona la baja y el servicio médico de la unidad. <small>4.º.3 y 8</small></li>
+<li>Tu unidad gestiona las bajas, las altas y las ausencias sin parte solo en SIPERDEF, el mismo día que se conceden o se conocen. <small>9.º.1</small></li>
+<li>Los datos de tus bajas se archivan en tu Historial Militar, cumpliendo la ley sanitaria y de protección de datos. <small>9.º.4</small></li>
+</ul>
 <h3>Tus derechos</h3>
 <ul>
+        <li><b>Protección de datos</b> en todo el proceso, la documentación y los datos clínicos. <small>2.º.1.a</small></li>
+        <li><b>Reclamar y recurrir</b> según la ley. <small>2.º.1.b</small></li>
         <li><b>Confidencialidad</b> de tus datos médicos y copia de tu historia clínica. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a7" target="_blank" rel="noopener">Ley 41/2002, art. 7</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-22188#a18" target="_blank" rel="noopener">18</a></small></li>
         <li><b>Vigilancia de tu salud</b> según los riesgos de tu puesto. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2008-899#a14" target="_blank" rel="noopener">RD 1755/2007, art. 14</a></small></li>
       </ul>
 <h3>Qué pasa si no cumples</h3>
+<p>Incumplir las obligaciones puede dar lugar a responsabilidad disciplinaria o penal. <small>2.º.2</small></p>
 <ul>
         <li><b>Falta leve:</b> no cumplir con exactitud las normas de la baja, no avisar en 24 horas sin causa justificada o faltar sin justificar menos de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a6" target="_blank" rel="noopener">LO 8/2014, art. 6.17, 19 y 20</a></small></li>
         <li><b>Falta grave:</b> ampararte en una enfermedad supuesta, alargar la baja sin justificación o faltar sin justificar más de 24 horas. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a7" target="_blank" rel="noopener">LO 8/2014, art. 7.21 y 22</a></small></li>
         <li><b>Falta muy grave:</b> negarte sin justificación a un reconocimiento médico ordenado legítimamente para comprobar si puedes prestar servicio. <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2014-12652#a8" target="_blank" rel="noopener">LO 8/2014, art. 8.9</a></small></li>
         <li><b>Delito:</b> faltar más de 3 días incumpliendo la normativa (3 meses y 1 día a 2 años de prisión) o simular una enfermedad para librarte del servicio (4 meses a 3 años). <small><a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a56" target="_blank" rel="noopener">Código Penal Militar, art. 56</a> y <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11070#a59" target="_blank" rel="noopener">59</a></small></li>
       </ul>
+<p><a href="#norma">Leer el texto completo de la norma</a></p>
 <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
   </section>
 
   <section class="scr" id="s-especiales" data-t="Casos especiales" data-g="b" hidden>
 <div class="card body tema">
 <h3>Si la baja es por el servicio</h3>
-<p>Pídelo en el parte de solicitud. La Sanidad Militar verifica siempre el informe y se abre un expediente para averiguar la causa. Tu jefe resuelve en <b>10 días</b> como máximo desde que recibe el parte. Si va a decir que no es por el servicio, antes tiene que darte audiencia.</p>
+<p>Se llama <b>contingencia profesional</b>. Sigue el mismo trámite que la común, con estos cambios:</p>
+<ul>
+<li>Pides en el parte de solicitud que se declare así. <small>5.º.2</small></li>
+<li>La Sanidad Militar tiene que verificar el informe médico, si no lo ha hecho antes. <small>5.º.1</small></li>
+<li>Tu jefe ordena abrir un expediente para averiguar la causa. Se incorporan los informes médicos y las pruebas y documentos que hagan falta. <small>5.º.1 y 3</small></li>
+<li>Si resulta que no es por el servicio, antes de cerrar el expediente tienen que darte audiencia. <small>5.º.3</small></li>
+<li>Tu jefe resuelve en <b>10 días</b> como máximo desde que recibe el parte, y te lo notifica. Puedes recurrir en alzada. <small>5.º.4</small></li>
+</ul>
+<h3>Riesgo durante el embarazo o la lactancia natural</h3>
+<ul>
+<li>Es la baja de la mujer militar cuando su trabajo puede influir negativamente en su salud o en la del hijo.</li>
+<li>En el parte de solicitud se indica si es por embarazo o por lactancia, y se une el informe médico.</li>
+<li>La concede el jefe de unidad, y también el alta, con informe previo, obligatorio y vinculante. Se sigue el mismo trámite que en la contingencia común.</li>
+</ul>
+<p><small>Disp. adicional 2.ª</small></p>
 <h3>Otros casos</h3>
 <ul>
-        <li><b>En el extranjero:</b> vale el informe de un médico del lugar en vez del de la Sanidad Militar. <small>Instr. 1/2013, disp. adicional 1.ª</small></li>
-        <li><b>Riesgo en el embarazo o la lactancia:</b> mismo trámite, indicándolo en el parte. <small>Instr. 1/2013, disp. adicional 2.ª</small></li>
-        <li><b>Pendiente de destino, en activo:</b> entregas los partes en la Delegación o Subdelegación de Defensa donde estés adscrito, o al jefe de la unidad de la que dependas. La baja cuenta desde la fecha del informe médico. El expediente psicofísico lo abre el Mando o Jefatura de Personal. <small>Instr. 1/2013, disp. adicional 3.ª, añadida por la Instr. 35/2016</small></li>
-        <li><b>Recaída:</b> si vuelves a estar de baja por lo mismo en menos de 6 meses, el médico debe marcarlo en el informe. No empieza una baja nueva. <small>Instr. 1/2013, 10.º.2 y anexo I</small></li>
+        <li><b>En el extranjero:</b> si estás destinado o comisionado allí, los informes de la Sanidad Militar pueden sustituirse por los de otro médico del lugar. <small>Instr. 1/2013, disp. adicional 1.ª</small></li>
+        <li><b>Pendiente de destino, en activo:</b> los trámites que hace el jefe de unidad los hace el Delegado o Subdelegado de Defensa donde estés adscrito o, en su caso, el jefe de la unidad de dependencia. La baja cuenta desde la fecha del informe médico. El expediente psicofísico lo abre el Mando o Jefatura de Personal. <small>Instr. 1/2013, disp. adicional 3.ª, añadida por la Instr. 35/2016</small></li>
+        <li><b>Recaída:</b> si vuelves a estar de baja por lo mismo en menos de 6 meses, no empieza una baja nueva. El informe médico tiene una casilla para marcarlo. <small>10.º.2 y anexo I</small></li>
         <li><b>Violencia de género:</b> cobras el 100 %, como en el resto de bajas. <small>Instr. 1/2013, 10.º.1</small></li>
       </ul>
+<p><a href="#norma">Leer el texto completo de la norma</a></p>
 <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
   </section>
 
@@ -434,8 +505,163 @@
 </div>
   </section>
 
+  <section class="scr" id="s-norma" data-t="La norma, punto por punto" data-g="n" hidden>
+<div class="card body tema">
+<p>Texto literal de la <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013</a>, con los cambios de la 35/2016 y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">77/2018</a> ya incorporados. Toca un apartado para leerlo.</p>
+<p class="note">«UCO» es tu unidad, centro u organismo. No es una versión oficial: los textos que valen son los del BOD. No incluye el preámbulo. Los anexos van resumidos.</p>
+<details class="ap"><summary>Primero. Objeto y ámbito de aplicación</summary>
+<p><b>1.</b> Esta instrucción tiene por objeto establecer las normas y el procedimiento administrativo para la Resolución, previo dictamen o informe médico, de las bajas temporales para el servicio y establecer la autoridad competente para resolverlo.</p>
+<p><b>2.</b> Las limitaciones de carácter temporal que impidan al militar realizar alguno de los cometidos o servicios propios de la Unidad, Centro u Organismo (UCO) en la que se encuentre destinado o en comisión de servicio, sin que suponga la falta de asistencia al puesto de trabajo ni ser causa suficiente para dar origen a una baja temporal para el servicio, no son objeto de esta instrucción y deberán tener su regulación específica en cada ejército y en las unidades dependientes del Órgano Central.</p>
+<p><b>3.</b> Se aplicará al militar profesional en servicio activo o en reserva, destinado o en comisión de servicio en las unidades, centros u organismos del Ministerio de Defensa, a los alumnos de los centros docentes militares de formación y a los reservistas cuando se encuentren incorporados a las Fuerzas Armadas.</p>
+</details>
+<details class="ap"><summary>Segundo. Derechos y obligaciones</summary>
+<p><b>1.</b> El personal incluido en el ámbito de aplicación de esta instrucción tendrá los siguientes derechos y obligaciones:</p>
+<p class="le"><b>a)</b> A que todo el proceso regulado en esta instrucción, así como su documentación y datos clínicos queden salvaguardados en todo momento por el grado de protección que la legislación en materia sanitaria y de protección de datos de carácter personal les atribuya.</p>
+<p class="le"><b>b)</b> A utilizar las vías de reclamación y recursos en los términos establecidos en la legislación vigente.</p>
+<p class="le"><b>c)</b> A comunicar a su UCO, al inicio de la jornada de trabajo que le sea de aplicación y, en todo caso, antes del plazo máximo de veinticuatro horas, por sí mismo o a través de una tercera persona, la imposibilidad de prestar las funciones o actividades que le corresponda.</p>
+<p class="le"><b>d)</b> A cursar el parte de solicitud de baja y remitir el de confirmación o de alta, en las condiciones reguladas en esta instrucción.</p>
+<p class="le"><b>e)</b> A residir durante el tiempo que dure la baja en el lugar donde tenga autorizado su domicilio habitual, salvo dictamen o informe desfavorable de la Sanidad Militar o del facultativo correspondiente en el ámbito de protección social que corresponda.</p>
+<p>Cuando la baja temporal se produzca en una plaza diferente a ésta, tendrá derecho a residir en su domicilio habitual siempre y cuando el dictamen o informe médico no lo desaconseje o imposibilite.</p>
+<p>Durante la realización de navegaciones, ejercicios u operaciones, cuando la situación y necesidades del servicio lo requieran y a propuesta del servicio médico de la unidad, se permanecerá en los servicios de sanidad de la Base, Acuartelamiento o Establecimiento, Red Sanitaria Militar de la plaza o lugar habilitado.</p>
+<p>Durante el período de baja se podrá residir en lugar distinto al de destino o a aquel que se tenga debidamente autorizado, siempre dentro del territorio nacional, previa autorización expresa del Jefe de la UCO, y previo informe médico justificativo de la Sanidad Militar.</p>
+<p class="le"><b>f)</b> A someterse, con su consentimiento, a los reconocimientos médicos, a los que hace referencia el apartado sexto.3, que se estimen necesarios para el seguimiento de la baja temporal</p>
+<p class="le"><b>g)</b> A no realizar actividad profesional durante el periodo de baja temporal.</p>
+<p><b>2.</b> El incumplimiento de las obligaciones señaladas en el punto anterior podrá dar lugar, en su caso, a la responsabilidad disciplinaria o penal que corresponda.</p>
+<p class="note">Nota de la app: La letra e) está en la redacción de la Instrucción 77/2018.</p>
+</details>
+<details class="ap"><summary>Tercero. Bajas temporales</summary>
+<p><b>1.</b> Las bajas temporales tendrán su origen en:</p>
+<p class="le"><b>a)</b> Contingencia común: es la situación derivada de accidente o enfermedad común.</p>
+<p class="le"><b>b)</b> Contingencia profesional: es la situación motivada por una insuficiencia derivada del servicio.</p>
+<p><b>2.</b> El informe de baja médica que cumplimentarán los facultativos será el que figura en el anexo I, para el caso de los médicos de la Sanidad Militar, y el establecido por el Instituto Social de las Fuerzas Armadas para el resto de facultativos.</p>
+<p><b>3.</b> El parte de solicitud de baja, que cumplimentará el interesado o una tercera persona cuando esté imposibilitado, y al que anexará el dictamen o informe médico contendrá, como mínimo, los siguientes datos:</p>
+<p class="le"><b>a)</b> Identificativos del interesado (empleo, nombre y apellidos y DNI).</p>
+<p class="le"><b>b)</b> Unidad en la que está destinado y, en su caso, en la que está comisionado.</p>
+<p class="le"><b>c)</b> Tipo de solicitud de la baja temporal: contingencia común o profesional.</p>
+<p class="le"><b>d)</b> Duración prevista.</p>
+<p class="le"><b>e)</b> Si requiere hospitalización o intervención quirúrgica, si es como consecuencia de tratamiento de radioterapia o quimioterapia, o si se inicia durante el embarazo.</p>
+<p class="le"><b>f)</b> Propuesta de domicilio/residencia, incluido teléfono, donde permanecerá el tiempo que dure la baja.</p>
+<p>En el anexo II figura el modelo de parte de solicitud de baja temporal para el servicio.</p>
+<p class="note">Nota de la app: La 35/2016 añadió al informe médico del anexo I la casilla de recaída.</p>
+</details>
+<details class="ap"><summary>Cuarto. Contingencia común</summary>
+<p><b>1.</b> La competencia para resolver el procedimiento de baja temporal para el servicio derivada de una contingencia común corresponderá al Jefe de la UCO, conforme a lo indicado en la disposición adicional quinta de la Ley 39/2007, de 19 de noviembre, de la carrera militar, previo dictamen o informe preceptivo y vinculante de la Sanidad Militar.</p>
+<p><b>2.</b> No obstante, en el caso de que la baja temporal se prevea inferior a un mes, el órgano competente para resolverla podrá omitir el dictamen o informe de la Sanidad Militar si existe dictamen o informe del facultativo que corresponda en el ámbito de la protección social, en cuyo caso el Jefe de la UCO podrá solicitar su verificación a los facultativos u órganos competentes de la Sanidad Militar mediante decisión motivada que será comunicada al interesado. Si existiera discrepancia el dictamen o informe de la Sanidad Militar será determinante.</p>
+<p><b>3.</b> El interesado cumplimentará y cursará al Jefe de la UCO el parte de solicitud de baja que deberá ser entregado por cualquier medio disponible, siempre que se garantice el grado de protección que la legislación en materia sanitaria y de protección de datos le atribuya, en sobre cerrado, como máximo, en el plazo de tres días desde que se expidió el dictamen o informe médico que acredite la insuficiencia temporal. Además del Jefe de Unidad, el personal encargado de gestionar la baja y el servicio médico de la UCO son los únicos facultados para acceder a la información contenida en el parte de solicitud de baja temporal para el servicio, con las garantías que la legislación en materia sanitaria y de protección de datos de carácter personal establece.</p>
+<p><b>4.</b> El Jefe de la UCO en los tres días siguientes a la recepción del parte de solicitud de baja y previo dictamen o informe médico de baja deberá acordarla y comunicarla al interesado. Si transcurrido el plazo de tres días no se acordase se entenderá que ha sido concedida.</p>
+<p>En el anexo III figura el modelo de Resolución de baja temporal para el servicio por contingencia común.</p>
+<p><b>5.</b> La baja temporal indicará si la situación de incapacidad genera hospitalización o intervención quirúrgica, si es como consecuencia de tratamiento de radioterapia o quimioterapia o si se inicia durante el embarazo.</p>
+<p><b>6.</b> Mientras persista la situación de baja temporal, cada quince días el servicio médico remitirá al Jefe de la UCO parte de confirmación de baja. Si el interesado no estuviese atendido por la Sanidad Militar deberá remitir cada quince días un dictamen o informe médico de confirmación de la baja, pudiendo hacerlo a través de una tercera persona.</p>
+<p><b>7.</b> El alta será concedida por el Jefe de la UCO previo dictamen o informe preceptivo de los facultativos señalados en los puntos 1 y 2 de este apartado.</p>
+<p>En el anexo IV figura el modelo de Resolución de alta para el servicio.</p>
+<p><b>8.</b> El dictamen o informe médico de alta, que acredite que las causas que motivaron la baja cesaron, deberá ser entregado, en sobre cerrado, al Jefe de la UCO, como máximo, al día siguiente a su expedición. El personal facultado para acceder a la información contenida en el parte médico de alta será el señalado en el punto 3.</p>
+<p><b>9.</b> No obstante lo anterior, el Jefe de la UCO podrá dictar Resolución motivada determinando el alta para el servicio en los siguientes supuestos:</p>
+<p class="le"><b>a)</b> Cuando exista solicitud del servicio médico de la Sanidad Militar de extinción o revocación de la baja.</p>
+<p class="le"><b>b)</b> Cuando el interesado, previo requerimiento, no haya presentado parte de confirmación de baja.</p>
+</details>
+<details class="ap"><summary>Quinto. Contingencia profesional</summary>
+<p><b>1.</b> Las bajas derivadas de una contingencia profesional seguirán el mismo trámite que las de contingencia común, con la única salvedad que el dictamen o informe médico, en todo caso, deberá ser verificado por la Sanidad Militar si no lo hubiese sido previamente y que será necesaria la apertura de un expediente en averiguación de las causas que pudieran dar lugar a la contingencia profesional, cuyo único objeto será resolver si procede aplicar el apartado décimo.</p>
+<p><b>2.</b> El interesado en el parte de solicitud de baja instará que sea declarada la misma como derivada de una contingencia profesional.</p>
+<p><b>3.</b> El Jefe de la UCO ordenará el inicio del expediente al que se incorporarán los dictámenes o informes médicos así como los elementos de valoración y la documentación que se estime adecuada y que le permitan determinar con exactitud la contingencia acaecida. Si de lo actuado se desprendiese que la baja no es por contingencia profesional, antes de la conclusión del expediente, será preceptivo dar trámite de audiencia al interesado.</p>
+<p><b>4.</b> Finalizado el expediente el Jefe de la UCO dictará Resolución, en el plazo máximo de diez días desde la recepción del parte de solicitud de baja, que será notificada al interesado, pudiendo interponerse contra la misma recurso de alzada ante el superior jerárquico en la forma y plazos establecidos en la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común y posteriores modificaciones.</p>
+<p>En el anexo V figura el modelo de Resolución de baja temporal para el servicio por contingencia profesional.</p>
+<p><b>5.</b> La competencia para acordar el alta para el servicio radicará en el Jefe de la UCO de destino del interesado previo dictamen o informe preceptivo y vinculante de la Sanidad Militar, cuando sea posible, o del facultativo que corresponda en el ámbito de la protección social, cuando en la plaza no exista disponibilidad de la Sanidad Militar.</p>
+<p><b>6.</b> Los partes de alta deberán ser entregados, como máximo, al día siguiente a la expedición del dictamen o informe médico que acredite que las causas que motivaron el parte de baja cesaron.</p>
+<p><b>7.</b> El Jefe de la UCO dictará Resolución determinando el alta para el servicio en el supuesto de que, previo requerimiento al interesado, no haya presentado parte de confirmación de baja.</p>
+<p class="note">Nota de la app: La Ley 30/1992 está derogada: hoy se aplica la Ley 39/2015.</p>
+</details>
+<details class="ap"><summary>Sexto. Seguimiento de la baja temporal</summary>
+<p><b>1.</b> Será responsabilidad del servicio médico de la UCO realizar un seguimiento de los procesos patológicos del personal que esté de baja por causas médicas, especialmente en aquellos que son origen de una reiteración de bajas temporales.</p>
+<p><b>2.</b> En todos los casos, al cumplirse veintiún días del inicio de la baja temporal para el servicio, el Servicio Médico deberá informar al Jefe de la UCO de la situación de los interesados.</p>
+<p><b>3.</b> En aquellos casos que el servicio médico considere necesario realizar un seguimiento más directo de la evolución del proceso patológico con consentimiento del interesado, se le podrá solicitar, los correspondientes dictámenes o informes médicos y su presencia en dicho servicio médico.</p>
+<p>En el supuesto que el interesado se encuentre en una plaza diferente a la del destino, el Jefe de su UCO podrá recabar, a través del conducto reglamentario, el apoyo de la Sanidad Militar con responsabilidad sanitaria en aquella plaza.</p>
+</details>
+<details class="ap"><summary>Séptimo. Sanidad Militar</summary>
+<p>Serán competentes para proponer y verificar las bajas, confirmación de las mismas y las propuestas de altas, conforme a lo regulado en esta instrucción, el servicio médico de las UCO, con independencia de que el personal se encuentre allí destinado o sea designado para prestar el servicio médico en ella, los órganos médico periciales de la Sanidad Militar y el personal facultativo de la red hospitalaria militar.</p>
+</details>
+<details class="ap"><summary>Octavo. Efectividad de las bajas y altas para el servicio</summary>
+<p><b>1.</b> La fecha de efectividad de la baja será la del primer día en que el interesado no se presente en el destino.</p>
+<p><b>2.</b> La fecha de efectividad del alta será la que figure en el parte de alta médica.</p>
+</details>
+<details class="ap"><summary>Noveno. Trámites administrativos</summary>
+<p><b>1.</b> La gestión de las bajas temporales, la falta de asistencia al puesto de trabajo con motivo de una limitación temporal que no sea motivo de un parte de baja, y en su caso, el alta para el servicio, se deberá realizar obligatoria y únicamente a través del Sistema de Información de Personal del Ministerio de Defensa (SIPERDEF) el mismo día en que se concedan o se tenga conocimiento de ellas.</p>
+<p><b>2.</b> De conformidad con lo previsto en la normativa aplicable al personal de la Administración General del Estado y en similitud a lo regulado en la misma y de aplicación supletoria al personal militar, en el caso de una falta de asistencia al puesto de trabajo con motivo de una limitación temporal que no sea motivo de un parte de baja, el interesado, una vez reincorporado a su puesto de trabajo, deberá justificar de manera inmediata la concurrencia de la causa de enfermedad a Jefe de su UCO Estas ausencias serán de hasta un máximo de cuatro durante el año natural, pudiendo darse tres de manera consecutiva, sin merma en las retribuciones conforme a lo establecido en el artículo 3 de la Orden Ministerial 2802/2012, de 28 de diciembre, por la que se desarrolla para la Administración del Estado y los organismos y entidades de derecho público dependientes de la misma, lo previsto en la disposición adicional trigésima octava de la Ley 17/2012, de 27 de diciembre, de Presupuestos Generales del Estado para el año 2013, en materia de ausencias por enfermedad o accidente que no den lugar a incapacidad temporal. En los demás supuestos de ausencias que se puedan dar, será de aplicación el régimen contemplado en esta instrucción.</p>
+<p><b>3.</b> La notificación de la baja, continuidad de la misma y del alta será realizada mediante la comunicación al interesado conforme a lo especificado en el apartado cuarto y quinto de esta instrucción y lo señalado en los artículos 58 y 114 de la Ley 30/1992, de 26 de noviembre, de Régimen Jurídico de las Administraciones Públicas y del Procedimiento Administrativo Común y posteriores modificaciones.</p>
+<p><b>4.</b> En el Historial Militar del interesado se archivarán los datos relativos a las bajas temporales, con cumplimiento de la legislación en materia sanitaria y de protección de datos de carácter personal.</p>
+<p class="note">Nota de la app: La Ley 30/1992 está derogada: hoy se aplica la Ley 39/2015.</p>
+</details>
+<details class="ap"><summary>Décimo. Efectos</summary>
+<p><b>1.</b> El militar en situación de baja médica percibirá el 100 % de las retribuciones básicas y complementarias, correspondientes a sus retribuciones ordinarias del mes de inicio de la incapacidad temporal. Respecto al complemento de productividad, de dedicación especial, incentivos al rendimiento u otros conceptos retributivos de naturaleza análoga, se regirán por las normas que estén establecidas para cada uno de ellos.</p>
+<p>Si se tuviera concedida una reducción de jornada con reducción proporcional de retribuciones, los complementos o retribuciones a percibir se calcularán sobre las que le correspondan de acuerdo con dicha reducción proporcional de retribuciones.</p>
+<p><b>2.</b> Las recaídas no generarán un nuevo periodo de baja temporal. Se consideran recaídas cuando el afectado cause baja para el servicio nuevamente en un plazo inferior a seis meses y sea consecuencia del mismo proceso patológico y que, por tanto, no se inicia un nuevo periodo de insuficiencia temporal.</p>
+<p class="note">Nota de la app: Redacción de la Instrucción 77/2018, con efectos desde el 31 de julio de 2018.</p>
+</details>
+<details class="ap"><summary>Disposición adicional primera. Personal destinado o comisionado en el extranjero</summary>
+<p>En el caso de personal destinado o comisionado en el extranjero, los dictámenes o informes médicos que le corresponda emitir al servicio médico de la Sanidad Militar española, podrán ser sustituidos por los de otro facultativo del lugar de destino o comisión.</p>
+</details>
+<details class="ap"><summary>Disposición adicional segunda. Baja temporal por riesgo durante el embarazo y riesgo durante la lactancia natural</summary>
+<p>La baja temporal por riesgo durante el embarazo y la lactancia natural es la situación en la que se encuentra la mujer militar cuando el desempeño de la actividad profesional pudiera influir negativamente en su salud o en la del hijo.</p>
+<p>En el parte de solicitud de baja, que cumplimentará la interesada, y al que anexará el dictamen o informe médico, se especificará si es por riesgo durante el embarazo o la lactancia natural.</p>
+<p>La competencia para conceder la baja y el alta corresponderá al Jefe de la UCO previo dictamen o informe preceptivo y vinculante de los facultativos y órganos médicos a los que hace referencia el apartado cuarto, así mismo se seguirá el procedimiento establecido en dicho apartado.</p>
+<p class="note">Nota de la app: La Instrucción 77/2018 suprimió el párrafo cuarto, sobre el 100 % del sueldo: ahora lo recoge el apartado décimo para todas las bajas.</p>
+</details>
+<details class="ap"><summary>Disposición adicional tercera. Procedimiento de control de las bajas temporales para el servicio del personal militar en servicio activo pendiente de asignación de destino</summary>
+<p><b>1.</b> A los militares profesionales en la situación administrativa de servicio activo pendientes de asignación de destino que no perciban el Componente Singular del Complemento Específico (CSCE) ni, en su caso, el Complemento de Dedicación Especial (CDE) no les será de aplicación los efectos retributivos adicionales previstos en el apartado décimo de esta instrucción.</p>
+<p><b>2.</b> Las atribuciones que en la parte dispositiva se confieren al Jefe de Unidad, en lo referente a los trámites administrativos relacionados con las altas y bajas temporales para el servicio, serán desempeñadas por el Delegado o el Subdelegado de Defensa de la Delegación o Subdelegación de Defensa, o en su caso por el Jefe de la Unidad de Dependencia, donde se encuentre adscrito el personal militar profesional en servicio activo, pendiente de asignación de destino.</p>
+<p><b>3.</b> Quedan fuera del ámbito de competencias de las Delegaciones y Subdelegaciones de Defensa la incoación e instrucción de expedientes de insuficiencia de condiciones psicofísicas que corresponderán al Mando o Jefatura de Personal.</p>
+<p><b>4.</b> La fecha de efectividad de la baja temporal para el servicio será la del día que figure en el informe médico que dé origen a la misma. La fecha de efectividad del alta para el servicio será la que figure en el parte de alta médica.</p>
+<p><b>5.</b> Los tiempos permanecidos de baja temporal para el servicio, en la situación administrativa de servicio activo, pendiente de asignación de destino, contabilizarán como días de baja a los efectos del cómputo de plazos para determinar el porcentaje de la deducción sobre las retribuciones básicas y complementarias que le corresponda percibir cuando esté destinado, de conformidad con lo establecido en apartado décimo de esta instrucción.</p>
+<p class="note">Nota de la app: Añadida por la Instrucción 35/2016. Los puntos 1 y 5 se refieren a los descuentos de sueldo que había entonces en el apartado décimo; la redacción de 2018 ya no los tiene.</p>
+</details>
+<details class="ap"><summary>Disposición transitoria única. Bajas temporales concedidas</summary>
+<p>El militar que se halle de baja temporal iniciada con anterioridad a la fecha de entrada en vigor de esta instrucción se regirá en lo que se refiere a la determinación y control de las mismas, excepto en lo contemplado en el apartado décimo que le será de aplicación la fecha allí determinada, por las disposiciones vigentes en el momento en el que se hubiera acordado la baja correspondiente.</p>
+</details>
+<details class="ap"><summary>Disposición derogatoria única. Derogaciones</summary>
+<p><b>1.</b> Queda derogada la Instrucción 169/2001, de 31 de julio, del Subsecretario de Defensa, por la que se establece las normas sobre la determinación y el control de las bajas temporales para el servicio por causas psicofísicas del personal militar profesional, así como cuantas disposiciones de igual o inferior rango se opongan a lo establecido en esta instrucción.</p>
+<p><b>2.</b> Queda sin contenido el párrafo f) del apartado cuarto de la Resolución 64/2004, de 31 de marzo, del Subsecretario de Defensa, por la que se implanta un programa de recogida de información sobre la siniestralidad del personal de las Fuerzas Armadas, modificada por la Resolución 430/08728/2009, de 2 de junio.</p>
+</details>
+<details class="ap"><summary>Disposición final primera. Desarrollo</summary>
+<p>El Director General de Personal y los Jefes de los Mandos o Jefatura de Personal del ejército correspondiente, dictarán las instrucciones oportunas para que los órganos responsables de la asistencia sanitaria analicen mensualmente los datos del personal militar, destinados en su estructura orgánica, de baja temporal para el servicio por contingencia común, contingencia profesional o por riesgo durante el embarazo o la lactancia natural y trasladen las propuestas que se consideren adecuadas para cada caso concreto.</p>
+</details>
+<details class="ap"><summary>Disposición final segunda. Entrada en vigor</summary>
+<p>La presente instrucción entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Ministerio de Defensa».</p>
+</details>
+<details class="ap"><summary>Anexos: los modelos y qué hay que rellenar</summary>
+<p><b>Anexo I. Informe médico para bajas temporales</b> (Sanidad Militar)</p>
+<ul>
+<li>Datos personales, que rellenas antes de la consulta: nombre y apellidos, domicilio, ciudad y teléfono.</li>
+<li>Para qué es: baja inicial, continuidad, recaída (casilla añadida en 2016) o alta. Nombre del médico y entidad.</li>
+<li>Dictamen y tratamiento: en ambulatorio, domicilio u hospital.</li>
+<li>Propuesta de tipo de baja: contingencia común, contingencia profesional, o riesgo durante el embarazo o la lactancia natural.</li>
+<li>Baja inicial: fecha de inicio, tiempo probable en días y observaciones con incidencia en el servicio.</li>
+<li>Alta: fecha, motivo y observaciones con incidencia en el servicio.</li>
+<li>Hay dos ejemplares. En el tuyo, el dictamen es un espacio para escribir. En el del órgano de personal van el código CIE-9-MC y un sí o no a las situaciones del apartado décimo.3, b), c) y d), que ya no existe desde 2018.</li>
+</ul>
+<p><b>Anexo II. Parte de solicitud de baja</b></p>
+<ul>
+<li>Nombre y apellidos, empleo, escala, cuerpo, TIM y destino.</li>
+<li>Día en que te atendieron, médico y a qué entidad pertenece.</li>
+<li>Código CIE-9-MC de la contingencia y parte médico adjunto.</li>
+<li>Dirección, localidad y teléfono donde estás.</li>
+<li>Días aproximados que no podrás trabajar.</li>
+<li>Contingencia común o profesional. Si es profesional, describes los hechos.</li>
+<li>Resto de situaciones del antiguo apartado décimo.3, b), c) y d).</li>
+<li>Días de baja que solicitas y domicilio y teléfono que propones.</li>
+<li>Lugar, fecha y firma.</li>
+</ul>
+<p><b>Anexo III. Resolución de baja por contingencia común</b></p>
+<p>Recoge los informes médicos, declara la baja y decide sobre el domicilio que propones. Indica que puedes recurrir en alzada en 1 mes desde el día siguiente a la notificación.</p>
+<p><b>Anexo IV. Resolución de alta</b></p>
+<p>Recoge los informes médicos y el motivo: propuesta de alta, solicitud de la Sanidad Militar o falta del parte de confirmación. Fija la fecha del alta e indica el mismo recurso.</p>
+<p><b>Anexo V. Resolución de baja por contingencia profesional</b></p>
+<p>Añade las pruebas valoradas, lo que dijiste en la audiencia, si la hubo, y la descripción de los hechos. Decide sobre el domicilio e indica el mismo recurso.</p>
+</details>
+</div>
+  </section>
+
   <section class="scr" id="s-normas" data-t="Toda la legislación" data-g="n" hidden>
 <div class="card body tema">
+<div class="btns col" style="margin-bottom:16px"><a class="bt" href="#norma">LA NORMA DE LAS BAJAS, PUNTO POR PUNTO</a></div>
 <p><b>La baja</b></p>
       <ul>
         <li><a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013</a>: el trámite completo.</li>
@@ -477,7 +703,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='2.2';$('#ver').textContent=VERSION;
+const VERSION='2.3';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -717,8 +943,8 @@ function ir(){
   scrs.forEach(x=>x.hidden=x!==s);document.body.classList.toggle('in',!ini);$('#bar').hidden=ini;
   $('#bart').textContent=s.dataset.t||'';document.title=ini?'Bajas FAS':s.dataset.t+' · Bajas FAS';
   document.querySelectorAll('#nav a').forEach(a=>{const o=a.hash==='#'+id;a.classList.toggle('on',o);o?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
-  const h=n!==undefined&&s.querySelectorAll('h3')[+n];
-  if(h)h.scrollIntoView();else scrollTo(0,ini&&volver?yIni:0);
+  const h=n!==undefined&&s.querySelectorAll('h3,.ap')[+n];
+  if(h){if(h.tagName==='DETAILS')h.open=true;h.scrollIntoView()}else scrollTo(0,ini&&volver?yIni:0);
   if(!ini&&!primera)$('#bart').focus({preventScroll:true});
   volver=false;yAnt=scrollY;
 }
@@ -739,7 +965,7 @@ const SIN={email:'email',correo:'email',mail:'email',enviar:'email entrega',mand
 const raiz=w=>w.length>5?w.slice(0,Math.max(5,w.length-2)):w.replace(/s$/,'');
 const IDX=[];
 temas.forEach(s=>{const id=s.id.slice(2);let c={id,n:'',t:s.dataset.t,h:'',x:''},k=-1;
-  [...s.firstElementChild.children].forEach(e=>{if(e.tagName==='H3'){if(c.x)IDX.push(c);k++;c={id,n:'/'+k,t:s.dataset.t,h:e.textContent,x:''}}else if(!e.classList.contains('src'))c.x+=e.textContent.replace(/\s+/g,' ').trim()+' '});
+  [...s.firstElementChild.children].forEach(e=>{if(e.className==='ap'){if(c.x)IDX.push(c);k++;const g=e.firstElementChild.textContent;IDX.push({id,n:'/'+k,t:s.dataset.t,h:g,x:e.textContent.slice(g.length).replace(/\s+/g,' ').trim()});c={x:''}}else if(e.tagName==='H3'){if(c.x)IDX.push(c);k++;c={id,n:'/'+k,t:s.dataset.t,h:e.textContent,x:''}}else if(!e.classList.contains('src'))c.x+=e.textContent.replace(/\s+/g,' ').trim()+' '});
   if(c.x)IDX.push(c)});
 [['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
 IDX.forEach(c=>{c.H=nz(c.h||c.t);c.T=nz(c.t);c.X=nz(c.x)});
@@ -747,7 +973,7 @@ function buscar(){
   const v=$('#bus').value.trim(),r=$('#res'),ws=nz(v).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!VAC.has(w));
   const on=v.length>1&&ws.length>0;$('#menu').hidden=on;r.hidden=!on;r.textContent='';if(!on)return;
   const gs=ws.map(w=>[raiz(w),...(SIN[w]||'').split(' ').filter(Boolean)]),en=(s,k)=>(' '+s).search(new RegExp('[^a-z0-9]'+k));
-  const L=IDX.map(c=>{let p=0;for(const g of gs){let m=0;g.forEach((k,i)=>{if(en(c.H,k)>=0)m=Math.max(m,i?6:7);else if(en(c.T,k)>=0)m=Math.max(m,i?3:5);else if(en(c.X,k)>=0)m=Math.max(m,i?1:2)});if(!m)return null;p+=m}return {c,p}}).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,12);
+  const L=IDX.map(c=>{let p=0;for(const g of gs){let m=0;g.forEach((k,i)=>{if(en(c.H,k)>=0)m=Math.max(m,i?6:7);else if(en(c.T,k)>=0)m=Math.max(m,i?3:5);else if(en(c.X,k)>=0)m=Math.max(m,i?1:2)});if(!m)return null;p+=m}return {c,p:c.id==='norma'?p/3:p}}).filter(Boolean).sort((a,b)=>b.p-a.p).slice(0,12);
   if(!L.length){const p=document.createElement('p');p.className='note';p.textContent='No hay nada con «'+v+'». Prueba con otra palabra, por ejemplo «plazo» o «sueldo».';r.append(p);return}
   L.forEach(({c})=>{const a=document.createElement('a'),s=document.createElement('span'),b=document.createElement('b'),m=document.createElement('small');
     a.className='tile';a.href='#'+c.id+c.n;b.textContent=c.h||c.t;

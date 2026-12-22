@@ -250,7 +250,17 @@
       </ul>
       <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-11724" target="_blank" rel="noopener">LGSS, disp. adicional 3.ª</a> · <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015</a></p>
 
-      <h3>Pensión ordinaria (no es acto de servicio)</h3>
+      <h3>Si ingresaste desde 2011: quién paga y plazos</h3>
+      <ul>
+        <li><b>Pensión de incapacidad</b> (total o absoluta) y complemento por acto de servicio: la <b>Seguridad Social</b>.</li>
+        <li><b>Gran invalidez</b> y <b>lesiones permanentes no invalidantes</b> (estas, en acto de servicio): el <b>ISFAS</b>.</li>
+        <li><b>Pídela tú al INSS</b> cuando Defensa resuelva tu retiro o el fin de tu compromiso. Si es acto de servicio, puede tocar pedirla a la mutua que lo cubra.</li>
+        <li>Tienes <b>3 meses</b> desde esa resolución para cobrar desde el día siguiente a ella. Si la pides más tarde, solo te pagan 3 meses de atrasos como máximo.</li>
+        <li>Si el INSS no contesta en <b>135 días</b>, se entiende denegada y puedes reclamar.</li>
+      </ul>
+      <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-13436" target="_blank" rel="noopener">RD 1087/2015, arts. 3, 7, 8, 13 y 14</a></p>
+
+      <h3>Pensión ordinaria de Clases Pasivas (no es acto de servicio)</h3>
       <ul>
         <li>Se suman los años que te falten hasta la edad de retiro forzoso.</li>
         <li>Con <b>menos de 20 años de servicio</b>, si puedes trabajar en otra cosa, se reduce un <b>5 %</b> por cada año completo que te falte hasta 20. El máximo es el <b>25 %</b>, con 15 años o menos.</li>
@@ -280,6 +290,7 @@
       <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-1987-12636#a47" target="_blank" rel="noopener">RDL 670/1987 (Clases Pasivas), art. 47</a></p>
 
       <h3>Pensión de inutilidad del ISFAS</h3>
+      <div class="box warn">Está pensada para quien cobra de Clases Pasivas (ingreso <b>antes de 2011</b>). Si ingresaste desde 2011, <b>todo apunta a que no te corresponde</b>: confírmalo con el ISFAS.</div>
       <ul>
         <li>Solo si quedas incapacitado de forma <b>absoluta y permanente para todo trabajo</b>, oficio o profesión.</li>
         <li>Al declararse el retiro debes estar en <b>servicio activo</b> o servicios especiales. En reserva, solo si ocupabas destino (también si cesaste en él al abrirse el expediente).</li>
@@ -288,7 +299,7 @@
         <li>Si el grado no es absoluto, puedes pedir revisión a los <b>3 años</b> del retiro, si no has llegado a la edad de retiro forzoso.</li>
       </ul>
       <h3>Gran invalidez</h3>
-      <p>Si necesitas a otra persona para los actos esenciales de la vida: el 50 % de la pensión de Clases Pasivas, con un tope.</p>
+      <p>Si necesitas a otra persona para los actos esenciales de la vida: el 50 % de la pensión de Clases Pasivas, con un tope. Si ingresaste desde 2011 también depende del ISFAS, pero pregúntale sobre qué cantidad se calcula.</p>
       <p class="src">Fuente: <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2000-11121#a22" target="_blank" rel="noopener">RDL 1/2000, arts. 22 y 23</a></p>
 
       <h3>Seguir vinculado a las FAS</h3>
@@ -311,7 +322,7 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='1.4';$('#ver').textContent=VERSION;
+const VERSION='1.5';$('#ver').textContent=VERSION;
 async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
 $('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
@@ -409,7 +420,8 @@ function paint(){
     const tmp=tipo==='t',ext=`${dudas?' Si se reconoce el acto de servicio':' Si es acto de servicio'}`;
     h+=`<h3>${fase==='exp'?(tmp?'Si no puedes seguir':'Si acaba en retiro'):'Pensiones'}</h3>`;
     if(!ing)h+=`<p class="note">Marca cuándo ingresaste para ver solo lo tuyo.</p>`;
-    if(ing!=='pre')h+=`<p><b>${ing?'Ingresaste desde 2011: Régimen General.':'Si ingresaste desde 2011: Régimen General.'}</b> La pensión de incapacidad la calcula el INSS con tus bases de cotización.${sv?ext+', cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.':''}</p>`+src(SRC.rd1087);
+    if(ing!=='pre')h+=`<p><b>${ing?'Ingresaste desde 2011: Régimen General.':'Si ingresaste desde 2011: Régimen General.'}</b> La pensión de incapacidad la calcula el INSS con tus bases de cotización.${sv?ext+', cobras además un complemento que iguala tu pensión a la extraordinaria de Clases Pasivas.':''}</p><p>Pídela tú al INSS${sv?' (o a la mutua, si es acto de servicio y lo cubre ella)':''} en los <b>3 meses</b> siguientes a la resolución de Defensa, para cobrar desde el día siguiente a ella. Más tarde, solo pagan 3 meses de atrasos como máximo. Si no contestan en 135 días, se entiende denegada.</p>`
+      +(ing&&res==='ret'&&P(st['d-not'])?row('Pide la pensión al INSS antes de esta fecha (3 meses)',addM(P(st['d-not']),3),'Límite para pedir al INSS la pensión de incapacidad sin perder atrasos'):'')+src(SRC.rd1087+', arts. 7 y 8');
     if(ing!=='post'){
       const pre=s=>ing?s[0].toUpperCase()+s.slice(1):'Si ingresaste antes de 2011: '+s;
       if(tmp){
@@ -421,8 +433,9 @@ function paint(){
         if(sv)h+=`<p><b>${pre('pensión extraordinaria de Clases Pasivas')}${dudas?', si se reconoce el acto de servicio':''}.</b> La incapacidad debe venir de un accidente o enfermedad en acto de servicio o como consecuencia de él. Se presume si ocurrió en el lugar y tiempo de trabajo. La concede el INSS. Si fue acto de servicio lo determina Defensa.</p>`+src(SRC.cp47);
       }
     }
-    if(res!=='nores'){
-      h+=`<p><b>Pensión de inutilidad del ISFAS.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.${ing!=='pre'?' Si ingresaste desde 2011, pregunta al ISFAS cómo se te calcula.':''}</p>`;
+    if(ing==='post')h+=`<p><b>Ayudas del ISFAS.</b> Si necesitas a otra persona para los actos esenciales de la vida, la gran invalidez depende del ISFAS: pregúntale cuánto te corresponde. La pensión de inutilidad del ISFAS se calcula sobre la de Clases Pasivas, así que todo apunta a que no te corresponde: confírmalo con el ISFAS.</p>`+src(SRC.rd1087+', art. 3 · '+SRC.r22);
+    else if(res!=='nores'){
+      h+=`<p><b>Pensión de inutilidad del ISFAS${ing?'':' (si ingresaste antes de 2011)'}.</b> Solo si quedas incapacitado de forma absoluta y permanente para todo trabajo. Al declararse el retiro debes estar en servicio activo, servicios especiales o en reserva con destino. Cobras la diferencia entre tu pensión de Clases Pasivas y el 100 % del haber regulador (mínimo, el 7 %). Si necesitas a otra persona para los actos esenciales de la vida, hay además gran invalidez.${ing!=='pre'?' Si ingresaste desde 2011, todo apunta a que la pensión de inutilidad no te corresponde, pero la gran invalidez sí depende del ISFAS: pregúntale.':''}</p>`;
       const r=res==='ret'&&P(st['d-not']);
       if(r)h+=row('Pídela antes de esta fecha para cobrar desde el retiro (4 años)',addM(r,48),'Límite para pedir la pensión de inutilidad del ISFAS con efectos desde el retiro');
       else h+=`<p>Si la pides en los 4 primeros años, cobras desde el mes siguiente al retiro.</p>`;
@@ -480,7 +493,7 @@ function ppaint(){
 }
 function pcalc(){
   const o=$('#p-out');
-  if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. Si es en acto de servicio, cobras además un complemento que la iguala a la extraordinaria de Clases Pasivas. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
+  if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. Si es en acto de servicio, cobras además un complemento que la iguala a la extraordinaria de Clases Pasivas. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS. Tienes 3 meses desde la resolución de Defensa para solicitarla sin perder atrasos.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
   if(pe.ing==='pre'&&pe.rel==='temp'){o.innerHTML=`<div class="box" style="margin-top:16px">Los militares <b>temporales</b> ingresados antes de 2011 tienen un cálculo propio de su pensión de incapacidad (RD 71/2019), distinto al de carrera: pensión de retiro si no puedes hacer ningún trabajo, o el 55 % de ella si solo quedas incapacitado para la profesión militar. No lo calculamos aquí.</div>`+src('RDL 670/1987, art. 52 bis · RD 71/2019');return}
   if(!(pe.ing==='pre'&&pe.rel==='perm')){o.innerHTML='';return}
   const nac=P(pe['p-nac']),ret=P(pe['p-ret'])||hoy,ed=+(pe['p-edad']||65),tr=pe.tr.map(t=>({g:t.g,y:Math.max(0,Math.floor(+t.y||0))})),serv=tr.reduce((s,t)=>s+t.y,0);

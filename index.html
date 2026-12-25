@@ -146,8 +146,10 @@
 <a class="tile" href="#parte"><span class="ic" aria-hidden="true">✍️</span><span><b>Rellenar el parte de baja</b><small>El modelo oficial, en PDF y listo para enviar</small></span></a>
 <a class="tile" href="#pasos"><span class="ic" aria-hidden="true">📝</span><span><b>Pedir la baja, paso a paso</b><small>Qué entregas, a quién y en qué plazo</small></span></a>
 <a class="tile" href="#decide"><span class="ic" aria-hidden="true">⚖️</span><span><b>Quién decide y cómo recurrir</b><small>Si te la deniegan o te dan el alta</small></span></a>
+<a class="tile" href="#plazos"><span class="ic" aria-hidden="true">📅</span><span><b>Calcula tu plazo para recurrir</b><small>Baja, alta, expediente o pensión del INSS</small></span></a>
+<a class="tile" href="#escritos"><span class="ic" aria-hidden="true">📄</span><span><b>Escritos listos para enviar</b><small>Recurso, alegaciones, copias y envío de informes, en PDF</small></span></a>
 <a class="tile" href="#sueldo"><span class="ic" aria-hidden="true">💶</span><span><b>Cuánto cobro de baja</b><small>El 100 % y qué queda fuera</small></span></a>
-<a class="tile" href="#durante"><span class="ic" aria-hidden="true">🏠</span><span><b>Mientras estás de baja</b><small>Dónde estar, tus derechos y sanciones</small></span></a>
+<a class="tile" href="#durante"><span class="ic" aria-hidden="true">🏠</span><span><b>Mientras estás de baja</b><small>Dónde estar, vacaciones, derechos y sanciones</small></span></a>
 <a class="tile" href="#especiales"><span class="ic" aria-hidden="true">🔎</span><span><b>Casos especiales</b><small>Por el servicio, recaída, embarazo, extranjero…</small></span></a>
 <h2 class="grp">2. Expediente psicofísico</h2>
 <a class="tile" href="#abre"><span class="ic" aria-hidden="true">📂</span><span><b>Cuándo me abren expediente</b><small>A los 12 meses, a los 6 o antes</small></span></a>
@@ -158,9 +160,10 @@
 <a class="tile" href="#clases"><span class="ic" aria-hidden="true">🏛️</span><span><b>Ingresé antes de 2011</b><small>Clases Pasivas: ordinaria y extraordinaria</small></span></a>
 <a class="tile" href="#desde2011"><span class="ic" aria-hidden="true">🏥</span><span><b>Ingresé desde 2011</b><small>Seguridad Social: cómo pedirla, cuánto y plazos</small></span></a>
 <a class="tile" href="#isfas"><span class="ic" aria-hidden="true">🤝</span><span><b>Ayudas del ISFAS</b><small>Inutilidad, gran invalidez y lesiones</small></span></a>
+<a class="tile" href="#impuestos"><span class="ic" aria-hidden="true">🧾</span><span><b>Impuestos y discapacidad</b><small>Si pagas IRPF y cuándo cuentas con un 33 %</small></span></a>
 <h2 class="grp">Normas</h2>
 <a class="tile" href="#norma"><span class="ic" aria-hidden="true">📖</span><span><b>La norma, punto por punto</b><small>Texto completo de la Instrucción 1/2013, actualizado</small></span></a>
-<a class="tile" href="#normas"><span class="ic" aria-hidden="true">📚</span><span><b>Toda la legislación</b><small>27 normas con su texto literal, artículo por artículo</small></span></a>
+<a class="tile" href="#normas"><span class="ic" aria-hidden="true">📚</span><span><b>Toda la legislación</b><small>30 normas con su texto literal, artículo por artículo</small></span></a>
     <p class="note aviso">Información orientativa sacada del BOE y del BOD, con la norma de cada dato. No es una web oficial: ante cualquier duda, pregunta en tu unidad, en la Subdelegación de Defensa o en el ISFAS.</p>
     </div>
   </section>
@@ -190,6 +193,7 @@
       <div class="btns col" data-k="res"><button type="button" data-v="apto">APTO</button><button type="button" data-v="lim">ÚTIL CON LIMITACIONES</button><button type="button" data-v="ret">RETIRO</button><button type="button" data-v="nores" id="b-nores" hidden>COMPROMISO RESUELTO, SIN RETIRO</button></div>
       <div id="f-bod" hidden><label for="d-bod">Fecha de publicación en el BOD</label><input type="date" id="d-bod"></div>
       <div id="f-not" hidden><label for="d-not">Fecha en que se declaró tu retiro</label><input type="date" id="d-not"></div>
+      <div id="f-nre" hidden><label for="d-nre">Día en que te notificaron la resolución (para recurrir)</label><input type="date" id="d-nre"></div>
     </div>
     <div id="f-ing" hidden>
       <p class="q">¿Cuándo ingresaste en las FAS?</p>
@@ -210,6 +214,7 @@
       <div class="btns col" data-p="rel"><button type="button" data-v="perm">CARRERA O PERMANENTE</button><button type="button" data-v="temp">TEMPORAL</button></div>
     </div>
     <div id="p-form" class="fs" hidden>
+      <p class="note" id="p-tmp" hidden>Los temporales cobran la pensión entera si no pueden hacer ningún trabajo, y el 55 % si solo quedan incapacitados para la profesión militar (<a href="#ley/rd71/a7">RD 71/2019, arts. 6 y 7</a>).</p>
       <p class="q">¿Fue en acto de servicio?</p>
       <div class="btns" data-p="as"><button type="button" data-v="si">SÍ</button><button type="button" data-v="no">NO</button></div>
       <p class="q">¿Te incapacita para cualquier trabajo?</p>
@@ -245,7 +250,7 @@
       <label for="b-dia">Día en que te atendió el médico</label><input type="date" id="b-dia">
       <label for="b-med">Nombre del médico</label><input type="text" id="b-med" autocomplete="off">
       <label for="b-ent">A qué pertenece el médico</label><input type="text" id="b-ent" autocomplete="off" placeholder="Sanidad Militar, ISFAS o tu entidad médica">
-      <label for="b-cod">Código CIE-9-MC</label><input type="text" id="b-cod" autocomplete="off"><p class="note" style="margin:6px 0 0">Cópialo del informe médico. Si no viene, déjalo vacío.</p>
+      <label for="b-cod">Código CIE-9-MC</label><input type="text" id="b-cod" autocomplete="off"><p class="note" style="margin:6px 0 0">Cópialo del informe médico. El modelo pide CIE-9, pero el informe del ISFAS lleva CIE-10 (letra y números, como M54.5): si es ese, el PDF lo indica. Si no viene, déjalo vacío.</p>
       <label for="b-dap">Días aproximados que no podrás trabajar</label><input type="number" inputmode="numeric" min="1" id="b-dap">
       <h3>El motivo</h3>
       <div class="btns col" data-b="con"><button type="button" data-v="c">CONTINGENCIA COMÚN</button><button type="button" data-v="p">CONTINGENCIA PROFESIONAL (POR EL SERVICIO)</button></div>
@@ -271,16 +276,52 @@
       <p id="b-fal" class="note" aria-live="polite" style="margin-top:0"></p>
       <button type="button" class="cal" id="b-env" hidden>ENVIAR O COMPARTIR EL PDF</button>
       <button type="button" class="cal" id="b-des2">DESCARGAR EL PDF</button>
-      <p class="note">Une el informe médico y entrégalo en <b>3 días</b> como máximo desde que se expidió. Lleva datos de salud: revisa bien a quién lo envías.</p>
+      <p class="note">Une el informe médico y entrégalo en <b>3 días</b> como máximo desde que se expidió.<span id="b-pla"></span> Lleva datos de salud: revisa bien a quién lo envías.</p>
     </section>
     <button type="button" class="add" id="b-bor">BORRAR TODOS LOS DATOS</button>
+  </section>
+
+  <section class="scr" id="s-plazos" data-t="Calcula tu plazo para recurrir" hidden>
+    <section class="card pad fs">
+      <label for="r-que" style="margin-top:0">¿Qué quieres recurrir?</label>
+      <select id="r-que"><option value="baja">Me deniegan la baja o me dan el alta</option><option value="exp">El resultado del expediente</option><option value="inss">El INSS me deniega la pensión</option></select>
+      <label for="r-fec">Día en que te lo notificaron</label><input type="date" id="r-fec">
+      <div id="r-out" aria-live="polite"></div>
+    </section>
+  </section>
+
+  <section class="scr" id="s-escritos" data-t="Escritos listos para enviar" hidden>
+    <section class="card pad fs" id="ef">
+      <label for="e-tip" style="margin-top:0">¿Qué necesitas?</label><select id="e-tip"></select>
+      <p class="note" id="e-exp"></p>
+      <div class="box"><b>Tus datos no salen del móvil.</b> Solo se guardan los personales y tu unidad, los mismos que en el parte de baja. Lo demás se borra al cerrar la app.</div>
+      <label for="e-nom">Nombre y apellidos</label><input type="text" id="e-nom" autocomplete="name">
+      <label for="e-emp">Empleo</label><input type="text" id="e-emp">
+      <label for="e-dni">DNI</label><input type="text" id="e-dni" autocomplete="off">
+      <label for="e-des">Unidad de destino</label><input type="text" id="e-des">
+      <label for="e-dir">Dirección y teléfono para notificaciones</label><textarea id="e-dir" rows="2"></textarea>
+      <label for="e-par">A quién va dirigido</label><input type="text" id="e-par" autocomplete="off">
+      <div id="e-actw"><label for="e-act" id="e-actl"></label><input type="date" id="e-act"></div>
+      <div id="e-motw"><label for="e-mot" id="e-motl"></label><textarea id="e-mot" rows="6"></textarea></div>
+      <label for="e-lug">Lugar</label><input type="text" id="e-lug" autocomplete="off">
+      <label for="e-fec">Fecha del escrito</label><input type="date" id="e-fec">
+    </section>
+    <section class="card pad">
+      <p id="e-fal" class="note" aria-live="polite" style="margin-top:0"></p>
+      <button type="button" class="cal" id="e-env" hidden>ENVIAR O COMPARTIR EL PDF</button>
+      <button type="button" class="cal" id="e-des2">DESCARGAR EL PDF</button>
+      <p class="note">Fírmalo y guarda un justificante de la entrega con su fecha. Son modelos orientativos, no oficiales: si es un recurso, conviene que lo revise un abogado o tu asociación profesional.</p>
+    </section>
   </section>
 
   <section class="scr" id="s-pasos" data-t="Pedir la baja, paso a paso" data-g="b" hidden>
 <div class="card body tema">
 <ol class="pasos">
 <li><b>Avisa a tu unidad</b> al inicio de la jornada y, en todo caso, antes de <b>24 horas</b>. Puedes hacerlo tú u otra persona. <small>2.º.1.c</small></li>
-<li><b>Pide el informe médico.</b> Si te atiende la Sanidad Militar, es el modelo del <a href="#norma/17">anexo I</a>. Si te atiende otro médico, el modelo del ISFAS. <small>3.º.2</small></li>
+<li><b>Pide el informe médico.</b> Si te atiende la Sanidad Militar, es el modelo del <a href="#norma/17">anexo I</a>. Si te atiende otro médico, el modelo del ISFAS. <small>3.º.2</small>
+<ul>
+<li>El del ISFAS lleva dos ejemplares. El tuyo describe el diagnóstico; el del <b>órgano de personal</b> solo lleva el código. A tu unidad se entrega el segundo. <small>Modelo SP-12A del ISFAS</small></li>
+</ul></li>
 <li><b>Rellena el parte de solicitud</b> (<a href="#norma/18">anexo II</a>) y une el informe médico. Si no puedes, lo rellena otra persona. Lleva, como mínimo: <small>3.º.3</small>
 <ul>
 <li>Empleo, nombre, apellidos y DNI.</li>
@@ -293,8 +334,8 @@
 <a class="bt" href="#parte" style="margin-top:10px">RELLENARLO AQUÍ</a></li>
 <li><b>Entrega el parte a tu jefe de unidad</b> en <b>3 días</b> como máximo desde que se expidió el informe médico, por <b>cualquier medio disponible</b> que proteja tus datos médicos. La norma habla de sobre cerrado; hay unidades que lo admiten <b>por email</b>. <small>4.º.3</small></li>
 <li><b>Tu jefe acuerda la baja y te la comunica</b> en los <b>3 días</b> siguientes a recibir el parte. Si no la acuerda en ese plazo, se entiende concedida. <small>4.º.4</small></li>
-<li><b>Confirmación cada 15 días.</b> Si te atiende la Sanidad Militar, el servicio médico envía el parte a tu jefe. Si no, envías tú un informe médico de confirmación, y puede hacerlo otra persona por ti. <small>4.º.6</small></li>
-<li><b>Entrega el informe médico de alta</b> a tu jefe, como máximo al <b>día siguiente</b> de su expedición. La norma habla de sobre cerrado; hay unidades que lo admiten <b>por email</b>. <small>4.º.8 y 5.º.6</small></li>
+<li><b>Confirmación cada 15 días.</b> Si te atiende la Sanidad Militar, el servicio médico envía el parte a tu jefe. Si no, envías tú un informe médico de confirmación, y puede hacerlo otra persona por ti. <small>4.º.6</small> <a href="#escritos/conf">Escrito para enviarlo</a></li>
+<li><b>Entrega el informe médico de alta</b> a tu jefe, como máximo al <b>día siguiente</b> de su expedición. La norma habla de sobre cerrado; hay unidades que lo admiten <b>por email</b>. <small>4.º.8 y 5.º.6</small> <a href="#escritos/alta">Escrito para enviarlo</a></li>
 </ol>
 <h3>¿Puedo mandarla por email?</h3>
 <p>Hay unidades que admiten por email la baja, la confirmación y el alta. <b>Pregunta en la tuya.</b></p>
@@ -304,6 +345,8 @@
 <li><b>La baja:</b> desde el primer día que no te presentas en tu destino. Si estás en activo pendiente de destino, desde el día que figure en el informe médico. <small>8.º.1 y disp. adicional 3.ª.4</small></li>
 <li><b>El alta:</b> desde la fecha que figure en el parte de alta médica. <small>8.º.2</small></li>
 </ul>
+<h3>¿Los 3 días son hábiles o naturales?</h3>
+<p>La Instrucción no lo dice. La regla general es que, si la norma no aclara nada, son <b>hábiles</b>: sin sábados, domingos ni festivos. <small><a href="#ley/l39p/a30">Ley 39/2015, art. 30.2</a></small> Para ir sobre seguro, cuéntalos como naturales.</p>
 <h3>Si faltas pocos días sin parte de baja</h3>
 <p>Hasta <b>4 días al año natural</b>, 3 de ellos seguidos como máximo, sin descuento de sueldo. Al volver, justifica la enfermedad a tu jefe de manera inmediata. Las demás ausencias siguen el régimen de esta Instrucción.</p>
 <p class="src">Fuente: Instr. 1/2013, 9.º.2 · <a href="https://www.boe.es/buscar/doc.php?id=BOE-A-2012-15701" target="_blank" rel="noopener">Orden HAP/2802/2012, art. 3</a></p>
@@ -348,6 +391,7 @@
 </ul>
 <h3>Si no estás de acuerdo: recurso</h3>
 <p>Puedes presentar <b>recurso de alzada</b> ante el superior jerárquico de tu jefe en <b>1 mes</b> desde el día siguiente a la notificación. La resolución no es definitiva en vía administrativa. <small>Anexos III, IV y V</small></p>
+<div class="btns col" style="margin-bottom:12px"><a class="bt" href="#plazos/baja">CALCULAR MI FECHA LÍMITE</a><a class="bt" href="#escritos/alz">HACER EL RECURSO</a></div>
 <p>Si no contestan en 3 meses, se entiende desestimado y puedes ir a los tribunales. <small><a href="#ley/l39p/a122">Ley 39/2015, art. 122</a></small></p>
 <p><a href="#norma">Leer el texto completo de la norma</a></p>
 <p class="src">Fuente: <a href="https://ejercitodelaireydelespacio.defensa.gob.es/EA/ejercitodelaire/es//.galleries/files/SAP/Normativa/Bajas/Instruccion-1-2013-sobre-bajas-temporales-servicio.pdf" target="_blank" rel="noopener">Instrucción 1/2013 de la Subsecretaría de Defensa (BOD 16-1-2013)</a>, apartados segundo a octavo y disp. adicional 3.ª, modificada por la Instrucción 35/2016 (BOD 3-6-2016) y la <a href="https://publicaciones.defensa.gob.es/media/downloadable/files/links/b/o/bod_20181212_241-al.pdf" target="_blank" rel="noopener">Instrucción 77/2018 (BOD 12-12-2018)</a></p></div>
@@ -376,6 +420,14 @@
 <li>Para residir en otro lugar, siempre <b>dentro del territorio nacional</b>, necesitas antes autorización expresa de tu jefe y un informe médico justificativo de la Sanidad Militar.</li>
 </ul>
 <p><small>2.º.1.e</small></p>
+<h3>Tus vacaciones</h3>
+<ul>
+<li><b>No las pierdes por estar de baja.</b> Si coinciden con la baja antes de empezarlas, las disfrutas en otra fecha. <small><a href="#ley/def253/a5">Orden DEF/253/2015, art. 5.5</a></small></li>
+<li>Si no te da tiempo dentro del año, puedes cogerlas al acabar la baja, hasta <b>18 meses</b> después del final del año en que se originaron. <small><a href="#ley/def253/a5">5.6</a></small></li>
+<li>Si caes de baja <b>durante</b> las vacaciones, se interrumpen y disfrutas el resto en otro momento. Si no cabe en ese año, en el siguiente. <small><a href="#ley/def253/a5">5.7</a></small></li>
+<li>El tiempo en activo <b>pendiente de destino</b> no genera vacaciones, salvo en comisión de servicio. Tenlo en cuenta si te abren expediente y cesas en tu destino. <small><a href="#ley/def253/a5">5.3</a></small></li>
+<li>Si acabas en <b>retiro por incapacidad</b> o dejas las FAS por una causa ajena a tu voluntad, puedes pedir que te <b>paguen</b> las que no disfrutaste. En el retiro por incapacidad, hasta un máximo de 18 meses. <small><a href="#ley/def253/a5">5.11</a></small></li>
+</ul>
 <h3>Lo que no puedes hacer</h3>
 <p>Actividad profesional durante la baja. <small>2.º.1.g</small></p>
 <h3>Seguimiento médico</h3>
@@ -515,8 +567,8 @@
 </ul>
 <h3>Tus derechos</h3>
 <ul>
-<li><b>Alegar y aportar documentos</b> en cualquier momento antes de la audiencia. Tienen que tenerlos en cuenta. <small><a href="#ley/rd944/a10">RD 944/2001, art. 10.4</a></small></li>
-<li><b>Saber cómo va</b>, ver el expediente, pedir copia e ir con un asesor. <small><a href="#ley/l39p/a53">Ley 39/2015, art. 53</a></small></li>
+<li><b>Alegar y aportar documentos</b> en cualquier momento antes de la audiencia. Tienen que tenerlos en cuenta. <small><a href="#ley/rd944/a10">RD 944/2001, art. 10.4</a></small> <a href="#escritos/ale">Hacer el escrito</a></li>
+<li><b>Saber cómo va</b>, ver el expediente, pedir copia e ir con un asesor. <small><a href="#ley/l39p/a53">Ley 39/2015, art. 53</a></small> <a href="#escritos/cop">Pedir la copia</a></li>
 <li><b>Pruebas con riesgo o molestia:</b> te las tienen que explicar con claridad y, en su caso, necesitan tu autorización escrita. <small><a href="#ley/rd944/a19">RD 944/2001, art. 19.2.e</a></small></li>
 <li><b>Hospitalización psiquiátrica:</b> tienen que pedirte autorización. Si te niegas, consta en acta. <small><a href="#ley/pre/decimo">Orden PRE/2373/2003, décimo.4</a></small></li>
 <li><b>Confidencialidad</b> de los informes médicos y del dictamen. <small><a href="#ley/pre/octavo">Orden PRE/2373/2003, octavo.3</a></small></li>
@@ -537,9 +589,11 @@
 <h3>Si no estás de acuerdo</h3>
 <ul>
 <li>La resolución del Ministro agota la vía administrativa. Puedes presentar recurso de <b>reposición</b>, que es voluntario, en <b>1 mes</b>. <small><a href="#ley/rd944/a14">RD 944/2001, art. 14.1</a>, y <a href="#ley/l39p/a124">Ley 39/2015, art. 124</a></small></li>
-<li>O ir directamente a los tribunales (<b>contencioso-administrativo</b>) en <b>2 meses</b>. <small><a href="#ley/l29/a46">Ley 29/1998, art. 46.1</a></small></li>
+<li>O ir directamente a los tribunales (<b>contencioso-administrativo</b>) en <b>2 meses</b>. <small><a href="#ley/l29/a46">Ley 29/1998, art. 46.1</a></small> Agosto no cuenta para este plazo. <small><a href="#ley/l29/a128">Art. 128.2</a></small></li>
+<li>Si presentas reposición, no puedes ir a los tribunales hasta que la resuelvan o se entienda desestimada. <small><a href="#ley/l39p/a123">Ley 39/2015, art. 123.2</a></small></li>
 <li>El dictamen médico y el informe de la junta de evaluación no se recurren por separado. <small><a href="#ley/rd944/a14">RD 944/2001, art. 14.2</a></small></li>
 </ul>
+<a class="bt" href="#plazos/exp">CALCULAR MIS FECHAS LÍMITE</a>
 <h3>Si mejoras o empeoras después</h3>
 <ul>
 <li><b>Con limitaciones:</b> se pueden revisar por mejoría o agravación pasado el plazo que diga tu resolución. Es <b>1 año</b>, salvo que por algo excepcional pongan menos. <small><a href="#ley/rd944/a12">RD 944/2001, art. 12.6</a></small> La revisión la ordena tu Mando o Jefatura de Personal, o el Director General de Personal en los cuerpos comunes. <small><a href="#ley/rd944/a15">15.2</a></small></li>
@@ -670,6 +724,14 @@
 <li>Pídela en los <b>3 meses</b> siguientes a la resolución para cobrar desde el día siguiente a ella. Si la pides más tarde, solo te pagan 3 meses de atrasos como máximo. <small><a href="#ley/rd1087/a8">Art. 8.2</a></small></li>
 <li>Si el INSS no contesta en <b>135 días</b>, se entiende denegada y puedes reclamar. <small><a href="#ley/rd1087/a8">Art. 8.1</a></small></li>
 </ul>
+<h3>Si te la deniegan</h3>
+<ul>
+<li>Presenta una <b>reclamación previa</b> ante el INSS en <b>30 días</b> desde la notificación. Es obligatoria antes de ir a juicio.</li>
+<li>El INSS tiene <b>45 días</b> para contestar. Si no lo hace, se entiende denegada.</li>
+<li>Desde esa denegación tienes otros <b>30 días</b> para la demanda en el juzgado de lo social.</li>
+</ul>
+<p class="src">Fuente: <a href="#ley/lrjs/a71">Ley 36/2011, art. 71</a></p>
+<a class="bt" href="#plazos/inss">CALCULAR MI FECHA LÍMITE</a>
 <h3>Cuánto se cobra</h3>
 <ul>
 <li><b>Total</b> (no puedes ser militar, pero sí otra cosa): el <b>55 %</b> de la base reguladora. <small><a href="#ley/d3158/adoce">Decreto 3158/1966, art. 12.2</a></small> Puede subir si por edad, formación y entorno se presume difícil que encuentres otro empleo. <small><a href="#ley/lgss/a196">Ley General de la Seguridad Social, art. 196.2</a></small></li>
@@ -723,6 +785,32 @@
 </ul>
 <h3>Lesiones que no te retiran</h3>
 <p>Si por <b>acto de servicio</b> te quedan lesiones definitivas que no llegan a incapacidad permanente, cobras una <b>indemnización en un solo pago</b>, según el baremo de la Seguridad Social. Debes estar en activo, expectativa de destino, servicios especiales o reserva con destino. <small><a href="#ley/rd1726/a84">RD 1726/2007, art. 84</a></small></p>
+</div>
+  </section>
+
+  <section class="scr" id="s-impuestos" data-t="Impuestos y discapacidad" data-g="p" hidden>
+<div class="card body tema">
+<h3>¿Pago IRPF por la pensión?</h3>
+<ul>
+<li><b>No</b>, si la lesión o enfermedad te impide <b>cualquier trabajo</b>: la pensión de Clases Pasivas está exenta. <small><a href="#ley/irpf/a7">Ley 35/2006, art. 7.g</a></small></li>
+<li><b>No</b>, si el INSS te reconoce la incapacidad permanente <b>absoluta</b> o la gran invalidez. <small><a href="#ley/irpf/a7">Art. 7.f</a></small></li>
+<li><b>No</b>, si es una prestación extraordinaria por <b>terrorismo</b>. <small><a href="#ley/irpf/a7">Art. 7.a</a></small></li>
+<li><b>Sí</b>, si puedes trabajar en otra cosa, aunque sea por acto de servicio: esas exenciones no te cubren.</li>
+</ul>
+<div class="box">Mira que tu resolución diga si la incapacidad es <b>para toda profesión u oficio</b>. De esa frase depende la exención.</div>
+<h3>Discapacidad en el IRPF</h3>
+<ul>
+<li>Se te considera con un <b>33 %</b> si cobras una pensión de retiro por incapacidad o inutilidad de Clases Pasivas, o una de incapacidad total, absoluta o gran invalidez de la Seguridad Social.</li>
+<li>Eso da derecho a un mínimo de <b>3.000 €</b> al año que no tributa. Con un 65 % o más, son 9.000 €, y otros 3.000 € por gastos de asistencia.</li>
+<li>Si eras temporal y cobras la del 55 %, pregunta a Hacienda: la ley habla de pensión «de jubilación o retiro».</li>
+</ul>
+<p class="src">Fuente: <a href="#ley/irpf/a60">Ley 35/2006, art. 60</a></p>
+<h3>Discapacidad fuera del IRPF</h3>
+<ul>
+<li>Con esas mismas pensiones cuentas con un 33 %, pero <b>solo para algunas partes</b> de la ley de discapacidad, no para todo.</li>
+<li>Para lo demás, pide que te valoren el grado de discapacidad en tu comunidad autónoma. Puedes pedirlo siempre, y te puede salir más de un 33 %.</li>
+</ul>
+<p class="src">Fuente: <a href="#ley/lgd/a4">RDL 1/2013, art. 4.2</a></p>
 </div>
   </section>
 
@@ -963,6 +1051,10 @@
 <a class="tile" href="#ley/l6"><span><b>Ley 6/2018, disp. adicional 54.ª</b><small>La ley que permite cobrar el 100 % estando de baja</small></span></a>
 <a class="tile" href="#ley/rd956"><span><b>RD 956/2018, sueldo durante la baja</b><small>El acuerdo del 100 % en la Administración General del Estado</small></span></a>
 <a class="tile" href="#ley/hap"><span><b>Orden HAP/2802/2012, ausencias sin baja</b><small>Los 4 días de ausencia al año sin descuento</small></span></a>
+<a class="tile" href="#ley/def253"><span><b>Orden DEF/253/2015, vacaciones y permisos</b><small>Qué pasa con las vacaciones si estás de baja</small></span></a>
+<h3>Impuestos y discapacidad</h3>
+<a class="tile" href="#ley/irpf"><span><b>Ley 35/2006, del IRPF</b><small>Qué pensiones están exentas y el mínimo por discapacidad</small></span></a>
+<a class="tile" href="#ley/lgd"><span><b>RDL 1/2013, derechos de las personas con discapacidad</b><small>Cuándo se considera un 33 % de discapacidad</small></span></a>
 <h3>Sanciones y delitos</h3>
 <a class="tile" href="#ley/lo8"><span><b>LO 8/2014, régimen disciplinario</b><small>Faltas leves, graves y muy graves, sanciones y prescripción</small></span></a>
 <a class="tile" href="#ley/cpm"><span><b>LO 14/2015, Código Penal Militar</b><small>Abandono de destino, deserción y simular una enfermedad</small></span></a>
@@ -972,6 +1064,7 @@
 <a class="tile" href="#ley/rd1755"><span><b>RD 1755/2007, prevención de riesgos del personal militar</b><small>Vigilancia de la salud, maternidad y puestos para quien tiene limitaciones</small></span></a>
 <a class="tile" href="#ley/l39p"><span><b>Ley 39/2015, procedimiento administrativo</b><small>Cómo se cuentan los plazos, silencio, audiencia y recursos</small></span></a>
 <a class="tile" href="#ley/l29"><span><b>Ley 29/1998, contencioso-administrativo</b><small>El plazo para ir a los tribunales</small></span></a>
+<a class="tile" href="#ley/lrjs"><span><b>Ley 36/2011, jurisdicción social</b><small>Cómo reclamar si el INSS te deniega la pensión</small></span></a>
 <p class="note">Los descuentos del 50 % y el 25 % de 2012 (RDL 20/2012) ya no se aplican desde el 31-7-2018.</p>
 <p class="note">Cotejado con el BOE y el BOD en diciembre de 2026.</p>
 <h3>Lo que no encontrarás aquí</h3>
@@ -990,15 +1083,16 @@
 <footer>Revisado: diciembre de 2026</footer>
 <script>
 const $=s=>document.querySelector(s);
-const VERSION='2.6';$('#ver').textContent=VERSION;
-async function chk(){try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
+const VERSION='3.0';$('#ver').textContent=VERSION;
+let chkT=0;
+async function chk(){if(document.hidden||Date.now()-chkT<6e4)return;chkT=Date.now();try{const m=(await(await fetch('index.html?_='+Date.now(),{cache:'no-store'})).text()).match(/const VERSION='([^']+)'/);
   if(m&&m[1]!==VERSION){$('#updt').textContent='Versión '+m[1]+' disponible';$('#upd').hidden=false}}catch(e){}}
-$('#updb').onclick=async()=>{try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
+$('#updb').onclick=async()=>{if(aMedias()&&!confirm('Tienes un parte o un escrito a medias y se borrará al actualizar. ¿Actualizar ya?'))return;try{(await navigator.serviceWorker.getRegistrations()).forEach(r=>r.unregister());
   await Promise.all((await caches.keys()).map(k=>caches.delete(k)))}catch(e){}location.reload()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()});
 ['focus','pageshow'].forEach(e=>addEventListener(e,chk));setInterval(chk,300000);chk();
 /* ---- Tu caso ---- */
-const KEY='bajasfas',ids=['d-ini','d-fin','d-rini','d-ralta','d-exp','d-not','d-bod'];
+const KEY='bajasfas',ids=['d-ini','d-fin','d-rini','d-ralta','d-exp','d-not','d-bod','d-nre'];
 let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const P=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -1006,8 +1100,16 @@ const addM=(t,n)=>{const d=new Date(t.getFullYear(),t.getMonth()+n,1);d.setDate(
 const addD=(t,n)=>new Date(t.getFullYear(),t.getMonth(),t.getDate()+n);
 const F=d=>d.toLocaleDateString('es-ES',{day:'2-digit',month:'2-digit',year:'numeric'});
 const dd=(a,b)=>Math.round((b-a)/864e5);
-const hoy=(()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())})();
-const falta=d=>{const n=dd(hoy,d);return n>0?'faltan '+n+' días':n===0?'es hoy':'ya pasó'};
+const dia0=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};let hoy=dia0();
+const falta=d=>{const n=dd(hoy,d);return n>1?'faltan '+n+' días':n===1?'es mañana':n===0?'es hoy':'ya pasó'};
+/* Días inhábiles: fines de semana y festivos nacionales que ninguna comunidad cambia. Los autonómicos y locales solo alargan el plazo */
+const FES=new Set(['1-1','5-1','8-15','10-12','11-1','12-6','12-8','12-25']);
+const pascua=y=>{const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b>>2)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c>>2)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)};
+const inh=d=>d.getDay()%6===0||FES.has(d.getMonth()+1+'-'+d.getDate())||dd(d,pascua(d.getFullYear()))===2;
+const hab=d=>{while(inh(d))d=addD(d,1);return d};
+const habiles=(d,n)=>{while(n>0){d=addD(d,1);if(!inh(d))n--}return d};
+/* Contencioso: 2 meses sin contar agosto (Ley 29/1998, art. 128.2) */
+const conten=d=>{if(d.getMonth()===7)return hab(new Date(d.getFullYear(),9,31));const f=addM(d,2),ag=new Date(d.getFullYear(),7,1);return hab(d<ag&&f>=ag?addM(d,3):f)};
 const B='https://www.boe.es/buscar/act.php?id=';
 const I=(u,t)=>`<a href="#ley/${u}">${t}</a>`;
 const L=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
@@ -1023,7 +1125,7 @@ const row=(t,d,e)=>{if(e)ev.push({d,t:e});return `<div class="row"><span>${t}<sm
 
 /* Cada apartado del resultado se pliega; se abren solos el primero y los que piden un dato */
 let prox=null,abiertos={};
-const MAS={'Qué cobras':'sueldo','Cuándo se abre tu expediente':'abre','Tu expediente':'expediente','Tu destino si sigues':'destino','Tu destino':'destino',
+const MAS={'Qué cobras':'sueldo','Cuándo se abre tu expediente':'abre','Tu expediente':'expediente','Tu destino si sigues':'destino','Tu destino':'destino','Mientras estás de baja':'durante','Si no estás de acuerdo':'plazos/exp',
   'Si no puedes seguir':'regimen','Si acaba en retiro':'regimen','Pensiones':'regimen'};
 function bloques(h){
   const p=h.split(/<h3>(.*?)<\/h3>/);let o='';
@@ -1037,13 +1139,14 @@ function casa(){
   $('#hc-t').textContent=ok?'Tu caso: '+N[st.tipo].toLowerCase()+', '+N[st.fase]:'Tu caso';
   $('#hc-s').textContent=!ok?'3 preguntas y te digo tus fechas, lo que cobras y tus derechos':prox?prox.t+': '+F(prox.d)+' ('+falta(prox.d)+')':'Toca para verlo o cambiarlo';
 }
+const marca=(b,on)=>{b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};
 function paint(){
-  document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',st[g.dataset.k]===b.dataset.v)));
+  document.querySelectorAll('[data-k]').forEach(g=>g.querySelectorAll('button').forEach(b=>marca(b,st[g.dataset.k]===b.dataset.v)));
   $('#q-as').hidden=!st.tipo;$('#q-fase').hidden=!st.tipo||!st.as;$('#reset').hidden=!st.tipo;
   const {tipo,as,fase,ing}=st,res=fase!=='res'||(st.res==='nores'&&tipo!=='t')?'':st.res;
   $('#f-baja').hidden=fase!=='baja';$('#f-exp').hidden=fase!=='exp';$('#f-res').hidden=fase!=='res';
   $('#f-fin').hidden=tipo!=='t';$('#f-rec').hidden=!st.rec;
-  $('#b-nores').hidden=tipo!=='t';$('#f-bod').hidden=res!=='apto'&&res!=='lim';$('#f-not').hidden=res!=='ret';
+  $('#b-nores').hidden=tipo!=='t';$('#f-bod').hidden=res!=='apto'&&res!=='lim';$('#f-not').hidden=res!=='ret';$('#f-nre').hidden=!res;
   $('#f-ing').hidden=fase!=='exp'&&res!=='ret'&&res!=='nores'&&!(res==='lim'&&tipo==='t'&&as!=='no');
   if(!tipo||!as||!fase||(fase==='res'&&!res)){$('#out').hidden=true;prox=null;casa();return}
   ev=[];let h='';
@@ -1068,13 +1171,20 @@ function paint(){
         else prev=dd(ri,ra)}
       let ap=addD(addM(ini,M),-prev),porFin=false;const fin=P(st['d-fin']);
       if(tipo==='t'&&fin&&fin<ap){ap=fin;porFin=true}
-      h+=`<div class="row"><span>Días de baja${prev?' (con la anterior)':''}</span><span class="pts">${dd(ini,hoy)+prev}</span></div>`
+      h+=`<div class="row"><span>Días de baja${prev?' (con la anterior)':''}</span><span class="pts">${dd(ini,hoy)+1+prev}</span></div>`
         +row(porFin?'Fin de tu compromiso: se abre el expediente':`Como tarde (${M} meses de baja)`,ap,'Fecha máxima de apertura del expediente psicofísico')
         +(aviso?`<div class="box warn">${aviso}</div>`:'')
         +`<p class="note">Puede abrirse antes si se presume que la insuficiencia es definitiva.</p>`;
     }
     h+=`<p>Cuando se abra, cesas en tu destino y sigues en servicio activo. En el Ejército de Tierra quedas a disposición del MAPER, adscrito a la Subdelegación de Defensa. En la Armada se llama Servicio Activo No Destinable (SANDE).${tipo==='t'?' Tu compromiso se prorroga hasta que termine el expediente.':''}</p>`+src(SRC.l39);
     h+=`<p><a href="#pasos">Cómo se pide la baja, paso a paso</a></p>`;
+  }
+  if(fase==='baja'){const ini=P(st['d-ini']);
+    if(ini&&ini<=hoy){const n=Math.max(1,Math.ceil(dd(ini,hoy)/15)),c=addD(ini,15*n),v=addD(ini,21);
+      h+=`<h3>Mientras estás de baja</h3>`+row('Siguiente confirmación (cada 15 días)',c,'Parte de confirmación de la baja');ev[ev.length-1].c=15;
+      h+=`<p class="note">Contada desde el inicio de la baja. Si tu último informe lleva otra fecha, cuenta desde ella. Si te atiende la Sanidad Militar, el parte lo envía el servicio médico.</p>`
+        +(v>=hoy?`<p>El <b>${F(v)}</b> cumples 21 días: el servicio médico informa a tu jefe de tu situación.</p>`:'')
+        +`<ul><li><a href="#escritos/conf">Escrito para enviar la confirmación</a></li><li><a href="#escritos/alta">Escrito para enviar el alta</a></li></ul>`+src('Instr. 1/2013, 4.º.6 y 6.º.2')}
   }
   // Expediente abierto
   if(fase==='exp'){
@@ -1131,21 +1241,31 @@ function paint(){
     if(sv)h+=`<p>Si dejas las FAS por una insuficiencia causada en acto de servicio, puedes pedir una vinculación especial, adscrito a una unidad.</p>`+src(SRC.l39+'.5');
     if(tmp&&res!=='ret')h+=`<p class="note">Si tu compromiso se resuelve sin retiro, tu asistencia sanitaria pasa al Sistema Nacional de Salud (Ley 39/2007, art. 121) y quedas en situación legal de desempleo (art. 118.5). En tropa y marinería con compromiso de larga duración y 10 años de servicios puede haber además una prima, que no se cobra junto con la pensión por esa misma causa (${I('l8/a10','Ley 8/2006, art. 10.4')}).</p>`;
   }
+  // Recursos contra la resolución
+  if(res){const n=P(st['d-nre']);h+=`<h3>Si no estás de acuerdo</h3>`;
+    h+=n?(n>hoy?`<div class="box warn">La fecha de notificación es posterior a hoy.</div>`:recExp(n)):`<p class="note">Pon la fecha de notificación para calcular tus plazos de recurso.</p><p>Tienes 1 mes para el recurso de reposición, que es voluntario, o 2 meses para ir a los tribunales.</p>`;
+    h+=src(SRC.rd944+', art. 14 · '+I('l39p/a124','Ley 39/2015, art. 124')+' · '+I('l29/a46','Ley 29/1998, art. 46'))}
   const fe=ev.slice().sort((a,b)=>a.d-b.d);ev=ev.filter(e=>e.d>=hoy);prox=fe.find(e=>e.d>=hoy)||null;
   h=bloques(h);let c0='';
   if(fe.length)c0=`<span class="title">Tus fechas</span>`+fe.map(e=>row(e.t,e.d)).join('');
-  if(ev.length)c0+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes.</p>`;
+  if(ev.length)c0+=`<button type="button" class="cal" id="cal">AÑADIR ${ev.length>1?'LAS FECHAS':'LA FECHA'} AL CALENDARIO</button><p class="note">Con aviso una semana antes${ev.some(e=>e.c)?' (la confirmación, un día antes y repetida cada 15 días)':''}.</p>`;
   $('#outb').innerHTML=c0+h;$('#out').hidden=false;casa();
   $('#outb').querySelectorAll('summary').forEach(s=>s.onclick=()=>{abiertos[s.textContent]=!s.parentNode.open});
-  const c=$('#cal');if(c)c.onclick=ics;
+  const c=$('#cal'),cv=ev;if(c)c.onclick=()=>ics(cv);
 }
-function ics(){
+function recExp(n){return row('Recurso de reposición (1 mes, voluntario)',hab(addM(n,1)),'Límite para el recurso de reposición contra la resolución del expediente')
+  +row('Contencioso-administrativo (2 meses, sin contar agosto)',conten(n),'Límite para el recurso contencioso-administrativo contra la resolución del expediente')
+  +`<p class="note">Si presentas reposición, los 2 meses del contencioso empiezan cuando te la resuelvan. No apures: los festivos de tu localidad pueden cambiar algún día.</p>`}
+function baja1(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}
+function ics(ev){
   const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+  const es=t=>t.replace(/([\\,;])/g,'\\$1');
   let s='BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Bajas FAS//ES\r\nCALSCALE:GREGORIAN\r\n';
-  ev.forEach((e,i)=>{s+=`BEGIN:VEVENT\r\nUID:bajasfas-${f(e.d)}-${i}@appsfas.com\r\nDTSTAMP:${f(hoy)}T000000Z\r\nDTSTART;VALUE=DATE:${f(e.d)}\r\nDTEND;VALUE=DATE:${f(addD(e.d,1))}\r\nSUMMARY:${e.t}\r\nBEGIN:VALARM\r\nTRIGGER:-P7D\r\nACTION:DISPLAY\r\nDESCRIPTION:${e.t}\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
+  ev.forEach((e,i)=>{s+=`BEGIN:VEVENT\r\nUID:bajasfas-${f(e.d)}-${i}@appsfas.com\r\nDTSTAMP:${f(hoy)}T000000Z\r\nDTSTART;VALUE=DATE:${f(e.d)}\r\nDTEND;VALUE=DATE:${f(addD(e.d,1))}${e.c?`\r\nRRULE:FREQ=DAILY;INTERVAL=${e.c};COUNT=12`:''}\r\nSUMMARY:${es(e.t)}\r\nBEGIN:VALARM\r\nTRIGGER:-P${e.c?1:7}D\r\nACTION:DISPLAY\r\nDESCRIPTION:${es(e.t)}\r\nEND:VALARM\r\nEND:VEVENT\r\n`});
   s+='END:VCALENDAR\r\n';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/calendar'}));
-  a.download='bajas-fas.ics';document.body.appendChild(a);a.click();a.remove();
+  /* RFC 5545: líneas de 75 octetos como máximo */
+  const te=new TextEncoder();s=s.split('\r\n').map(l=>{let o='',n=0;for(const c of l){const k=te.encode(c).length;if(n+k>74){o+='\r\n ';n=1}o+=c;n+=k}return o}).join('\r\n');
+  baja1(new Blob([s],{type:'text/calendar'}),'bajas-fas.ics');
 }
 document.querySelectorAll('[data-k]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[g.dataset.k]=b.dataset.v;save();paint()}));
 ids.forEach(i=>$('#'+i).addEventListener('input',e=>{st[i]=e.target.value;save();paint()}));
@@ -1160,7 +1280,7 @@ const GN={A1:'A1 · Oficial',A2:'A2 · Suboficial',C1:'C1 · Tropa perm.',C2:'C2
 const PCT=[0,1.24,2.55,3.88,5.31,6.83,8.43,10.11,11.88,13.73,15.67,17.71,19.86,22.10,24.45,26.92,30.57,34.23,37.88,41.54,45.19,48.84,52.50,56.15,59.81,63.46,67.11,70.77,74.42,78.08,81.73,85.38,89.04,92.69,96.35,100];
 const LIM=47034.40;
 const pc=n=>PCT[Math.min(35,Math.max(0,n))]/100;
-const E=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
+const E=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR',useGrouping:'always'});
 const PK='bajasfas-pen';
 let pe={};try{pe=JSON.parse(localStorage.getItem(PK))||{}}catch(e){}
 if(!pe.tr)pe.tr=[{g:'A2',y:''}];
@@ -1178,14 +1298,14 @@ $('#p-add').onclick=()=>{pe.tr.push({g:pe.tr[pe.tr.length-1].g,y:''});psave();tr
 document.querySelectorAll('[data-p]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;pe[g.dataset.p]=b.dataset.v;psave();ppaint()}));
 ['p-nac','p-ret','p-edad'].forEach(i=>$('#'+i).addEventListener('input',e=>{pe[i]=e.target.value;psave();pcalc()}));
 function ppaint(){
-  document.querySelectorAll('[data-p]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',pe[g.dataset.p]===b.dataset.v)));
-  $('#p-rel').hidden=pe.ing!=='pre';$('#p-form').hidden=!(pe.ing==='pre'&&pe.rel==='perm');pcalc();
+  document.querySelectorAll('[data-p]').forEach(g=>g.querySelectorAll('button').forEach(b=>marca(b,pe[g.dataset.p]===b.dataset.v)));
+  $('#p-rel').hidden=pe.ing!=='pre';$('#p-form').hidden=!(pe.ing==='pre'&&pe.rel);$('#p-tmp').hidden=pe.rel!=='temp';pcalc();
 }
 function pcalc(){
   const o=$('#p-out');
   if(pe.ing==='post'){o.innerHTML=`<div class="box" style="margin-top:16px">Si ingresaste <b>desde el 1 de enero de 2011</b> estás en el <b>Régimen General de la Seguridad Social</b>. Tu pensión de incapacidad la calcula el INSS con tus bases de cotización, con las particularidades del RD 1087/2015 para militares. Si es en acto de servicio, cobras además un complemento que la iguala a la extraordinaria de Clases Pasivas. No se puede calcular aquí con fiabilidad: pide el cálculo al INSS. Tienes 3 meses desde la resolución de Defensa para solicitarla sin perder atrasos.</div>`+src('LGSS (RDL 8/2015), disp. adicional 3.ª · RD 1087/2015');return}
-  if(pe.ing==='pre'&&pe.rel==='temp'){o.innerHTML=`<div class="box" style="margin-top:16px">Los militares <b>temporales</b> ingresados antes de 2011 tienen un cálculo propio de su pensión de incapacidad (RD 71/2019), distinto al de carrera: pensión de retiro si no puedes hacer ningún trabajo, o el 55 % de ella si solo quedas incapacitado para la profesión militar. No lo calculamos aquí.</div>`+src('RDL 670/1987, art. 52 bis · RD 71/2019');return}
-  if(!(pe.ing==='pre'&&pe.rel==='perm')){o.innerHTML='';return}
+  const tmp=pe.rel==='temp';
+  if(pe.ing!=='pre'||!pe.rel){o.innerHTML='';return}
   const nac=P(pe['p-nac']),ret=P(pe['p-ret'])||hoy,ed=+(pe['p-edad']||65),tr=pe.tr.map(t=>({g:t.g,y:Math.max(0,Math.floor(+t.y||0))})),serv=tr.reduce((s,t)=>s+t.y,0);
   if(!pe.as||!pe.abs||!nac||!serv){o.innerHTML=`<p class="note" style="margin-top:14px">Contesta las preguntas y pon tu fecha de nacimiento y tus años de servicio.</p>`;return}
   const cumple=new Date(nac.getFullYear()+ed,nac.getMonth(),nac.getDate()),falt=ret<cumple?fullY(ret,cumple):0;
@@ -1193,26 +1313,33 @@ function pcalc(){
   const k=pe.as==='si'?2:1;let P1=0,prevR=0;
   tr.forEach((t,i)=>{const yrs=tr.slice(i).reduce((s,x)=>s+x.y,0),R=HR[t.g]*k;P1+=(R-prevR)*pc(yrs);prevR=R});
   // Ley 2/2008, disp. ad. 13.ª: 5 % por año que falte hasta 20 (máx. 25 %), solo pensión ordinaria sin incapacidad absoluta
-  const quita=pe.as==='no'&&pe.abs==='no'&&serv<20?Math.min(25,(20-serv)*5):0,P0=P1;P1*=1-quita/100;
+  const quita=!tmp&&pe.as==='no'&&pe.abs==='no'&&serv<20?Math.min(25,(20-serv)*5):0,P0=P1,med=tmp&&pe.abs==='no';P1*=med?.55:1-quita/100;
   const tot=serv+falt,cap=P1>LIM,anual=Math.min(P1,LIM);
+  if(pe.as==='no'&&tot<15){o.innerHTML=`<div class="box warn" style="margin-top:16px">Sumas ${tot} años, contando los que te faltan hasta los ${ed}. La pensión ordinaria pide <b>15 años</b> de servicios, así que no llegarías. Si fue en acto de servicio, no se pide ningún mínimo.</div>`+src(I('cp/a29','RDL 670/1987, art. 29')+' y '+I('cp/a48','art. 48.1'));return}
   let h=`<h3 style="margin-top:18px">Resultado (datos de 2026)</h3>
     <div class="row"><span>Años de servicio</span><span class="pts">${serv}</span></div>
     <div class="row"><span>Años hasta el retiro forzoso que se suman<small>años completos hasta los ${ed}</small></span><span class="pts">${falt}</span></div>
     <div class="row"><span>Total computado<small>${Math.min(35,tot)>=35?'35 o más: 100 %':'porcentaje del haber regulador: '+PCT[Math.min(35,tot)].toLocaleString('es-ES')+' %'}</small></span><span class="pts">${tot}</span></div>
     ${k===2?'<p class="note">Acto de servicio: el haber regulador se toma al 200 %.</p>':''}
     ${quita?`<div class="row"><span>Reducción por menos de 20 años de servicio<small>${E(P0)} al año antes de reducir</small></span><span class="pts">−${quita} %</span></div>`:''}
-    <div class="row"><span><b>Pensión de Clases Pasivas</b><small>${E(anual)} al año, en 14 pagas</small></span><span class="pts big">${E(anual/14)}</span></div>
+    ${med?`<div class="row"><span>Solo incapacitado para la profesión militar<small>${E(P0)} al año si fuera para todo trabajo</small></span><span class="pts">55 %</span></div>`:''}
+    <div class="row"><span><b>${med?'Pensión de inutilidad para el servicio':'Pensión de Clases Pasivas'}</b><small>${E(anual)} al año, en 14 pagas</small></span><span class="pts big">${E(anual/14)}</span></div>
     ${cap?`<div class="box">El cálculo da ${E(P1)} al año, pero se aplica el <b>límite máximo de pensiones públicas</b>: ${E(LIM)} al año.</div>`:''}`;
-  if(pe.abs==='no')h+=`<p class="note">Si trabajas en otra cosa mientras la cobras, baja al ${serv>20?'75':'55'} % (art. 33).${serv===20?' Con 20 años justos, confírmalo con el INSS.':''}</p>`;
+  h+=`<p class="note">${pe.abs==='si'?'Exenta de IRPF, porque te impide cualquier trabajo.':'Importe bruto: tributa en el IRPF.'} <a href="#impuestos">Ver impuestos</a></p>`;
+  if(med&&P0>LIM)h+=`<p class="note">La pensión completa pasaría del límite máximo. Si Clases Pasivas aplica el 55 % a la cifra ya limitada, serían ${E(LIM*.55)} al año. La norma no lo aclara.</p>`;
+  if(med)h+=`<p class="note">Puedes trabajar en el sector privado sin que te la reduzcan (${I('rd710/d9','RD 710/2009, art. 9')}).</p>`;
+  else if(pe.abs==='no')h+=`<p class="note">Si trabajas en otra cosa mientras la cobras, baja al ${serv>20?'75':'55'} % (art. 33).${serv===20?' Con 20 años justos, confírmalo con el INSS.':''}</p>`;
   if(pe.abs==='si'){
     const last=HR[tr[tr.length-1].g];let inut=Math.max(last-P1,0.07*last);
     const red=anual+inut>LIM;if(red)inut=Math.max(0,LIM-anual);
     h+=`<div class="row"><span><b>Pensión de inutilidad del ISFAS</b><small>${E(inut)} al año, en 12 pagas</small></span><span class="pts big">${E(inut/12)}</span></div>`
       +(red?`<p class="note">Reducida para no superar el límite máximo junto con la de Clases Pasivas.</p>`:'')
-      +`<p class="note">Diferencia entre tu pensión y el 100 % del haber regulador de tu último grupo, con un mínimo del 7 %. Solo si al retirarte estabas en servicio activo, servicios especiales o en reserva con destino.</p>`;
+      +`<p class="note">Diferencia entre tu pensión y el 100 % del haber regulador de tu último grupo, con un mínimo del 7 %. Solo si al retirarte estabas en servicio activo, servicios especiales o en reserva con destino.</p>`
+      +`<div class="row"><span><b>Gran invalidez del ISFAS</b><small>solo si necesitas a otra persona para vestirte, desplazarte o comer · ${E(anual/2)} al año, en 12 pagas</small></span><span class="pts big">${E(anual/24)}</span></div>`;
   }
+  if(tmp)h+=`<div class="box">Confirma con Defensa la <b>edad de retiro</b> que se usa en tu caso de temporal: cambia mucho el resultado.</div>`;
   h+=`<div class="box warn">Es una estimación. La cifra oficial es la de tu resolución de Clases Pasivas. No suma los años que falten si te retiran estando en excedencia voluntaria o suspensión firme. Los cambios de grupo por ascenso dentro de tu carrera pueden no contar como cambio (art. 30.2).</div>`
-    +src(I('cp/a31','RDL 670/1987, arts. 30, 31, 33 y 49')+' · '+SRC.l2+' · Ley 17/1999, art. 152.2 (equivalencias de empleos) · RD 241/2026 (haberes y límite 2026) · '+SRC.r22);
+    +src(I('cp/a31','RDL 670/1987, arts. 30, 31, 33 y 49')+' · '+(tmp?SRC.rd71+', arts. 6 y 7':SRC.l2)+' · Ley 17/1999, art. 152.2 (equivalencias de empleos) · RD 241/2026 (haberes y límite 2026) · '+SRC.r22);
   o.innerHTML=h;
 }
 ['p-nac','p-ret','p-edad'].forEach(i=>{$('#'+i).value=pe[i]||''});
@@ -1226,9 +1353,10 @@ const lat=s=>String(s).replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace
 const PB='bajasfas-parte',BID=[...document.querySelectorAll('#pf input,#pf select,#pf textarea')].map(e=>e.id),b$=i=>$('#b-'+i);
 let con='',tra=[];
 const hoyISO=()=>{const p=n=>String(n).padStart(2,'0');return hoy.getFullYear()+'-'+p(hoy.getMonth()+1)+'-'+p(hoy.getDate())};
-function partePDF(){
-  const v=i=>lat(b$(i).value).trim(),T=11,LH=17,X0=64,AN=467,PH=842,H='.'.repeat(24);
-  const D=(i,h)=>{const s=typeof i==='string'&&document.getElementById('b-'+i)?v(i):i;return s?[s,1]:[h||H,0]};
+const X0=64,HU='.'.repeat(24);
+/* Hoja en blanco con lo necesario para escribir párrafos y sacar el archivo */
+function hoja(){
+  const T=11,LH=17,AN=467,PH=842;
   const pg=[];let o='',y=PH-70;
   const nueva=()=>{pg.push(o);o='';y=PH-70},baja=n=>{y-=n;if(y<70)nueva()};
   const esc=s=>s.replace(/[\\()]/g,'\\$&'),tx=(x,s,b,t=T)=>{o+=`BT /F${b+1} ${t} Tf ${x.toFixed(2)} ${y.toFixed(2)} Td (${esc(s)}) Tj ET\n`};
@@ -1244,13 +1372,30 @@ function partePDF(){
       if(p===' '&&!ln.length)return;ln.push([p,b]);w+=anc(p,b,T)}));
     if(ln.length)saca();baja(des)};
   const caja=(on,tr)=>{if(y<100)nueva();const a=X0+4,c=y-1.5;o+=`0.8 w ${a} ${c.toFixed(2)} 10 10 re S\n`;if(on)o+=`1.6 w ${a+2} ${(c+2).toFixed(2)} m ${a+8} ${(c+8).toFixed(2)} l S ${a+2} ${(c+8).toFixed(2)} m ${a+8} ${(c+2).toFixed(2)} l S\n`;par(tr,X0+24,6)};
+  const cierra=nombre=>{
+  pg.push(o);
+  /* archivo PDF */
+  const O=['<</Type/Catalog/Pages 2 0 R/Lang(es-ES)>>',`<</Type/Pages/Kids[${pg.map((_,i)=>5+i*2+' 0 R').join(' ')}]/Count ${pg.length}>>`,
+    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
+  pg.forEach((c,i)=>O.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+i*2} 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`));
+  let s='%PDF-1.4\n';const x=O.map((c,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${c}\nendobj\n`;return p}),k=s.length;
+  s+=`xref\n0 ${O.length+1}\n0000000000 65535 f \n`+x.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${O.length+1}/Root 1 0 R>>\nstartxref\n${k}\n%%EOF`;
+  return new File([Uint8Array.from(s,c=>c.charCodeAt(0))],nombre,{type:'application/pdf'});
+  };
+  return{par,caja,centro,tx,baja,cierra,cabe:n=>{if(y<n)nueva()},pon:t=>{o+=t},alto:()=>y};
+}
+/* CIE-10: letra y dos cifras. En la CIE-9 solo empiezan por letra los códigos V y los E de tres cifras */
+const cie10=c=>/^[A-DF-UW-Z]\d[\dA-Z]/i.test(c)||/^E\d\d(?!\d)/i.test(c);
+function partePDF(){
+  const v=i=>lat(b$(i).value).trim(),H=HU,{par,caja,centro,tx,baja,cierra,cabe,pon,alto}=hoja();
+  const D=(i,h)=>{const s=typeof i==='string'&&document.getElementById('b-'+i)?v(i):i;return s?[s,1]:[h||H,0]};
   const N=s=>[s,0],f=i=>{const d=P(b$(i).value);return d?F(d):''};
   const sit=b$('sit').value,rie=sit[0]==='-',dir=v('dir'),res=b$('igu').checked?dir:v('res');
   centro('ANEXO II',13);centro('PARTE DE SOLICITUD DE BAJA TEMPORAL PARA EL SERVICIO',12);baja(12);
   const quien=[v('nom'),v('emp'),v('esc')&&'escala '+v('esc'),v('cue'),v('tim')&&'TIM '+v('tim'),v('dni')&&'DNI '+v('dni')].filter(Boolean);
   par([N('D/Dª '),D(v('nom'),H+H),N(' ('),[quien.slice(v('nom')?1:0).join(', ')||'empleo, escala, cuerpo y TIM',quien.length>(v('nom')?1:0)?1:0],N('), con destino en '),D('des',H+H),
     ...(v('com')?[N(' y en comisión de servicio en '),[v('com'),1]]:[]),N(' a '),[v('tra'),1],N(' da parte de que el día '),D(f('dia')),N(' ha sido asistido por el médico '),D('med',H+H),N(' perteneciente a '),D('ent',H+H),
-    N(', dictaminando contingencia según código CIE-9-MC: '),D('cod'),N(', y adjuntado el correspondiente parte médico, por lo que se encuentra en '),D(dir,H+H+H),
+    N(', dictaminando contingencia según código CIE-9-MC: '),D(v('cod')&&v('cod')+(cie10(v('cod'))?' (CIE-10)':'')),N(', y adjuntado el correspondiente parte médico, por lo que se encuentra en '),D(dir,H+H+H),
     N(', imposibilitado para desempeñar las funciones o actividades que le corresponden durante aproximadamente '),D('dap','.........'),N(' días.')]);
   par([N('La incapacidad se ha producido como consecuencia de (marcar lo que corresponda):')]);
   caja(con==='c',[N('contingencia común.')]);
@@ -1259,28 +1404,23 @@ function partePDF(){
   if(rie)par([[sit.slice(1),1]],X0+24,6);
   baja(8);
   par([N('En virtud de las atribuciones que tiene conferidas, solicita le sea concedida la baja temporal durante '),D('dso','.........'),N(' días, proponiendo como lugar de residencia durante dicha baja '),D(res,H+H+H),N('.')]);
-  if(y<210)nueva();
+  cabe(210);
   baja(8);par([N('En '),D('lug'),N(', a '),D(f('fec')),N('.')]);baja(6);tx(X0+200,'Firma',0);
-  if(tra.length){const e=200/640,yb=y-8;o+='1.3 w 1 J 1 j\n';tra.forEach(t=>{t.forEach(([a,b],i)=>{o+=`${(X0+200+a*e).toFixed(1)} ${(yb-b*e).toFixed(1)} ${i?'l':'m'} `});if(t.length===1)o+=`${(X0+200.5+t[0][0]*e).toFixed(1)} ${(yb-t[0][1]*e).toFixed(1)} l `;o+='S\n'})}
-  pg.push(o);
-  /* archivo PDF */
-  const O=['<</Type/Catalog/Pages 2 0 R/Lang(es-ES)>>',`<</Type/Pages/Kids[${pg.map((_,i)=>5+i*2+' 0 R').join(' ')}]/Count ${pg.length}>>`,
-    '<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>','<</Type/Font/Subtype/Type1/BaseFont/Helvetica-Bold/Encoding/WinAnsiEncoding>>'];
-  pg.forEach((c,i)=>O.push(`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</Font<</F1 3 0 R/F2 4 0 R>>>>/Contents ${6+i*2} 0 R>>`,`<</Length ${c.length}>>stream\n${c}\nendstream`));
-  let s='%PDF-1.4\n';const x=O.map((c,i)=>{const p=s.length;s+=`${i+1} 0 obj\n${c}\nendobj\n`;return p}),k=s.length;
-  s+=`xref\n0 ${O.length+1}\n0000000000 65535 f \n`+x.map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+`trailer\n<</Size ${O.length+1}/Root 1 0 R>>\nstartxref\n${k}\n%%EOF`;
-  return new File([Uint8Array.from(s,c=>c.charCodeAt(0))],'parte-solicitud-baja.pdf',{type:'application/pdf'});
+  if(tra.length){const e=200/640,yb=alto()-8;let o='1.3 w 1 J 1 j\n';tra.forEach(t=>{t.forEach(([a,b],i)=>{o+=`${(X0+200+a*e).toFixed(1)} ${(yb-b*e).toFixed(1)} ${i?'l':'m'} `});if(t.length===1)o+=`${(X0+200.5+t[0][0]*e).toFixed(1)} ${(yb-t[0][1]*e).toFixed(1)} l `;o+='S\n'});pon(o)}
+  return cierra('parte-solicitud-baja.pdf');
 }
 function bpinta(){
   document.querySelectorAll('[data-b] button').forEach(b=>{b.classList.toggle('on',b.dataset.v===con);b.setAttribute('aria-pressed',b.dataset.v===con)});
   $('#b-hecw').hidden=con!=='p';$('#b-resw').hidden=b$('igu').checked;
   const R={nom:'nombre',emp:'empleo',esc:'escala',cue:'cuerpo',tim:'TIM',dni:'DNI',des:'unidad de destino',dia:'día de la asistencia',med:'médico',ent:'a qué pertenece el médico',cod:'código CIE-9-MC',dap:'días aproximados',dir:'dirección actual',dso:'días que solicitas',lug:'lugar',fec:'fecha'};
   const q=Object.keys(R).filter(i=>!b$(i).value.trim()).map(i=>R[i]);if(!con)q.push('contingencia común o profesional');if(con==='p'&&!b$('hec').value.trim())q.push('hechos');if(!b$('igu').checked&&!b$('res').value.trim())q.push('domicilio de la baja');if(!tra.length)q.push('firma');
+  const at=P(b$('dia').value);$('#b-pla').textContent=at?' Si el informe es de ese mismo día, como tarde el '+F(addD(at,3))+', contando días naturales.':'';
   $('#b-fal').textContent=q.length?'Sin rellenar: '+q.join(', ')+'.':'Está todo relleno.';
 }
+const EG=['nom','emp','dni','des'];
 {let g={};try{g=JSON.parse(localStorage.getItem(PB))||{}}catch(e){}
   BID.forEach(i=>{const e=$('#'+i);if('g' in e.dataset&&g[i])e.value=g[i]});b$('fec').value=hoyISO();
-  $('#pf').addEventListener('input',()=>{const s={};BID.forEach(i=>{const e=$('#'+i);if('g' in e.dataset)s[i]=e.value});try{localStorage.setItem(PB,JSON.stringify(s))}catch(e){}bpinta()});
+  $('#pf').addEventListener('input',()=>{const s={};BID.forEach(i=>{const e=$('#'+i);if('g' in e.dataset)s[i]=e.value});try{localStorage.setItem(PB,JSON.stringify(s))}catch(e){}EG.forEach(i=>{$('#e-'+i).value=b$(i).value});bpinta()});
   $('[data-b]').onclick=e=>{const b=e.target.closest('button');if(b){con=con===b.dataset.v?'':b.dataset.v;bpinta()}};
   const c=b$('fir'),k=c.getContext('2d');let t=null;k.lineWidth=4;k.lineCap=k.lineJoin='round';k.strokeStyle='#111827';
   const pt=e=>{const r=c.getBoundingClientRect(),l=(v,m)=>Math.max(0,Math.min(m,v));return[l((e.clientX-r.left)*640/r.width,640),l((e.clientY-r.top)*240/r.height,240)]};
@@ -1289,11 +1429,75 @@ function bpinta(){
   c.onpointermove=e=>{if(!t)return;const p=pt(e);raya(t[t.length-1],p);t.push(p)};
   c.onpointerup=c.onpointercancel=()=>{t=null;bpinta()};
   const limpia=()=>{tra=[];k.clearRect(0,0,640,240);bpinta()};$('#b-lim').onclick=limpia;
-  $('#b-des2').onclick=()=>{const f=partePDF(),a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-  try{b$('env').hidden=!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}))}catch(e){}
+  $('#b-des2').onclick=()=>{const f=partePDF();baja1(f,f.name)};
+  try{b$('env').hidden=$('#e-env').hidden=!(navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.pdf',{type:'application/pdf'})]}))}catch(e){}
   b$('env').onclick=()=>navigator.share({files:[partePDF()],title:'Parte de solicitud de baja'}).catch(e=>{if(e.name!=='AbortError')$('#b-des2').click()});
-  $('#b-bor').onclick=()=>{if(!confirm('¿Borrar todo lo que has puesto en el parte?'))return;BID.forEach(i=>{const e=$('#'+i);if(e.type==='checkbox')e.checked=true;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});b$('fec').value=hoyISO();con='';try{localStorage.removeItem(PB)}catch(e){}limpia();scrollTo(0,0)};
+  $('#b-bor').onclick=()=>{if(!confirm('¿Borrar todo lo que has puesto en el parte?'))return;BID.forEach(i=>{const e=$('#'+i);if(e.type==='checkbox')e.checked=true;else if(e.tagName==='SELECT')e.selectedIndex=0;else e.value=''});b$('fec').value=hoyISO();con='';try{localStorage.removeItem(PB)}catch(e){}EG.forEach(i=>{$('#e-'+i).value=''});limpia();epinta();scrollTo(0,0)};
   bpinta()}
+
+/* ---- Escritos en PDF ---- */
+/* a: etiqueta de la fecha · m: etiqueta del texto libre · c: título · p: destinatario de ejemplo · x: qué se expone · s: qué se pide */
+const JF='Ej.: Jefe del Batallón…',SJ='Superior de quien firmó la resolución',MR='Explica tus motivos',ESC={
+  conf:{n:'Enviar la confirmación de la baja',e:'Para el informe que mandas cada 15 días si no te atiende la Sanidad Militar.',a:'Fecha del informe médico',c:'REMISIÓN DE INFORME MÉDICO DE CONFIRMACIÓN DE BAJA',p:JF,x:f=>['Que continúa de baja temporal para el servicio y que adjunta el informe médico de confirmación expedido el día ',f,'.'],s:'Que se tenga por presentado, de acuerdo con el apartado cuarto.6 de la Instrucción 1/2013, de 14 de enero, de la Subsecretaría de Defensa.'},
+  alta:{n:'Enviar el informe de alta',e:'Se entrega como máximo al día siguiente de que lo expidan.',a:'Fecha del informe de alta',c:'REMISIÓN DE INFORME MÉDICO DE ALTA',p:JF,x:f=>['Que han cesado las causas de su baja temporal para el servicio y que adjunta el informe médico de alta expedido el día ',f,'.'],s:'Que se tenga por presentado y se acuerde el alta para el servicio, de acuerdo con el apartado cuarto de la Instrucción 1/2013, de 14 de enero, de la Subsecretaría de Defensa.'},
+  alz:{n:'Recurso: me deniegan la baja',r:'le deniega la baja temporal para el servicio',q:'se le conceda la baja temporal para el servicio'},
+  alz2:{n:'Recurso: me dan el alta y no estoy bien',r:'acuerda su alta para el servicio',q:'se deje sin efecto el alta y continúe de baja temporal para el servicio'},
+  alz3:{n:'Recurso: no reconocen que es por el servicio',r:'no declara la baja como derivada de contingencia profesional',q:'se declare que la baja deriva de contingencia profesional'},
+  ale:{n:'Alegaciones al expediente psicofísico',e:'Puedes presentarlas en cualquier momento antes de la audiencia, y también en ella.',a:'Fecha de inicio del expediente',m:'Tus alegaciones y los documentos que aportas',c:'ALEGACIONES AL EXPEDIENTE DE CONDICIONES PSICOFÍSICAS',p:'Instructor del expediente',x:f=>['Que se le instruye un expediente para determinar si existe insuficiencia de condiciones psicofísicas, iniciado el día ',f,', y que presenta las siguientes alegaciones y documentos:'],s:'Que se incorporen al expediente y se tengan en cuenta en la propuesta de resolución, de acuerdo con el artículo 10.4 del Reglamento aprobado por el Real Decreto 944/2001, de 3 de agosto.'},
+  cop:{n:'Pedir copia del expediente psicofísico',e:'Tienes derecho a verlo y a tener copia.',a:'Fecha de inicio del expediente',c:'SOLICITUD DE COPIA DEL EXPEDIENTE',p:'Instructor del expediente',x:f=>['Que es interesado en el expediente para determinar si existe insuficiencia de condiciones psicofísicas iniciado el día ',f,'.'],s:'Que se le facilite copia completa de los documentos del expediente, incluidos los informes y dictámenes médicos, y que se le informe de su estado de tramitación, de acuerdo con el artículo 53.1.a) de la Ley 39/2015, de 1 de octubre.'},
+  his:{n:'Pedir copia de mi historia clínica',e:'Al centro sanitario que la guarda, militar o civil.',c:'SOLICITUD DE COPIA DE LA HISTORIA CLÍNICA',p:'Ej.: Hospital Central de la Defensa',x:()=>['Que ha recibido asistencia sanitaria en ese centro o servicio.'],s:'Que se le facilite copia de los datos que figuran en su historia clínica, de acuerdo con el artículo 18 de la Ley 41/2002, de 14 de noviembre.'}};
+['alz','alz2','alz3'].forEach(k=>{const t=ESC[k];Object.assign(t,{e:'Recurso de alzada: 1 mes desde el día siguiente a la notificación. Lo resuelve el superior de quien firmó.',a:'Día en que te notificaron la resolución',m:MR,c:'RECURSO DE ALZADA',p:SJ,z:1,
+  x:f=>['Que el día ',f,' se le notificó la resolución del Jefe de su unidad que '+t.r+'. No está conforme con ella por los siguientes motivos:'],
+  s:'Que se admita este escrito y se tenga por interpuesto RECURSO DE ALZADA, de acuerdo con los artículos 121 y 122 de la Ley 39/2015, de 1 de octubre; que se estime, se anule la resolución recurrida y '+t.q+'.'})});
+const e$=i=>$('#e-'+i);
+function escritoPDF(){
+  const k=e$('tip').value,t=ESC[k],v=i=>lat(e$(i).value).trim(),D=(s,h)=>s?[s,1]:[h||HU,0],N=s=>[lat(s),0],f=i=>{const d=P(e$(i).value);return d?F(d):''};
+  const {par,centro,tx,baja,cierra,cabe}=hoja();
+  centro(lat(t.c),13);baja(8);par([N('A: '),D(v('par'),HU+HU)]);baja(4);
+  par([N('D/Dª '),D(v('nom'),HU+HU),N(', '),D(v('emp'),'(empleo) '+HU),N(', con DNI '),D(v('dni')),N(', con destino en '),D(v('des'),HU+HU),N(' y domicilio a efectos de notificaciones en '),D(v('dir'),HU+HU+HU),N(',')]);
+  par([['EXPONE',1]]);const x=t.x(f('act'));
+  par(x.map((s,i)=>i===1?D(s):N(s)));
+  /* cada línea escrita es un párrafo */
+  if(t.m){const l=e$('mot').value.split('\n').map(s=>lat(s).trim()).filter(Boolean);(l.length?l:[HU.repeat(4),HU.repeat(4),HU.repeat(4)]).forEach(s=>par([[s,0]]))}
+  par([['SOLICITA',1]]);par([N(t.s)]);
+  cabe(130);baja(8);par([N('En '),D(v('lug')),N(', a '),D(f('fec')),N('.')]);baja(6);tx(X0+200,'Firma',0);
+  return cierra(({conf:'confirmacion-baja',alta:'informe-alta',ale:'alegaciones',cop:'copia-expediente',his:'copia-historia-clinica'}[k]||'recurso-alzada')+'.pdf');
+}
+function epinta(){
+  const t=ESC[e$('tip').value];$('#e-exp').textContent=t.e;
+  $('#e-actw').hidden=!t.a;$('#e-actl').textContent=t.a||'';$('#e-motw').hidden=!t.m;$('#e-motl').textContent=t.m||'';e$('par').placeholder=t.p;
+  const R={nom:'nombre',emp:'empleo',dni:'DNI',des:'unidad',dir:'dirección',par:'a quién va dirigido',...(t.a?{act:t.a.toLowerCase()}:{}),...(t.m?{mot:t.z?'motivos':'alegaciones'}:{}),lug:'lugar',fec:'fecha'};
+  const q=Object.keys(R).filter(i=>!e$(i).value.trim()).map(i=>R[i]),a=P(e$('act').value),l=t.z&&a?hab(addM(a,1)):null;
+  $('#e-fal').textContent=(l?'Preséntalo como tarde el '+F(l)+' ('+falta(l)+'). ':'')+(q.length?'Sin rellenar: '+q.join(', ')+'. Saldrá con puntos.':'Está todo relleno.');
+}
+e$('tip').innerHTML=Object.keys(ESC).map(k=>`<option value="${k}">${ESC[k].n}</option>`).join('');
+EG.forEach(i=>{e$(i).value=b$(i).value});e$('fec').value=hoyISO();
+$('#ef').addEventListener('input',e=>{const i=e.target.id.slice(2);if(EG.includes(i)){b$(i).value=e.target.value;b$(i).dispatchEvent(new Event('input',{bubbles:true}))}epinta()});
+$('#e-des2').onclick=()=>{const f=escritoPDF();baja1(f,f.name)};
+$('#e-env').onclick=()=>{const f=escritoPDF();navigator.share({files:[f],title:ESC[e$('tip').value].n}).catch(e=>{if(e.name!=='AbortError')$('#e-des2').click()})};
+const aMedias=()=>!!(con||tra.length||['dia','med','cod','hec','dir'].some(i=>b$(i).value)||['mot','act','par','dir'].some(i=>e$(i).value));
+epinta();
+
+/* ---- Plazos para recurrir ---- */
+function rpinta(){
+  const q=$('#r-que').value,n=P($('#r-fec').value),o=$('#r-out');ev=[];
+  if(!n){o.innerHTML='<p class="note">Pon la fecha de la notificación para calcular el plazo.</p>';return}
+  if(n>hoy){o.innerHTML='<div class="box warn" style="margin-top:14px">La fecha de notificación es posterior a hoy.</div>';return}
+  let h='<div style="height:14px"></div>';
+  if(q==='baja')h+=row('Recurso de alzada (1 mes)',hab(addM(n,1)),'Límite para el recurso de alzada')
+    +`<p>Va dirigido al superior jerárquico de tu jefe. Si no contestan en 3 meses desde que lo presentas, se entiende desestimado y puedes ir a los tribunales.</p><p><a href="#escritos/alz">Hacer el recurso</a></p>`+src('Instr. 1/2013, anexos III, IV y V · '+I('l39p/a122','Ley 39/2015, art. 122'));
+  else if(q==='exp')h+=recExp(n)+src(SRC.rd944+', art. 14 · '+I('l39p/a124','Ley 39/2015, arts. 123 y 124')+' · Ley 29/1998, '+I('l29/a46','arts. 46')+' y '+I('l29/a128','128.2'));
+  else h+=row('Reclamación previa al INSS (30 días hábiles)',habiles(n,30),'Límite para la reclamación previa al INSS')
+    +`<p>El INSS tiene 45 días para contestar. Después tienes otros 30 días para la demanda en el juzgado de lo social.</p>`+src(I('lrjs/a71','Ley 36/2011, art. 71'));
+  const m=ev.filter(e=>e.d>=hoy);
+  if(ev.length&&!m.length)h+='<div class="box warn">El plazo parece vencido. Consulta con un abogado cuanto antes: puede que la notificación tuviera un defecto o que quede otra vía.</div>';
+  if(m.length)h+=`<button type="button" class="cal" id="r-cal">AÑADIR AL CALENDARIO</button>`;
+  h+=`<p class="note">Si el último día cae en fin de semana o festivo nacional, pasa al siguiente hábil (${I('l39p/a30','Ley 39/2015, art. 30')}). No cuenta los festivos autonómicos ni locales. No lo dejes para el último día.</p>`;
+  o.innerHTML=h;const c=$('#r-cal');if(c)c.onclick=()=>ics(m);
+}
+['r-que','r-fec'].forEach(i=>$('#'+i).addEventListener('input',rpinta));rpinta();
+/* La app puede quedar abierta varios días: al cambiar la fecha se recalcula todo */
+document.addEventListener('visibilitychange',()=>{if(document.hidden||+dia0()===+hoy)return;const a=hoyISO();hoy=dia0();[b$('fec'),e$('fec')].forEach(c=>{if(c.value===a)c.value=hoyISO()});paint();pcalc();rpinta();epinta();bpinta()});
 
 /* ---- Pantallas ---- */
 const VIEJO={tramite:'pasos'},scrs=[...document.querySelectorAll('.scr')],temas=scrs.filter(s=>s.dataset.g);
@@ -1318,8 +1522,10 @@ function pintaLey(id){
 let act='',nav=0,yIni=0,volver=false;
 history.scrollRestoration='manual';
 function ir(){
-  let [id,n,m]=decodeURIComponent(location.hash.slice(1)).split('/');id=VIEJO[id]||id;
+  let [id,n,m]=location.hash.slice(1).split('/');id=VIEJO[id]||id;
   if(id==='ley'){pintaLey(n,m);n=undefined}
+  if(id==='escritos'&&ESC[n]){e$('tip').value=n;epinta()}
+  if(id==='plazos'&&n){$('#r-que').value=n;if(!$('#r-que').value)$('#r-que').value='baja';rpinta()}
   if(!document.getElementById('s-'+id)||!id)id='inicio';
   if(act==='inicio')yIni=yAnt;
   const s=$('#s-'+id),ini=id==='inicio',primera=!act;act=id;
@@ -1342,7 +1548,7 @@ $('#back').onclick=()=>{if(history.state>0)history.back();else{history.replaceSt
 /* ---- Buscador ---- */
 const nz=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const VAC=new Set('a al con cual cuando cuanto cuantos cuanta como de del donde el en es esta estoy hay la las lo los me mi mis no o para por puedo pueden que quien se si sin son su tengo un una y yo'.split(' '));
-const SIN={email:'email',correo:'email',mail:'email',enviar:'email entrega',mandar:'email entrega',dinero:'cobr sueldo',nomina:'cobr sueldo',salario:'sueldo cobr',paga:'cobr sueldo pension',cobro:'cobr sueldo',viaje:'territorio',viajar:'territorio',vacaciones:'territorio',salir:'territorio',casa:'domicilio',
+const SIN={email:'email',correo:'email',mail:'email',enviar:'email entrega',mandar:'email entrega',dinero:'cobr sueldo',nomina:'cobr sueldo',salario:'sueldo cobr',paga:'cobr sueldo pension',cobro:'cobr sueldo',viaje:'territorio',viajar:'territorio',hacienda:'irpf',impuesto:'irpf',impuestos:'irpf',renta:'irpf',minusvalia:'discapacidad',abogado:'recurso',carta:'escrito',modelo:'escrito parte',salir:'territorio',casa:'domicilio',
   accidente:'accidente acto servicio',recurrir:'recurso recurr',reclamar:'recurso reclam',rechazar:'deneg',rechazada:'deneg',negar:'deneg',castigo:'cumples',sancion:'cumples',arresto:'cumples',multa:'cumples',tribunal:'tribunal medico',
   junta:'junta pericial',tropa:'tropa temporal',maper:'maper disponible',embarazada:'embaraz',trabajar:'trabaj actividad',jubilacion:'retiro pension',inss:'inss seguridad',psicologo:'medic',medico:'medic',vacante:'vacante destino',traslado:'destino vacante',justificante:'justific parte',papeles:'parte',plazos:'plazo dias meses',invalidez:'invalidez incapac inutilidad',retirar:'retiro',volver:'alta destino'};
 const raiz=w=>w.length>5?w.slice(0,Math.max(5,w.length-2)):w.replace(/s$/,'');
@@ -1350,7 +1556,7 @@ const IDX=[];
 temas.forEach(s=>{const id=s.id.slice(2);let c={id,n:'',t:s.dataset.t,h:'',x:''},k=-1;
   [...s.firstElementChild.children].forEach(e=>{if(e.classList.contains('ap')){if(c.x)IDX.push(c);k++;const g=e.firstElementChild.textContent;IDX.push({id,n:'/'+k,t:s.dataset.t,h:g,x:e.textContent.slice(g.length).replace(/\s+/g,' ').trim()});c={x:''}}else if(e.tagName==='H3'){if(c.x)IDX.push(c);k++;c={id,n:'/'+k,t:s.dataset.t,h:e.textContent,x:''}}else if(!e.classList.contains('src'))c.x+=e.textContent.replace(/\s+/g,' ').trim()+' '});
   if(c.x)IDX.push(c)});
-[['parte','Rellenar el parte de baja','Formulario para rellenar la solicitud de baja (anexo II), firmarla y sacarla en PDF'],['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
+[['parte','Rellenar el parte de baja','Formulario para rellenar la solicitud de baja (anexo II), firmarla y sacarla en PDF'],['plazos','Calcula tu plazo para recurrir','Fecha límite del recurso de alzada, reposición, contencioso o reclamación al INSS si no estás de acuerdo'],['escritos','Escritos listos para enviar','Recurso de alzada, alegaciones, copia del expediente o de la historia clínica, enviar informe de confirmación o alta en PDF'],['caso','Tu caso','Fechas, lo que cobras y tus derechos según tu situación'],['pension','Calcula tu pensión','Calculadora de la pensión por incapacidad o retiro']].forEach(([id,t,x])=>IDX.push({id,n:'',t,h:'',x}));
 IDX.forEach(c=>{c.H=nz(c.h||c.t);c.T=nz(c.t);c.X=nz(c.x)});
 function buscar(){
   const v=$('#bus').value.trim(),r=$('#res'),ws=nz(v).split(/[^a-z0-9ñ]+/).filter(w=>w.length>1&&!VAC.has(w));

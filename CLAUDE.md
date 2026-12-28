@@ -30,6 +30,13 @@ PWA estática sin dependencias sobre bajas médicas, expediente psicofísico, co
 ## Versión
 - Sube `const VERSION='x.y'` en `index.html` (no cambies ese formato: lo lee el aviso de actualización) y `bajas-vN` en `sw.js`.
 
+## Lista de control (no repetir cotejos)
+- Antes de decir que algo está bien, mal o pendiente, ejecuta `python3 control.py` y responde con eso. `CONTROL.md` dice qué se revisó, contra qué y cuándo.
+- Revisa solo lo que el programa marque (texto cambiado, norma cambiada, sin revisar) o lo que alguien avise. No vuelvas a cotejar el resto ni pidas al propietario documentos ya usados.
+- Después de cotejar un apartado cambiado: `python3 control.py --revisado CLAVE "qué se comprobó"`. Nunca lo apuntes sin haberlo comprobado. Si cambia el BOE, primero `leyes.json` y la explicación, y luego `--boe-revisado NORMA`.
+- Ejecútalo antes de cada publicación. «Al día» significa sin cambios desde su revisión, no que sea imposible un error.
+- Pantalla, función o norma nueva: el programa avisa de que no está en la lista. Añádela a `apartados` en `control.json` (o a `no_es_contenido` si es solo funcionamiento). Estos archivos no forman parte de la app: no van en `sw.js` ni suben versión.
+
 ## Datos en `index.html`
 - `PCT` (porcentaje de pensión por años) y `LIM` (tope anual de pensión): revísalos cada año.
 - `FES`: festivos nacionales fijos; `pascua()` saca el Viernes Santo. `hab()`, `habiles()` y `conten()` calculan los plazos (`conten()` no cuenta agosto).

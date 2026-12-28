@@ -55,7 +55,7 @@
   "RD 710/2009 y Orden HAP/2802/2012: el BOE no tiene texto consolidado; el programa solo ve si otra norma las modifica."
  ],
  "sin_confirmar": [
-  "POR CORREGIR: RD 710/2009. El texto es el original de 2009 y no avisa de que, desde el 06/10/2020, donde pone «Dirección General de Personal del Ministerio de Defensa» se entiende el INSS (RDL 15/2020, disp. adicional 6.ª.2, y Ley 22/2021). Afecta también a dos frases de «Ingresé antes de 2011»: a quién se pide la subida de la pensión y a quién se comunica que se trabaja."
+  "Nombre «SANDE» (Armada) en «Qué pasa durante el expediente» y en «Tu caso»: no está en ninguna norma ni se ha vuelto a encontrar su guía. «MAPER» (Ejército de Tierra) sí está en la guía para militares temporales de enero de 2026."
  ],
  "apartados": [
   {
@@ -63,126 +63,330 @@
    "nombre": "Tu caso",
    "tipo": "seccion",
    "id": "s-caso",
-   "contra": "Ver «Tu caso (reglas)»"
+   "contra": "Ver «Tu caso (reglas)»",
+   "huella": {
+    "(principio)": "e3b27bbb6e"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Preguntas contra la Ley 39/2007 y el RD 71/2019; todas las combinaciones de respuestas dan resultado sin errores"
+   }
   },
   {
    "clave": "pension",
    "nombre": "Calcula tu pensión",
    "tipo": "seccion",
    "id": "s-pension",
-   "contra": "RDL 670/1987 y Ley 2/2008"
+   "contra": "RDL 670/1987 y Ley 2/2008",
+   "huella": {
+    "(principio)": "258648b790"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Grupos por empleo contra la Ley 17/1999, art. 152.2, en la redacción de la Ley 39/2007; 55 % y edad contra el RD 71/2019 y el RDL 670/1987"
+   }
   },
   {
    "clave": "parte",
    "nombre": "Rellenar el parte de baja",
    "tipo": "seccion",
    "id": "s-parte",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), anexo II"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), anexo II",
+   "huella": {
+    "(principio)": "16735b76f5",
+    "Tus datos": "9f1d046ac1",
+    "La asistencia médica": "e5b8713fb9",
+    "El motivo": "c268e148c5",
+    "Dónde estarás y cuánto": "444d7de933",
+    "Fecha y firma": "566dc00b77"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Campos contra el anexo II; CIE-10 contra el modelo SP-12A del ISFAS (07/19)"
+   }
   },
   {
    "clave": "plazos",
    "nombre": "Calcula tu plazo para recurrir",
    "tipo": "seccion",
    "id": "s-plazos",
-   "contra": "Ley 39/2015 y Ley 29/1998"
+   "contra": "Ley 39/2015 y Ley 29/1998",
+   "huella": {
+    "(principio)": "f27353b231"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Opciones contra la Ley 39/2015, la Ley 29/1998 y la Ley 36/2011"
+   }
   },
   {
    "clave": "escritos",
    "nombre": "Escritos listos para enviar",
    "tipo": "seccion",
    "id": "s-escritos",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2015, RD 944/2001 y Ley 41/2002"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2015, RD 944/2001 y Ley 41/2002",
+   "huella": {
+    "(principio)": "c541fbf05f"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; los ocho PDF abiertos y leídos"
+   }
   },
   {
    "clave": "pasos",
    "nombre": "Pedir la baja, paso a paso",
    "tipo": "seccion",
    "id": "s-pasos",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y Orden HAP/2802/2012"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y Orden HAP/2802/2012",
+   "huella": {
+    "(principio)": "fbb2a31db5",
+    "¿Puedo mandarla por email?": "c080df2b1a",
+    "¿Desde cuándo cuenta?": "170a5a4d29",
+    "¿Los 3 días son hábiles o naturales?": "1e3ce6a370",
+    "Si faltas pocos días sin parte de baja": "025b66654f",
+    "¿A quién se aplica?": "eac324f57f"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; modelo SP-12A del ISFAS (07/19) comprobado en su web"
+   }
   },
   {
    "clave": "decide",
    "nombre": "Quién decide y cómo recurrir",
    "tipo": "seccion",
    "id": "s-decide",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y Ley 39/2015"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y Ley 39/2015",
+   "huella": {
+    "¿Quién la concede?": "0759741e6a",
+    "¿Quién propone y verifica por la Sanidad Militar?": "af24f60c9c",
+    "¿Me la pueden denegar?": "66e77f0c7c",
+    "¿Quién me da el alta?": "aeb4413567",
+    "¿Me pueden dar el alta sin pedirla?": "6ed69ee384",
+    "Si no estás de acuerdo: recurso": "2f2aa8670f"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita"
+   }
   },
   {
    "clave": "sueldo",
    "nombre": "Cuánto cobro de baja",
    "tipo": "seccion",
    "id": "s-sueldo",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y RD 956/2018"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y RD 956/2018",
+   "huella": {
+    "(principio)": "b3eeccfa98"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita"
+   }
   },
   {
    "clave": "durante",
    "nombre": "Mientras estás de baja",
    "tipo": "seccion",
    "id": "s-durante",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Orden DEF/253/2015, LO 8/2014 y LO 14/2015"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Orden DEF/253/2015, LO 8/2014 y LO 14/2015",
+   "huella": {
+    "Dónde tienes que estar": "3c079d61d2",
+    "Tus vacaciones": "69e0926a30",
+    "Lo que no puedes hacer": "dca67a850d",
+    "Seguimiento médico": "6715cb68fc",
+    "Quién ve tus datos y dónde quedan": "b8c763755c",
+    "Tus derechos": "732821488d",
+    "Qué pasa si no cumples": "810361ee5c"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; añadidas las penas en conflicto armado y la pérdida de empleo"
+   }
   },
   {
    "clave": "especiales",
    "nombre": "Casos especiales",
    "tipo": "seccion",
    "id": "s-especiales",
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y RD 1755/2007"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018) y RD 1755/2007",
+   "huella": {
+    "Si la baja es por el servicio": "8406634d3d",
+    "Riesgo durante el embarazo o la lactancia natural": "bec9aa6e0b",
+    "Otros casos": "fa0d4fddf9"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita"
+   }
   },
   {
    "clave": "abre",
    "nombre": "Cuándo me abren expediente",
    "tipo": "seccion",
    "id": "s-abre",
-   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006"
+   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006",
+   "huella": {
+    "Militar de carrera": "3656e36edb",
+    "Militar temporal": "0d3ec30eed",
+    "Recaídas": "b283e3da3b",
+    "Si es reversible": "1f9664ce5d",
+    "Quién lo abre": "a75356bf6c",
+    "¿Puedo pedir yo un reconocimiento?": "e732b097a2"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; añadido el aplazamiento por suspenso de empleo o excedencia"
+   }
   },
   {
    "clave": "expediente",
    "nombre": "Qué pasa durante el expediente",
    "tipo": "seccion",
    "id": "s-expediente",
-   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006"
+   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006",
+   "huella": {
+    "Tu situación mientras dura": "b4d17f5f6a",
+    "«Disponible»": "3e46747fbd",
+    "El expediente, paso a paso": "40b1dc75bf",
+    "Quién decide": "10b5675f15",
+    "En qué puede acabar": "a6574541af",
+    "Plazos": "22f5d78b6d",
+    "Tus derechos": "626ee1fce8",
+    "Cómo te puntúan": "42c293d6cb",
+    "Si no estás de acuerdo": "c2650a0006",
+    "Si mejoras o empeoras después": "68460a1ddc",
+    "Si eres temporal y no sigues": "9a32a6f58c",
+    "Y después, la pensión": "8a06d3d750"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; corregida la cita del grado de discapacidad (12.3), quién gestiona la pensión y matices de los coeficientes 4 y 5. «SANDE» sin norma"
+   }
   },
   {
    "clave": "destino",
    "nombre": "Mi destino al terminar",
    "tipo": "seccion",
    "id": "s-destino",
-   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006"
+   "contra": "Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006",
+   "huella": {
+    "Útil con limitaciones por el servicio": "09bb579c3d",
+    "Útil y apto, o limitaciones no derivadas del servicio": "370fd95115",
+    "En todos los casos": "2a1d876ecb",
+    "Indemnización": "d29cc670bf"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita"
+   }
   },
   {
    "clave": "regimen",
    "nombre": "Qué pensión me toca",
    "tipo": "seccion",
    "id": "s-regimen",
-   "contra": "RDL 670/1987, RD 1087/2015 y RD 71/2019"
+   "contra": "RDL 670/1987, RD 1087/2015 y RD 71/2019",
+   "huella": {
+    "¿Qué régimen te toca?": "8c449219d1",
+    "Seguir vinculado a las FAS": "4c7aa65d1c"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; completada la vinculación especial"
+   }
   },
   {
    "clave": "clases",
    "nombre": "Ingresé antes de 2011",
    "tipo": "seccion",
    "id": "s-clases",
-   "contra": "RDL 670/1987, Ley 2/2008, RD 710/2009 y RD 71/2019"
+   "contra": "RDL 670/1987, Ley 2/2008, RD 710/2009 y RD 71/2019",
+   "huella": {
+    "Pensión ordinaria (no es acto de servicio)": "adefa8317f",
+    "Si empeoras después del retiro": "305c4a7f6c",
+    "Pensión extraordinaria (acto de servicio)": "20cac6ec5d",
+    "Si eres militar temporal": "4f6a67b4a2",
+    "¿Puedo trabajar cobrando la pensión?": "7b2e5b9551"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; corregidos el INSS y lo que se cobra al dejar de trabajar"
+   }
   },
   {
    "clave": "desde2011",
    "nombre": "Ingresé desde 2011",
    "tipo": "seccion",
    "id": "s-desde2011",
-   "contra": "RD 1087/2015, RDL 8/2015, Decreto 3158/1966 y Ley 36/2011"
+   "contra": "RD 1087/2015, RDL 8/2015, Decreto 3158/1966 y Ley 36/2011",
+   "huella": {
+    "Quién hace qué": "a4fb63de54",
+    "Cómo pedirla": "7313bebf76",
+    "Plazos": "c183b4cd9c",
+    "Si te la deniegan": "ada315eb34",
+    "Cuánto se cobra": "d7a18e0fd7",
+    "Cotización mínima": "3c7fe48341",
+    "¿Puedo trabajar cobrándola?": "d8e79eb16c",
+    "Revisión": "18fccde6ac",
+    "Una excepción": "96b088254b"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; añadida la base con menos de 8 años de cotización exigida"
+   }
   },
   {
    "clave": "isfas",
    "nombre": "Ayudas del ISFAS",
    "tipo": "seccion",
    "id": "s-isfas",
-   "contra": "RDL 1/2000 y RD 1726/2007"
+   "contra": "RDL 1/2000 y RD 1726/2007",
+   "huella": {
+    "Pensión de inutilidad del ISFAS": "606fb914ef",
+    "Gran invalidez": "fc7ce9d6ba",
+    "Cuándo pedirlas": "2255b8f706",
+    "Lesiones que no te retiran": "987c3880bb"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; añadidas la expectativa de destino y el art. 82"
+   }
   },
   {
    "clave": "impuestos",
    "nombre": "Impuestos y discapacidad",
    "tipo": "seccion",
    "id": "s-impuestos",
-   "contra": "Ley 35/2006 y RDL 1/2013"
+   "contra": "Ley 35/2006 y RDL 1/2013",
+   "huella": {
+    "¿Pago IRPF por la pensión?": "5b3574ab04",
+    "Discapacidad en el IRPF": "4a770e03ae",
+    "Discapacidad fuera del IRPF": "c5e591f6e3"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; corregidos los gastos de asistencia"
+   }
   },
   {
    "clave": "norma",
@@ -227,14 +431,40 @@
    "nombre": "Toda la legislación",
    "tipo": "seccion",
    "id": "s-normas",
-   "contra": "BOE y BOD"
+   "contra": "BOE y BOD",
+   "huella": {
+    "(principio)": "4df772dfdc",
+    "La baja": "77dd3be07f",
+    "Expediente psicofísico y destino": "da8b757ebc",
+    "Pensiones de Clases Pasivas": "ad781944cf",
+    "Ingreso desde 2011: Seguridad Social": "0f26384c70",
+    "Prestaciones del ISFAS": "3b6b235517",
+    "Sueldo y ausencias": "dd8881bf94",
+    "Impuestos y discapacidad": "fe88bbda24",
+    "Sanciones y delitos": "faab34899e",
+    "Derechos, salud y recursos": "9b2bd829b2",
+    "Lo que no encontrarás aquí": "d3e5a694c3"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Las 30 normas de la lista son las 30 del archivo de textos, y su descripción coincide"
+   }
   },
   {
    "clave": "inicio",
    "nombre": "Pantalla de inicio",
    "tipo": "seccion",
    "id": "s-inicio",
-   "contra": "Las demás pantallas"
+   "contra": "Las demás pantallas",
+   "huella": {
+    "(principio)": "939c0cdf4a"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Títulos, cifras y enlaces contra cada pantalla"
+   }
   },
   {
    "clave": "caso-reglas",
@@ -251,7 +481,23 @@
     "row",
     "ev"
    ],
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2007, RD 944/2001, RD 168/2009, Orden PRE/2373/2003, RD 456/2011 y Ley 8/2006",
+   "huella": {
+    "SRC": "bf83d40fcf",
+    "MAS": "7f34faf731",
+    "casa": "ba871ba5c9",
+    "marca": "af58070370",
+    "paint": "c9872f7346",
+    "recExp": "48f3e0e1bc",
+    "falta": "3c42af0100",
+    "row": "a172ac735f",
+    "ev": "acb09c3a54"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Leído frase a frase contra los artículos que cita; probadas todas las combinaciones de respuestas y fechas de ejemplo"
+   }
   },
   {
    "clave": "plazos-reglas",
@@ -271,7 +517,26 @@
     "dia0",
     "rpinta"
    ],
-   "contra": "Ley 39/2015, art. 30, y Ley 29/1998, arts. 46 y 128"
+   "contra": "Ley 39/2015, art. 30, y Ley 29/1998, arts. 46 y 128",
+   "huella": {
+    "FES": "9bdadedeac",
+    "pascua": "c0d78ec41b",
+    "inh": "e79d847c7d",
+    "hab": "4704610ed5",
+    "habiles": "2dd6144bde",
+    "conten": "059c6303b2",
+    "addM": "5f56c095b8",
+    "addD": "f91cf2d146",
+    "dd": "872cd1f4fc",
+    "P": "a2cf9f2513",
+    "dia0": "3525c880dd",
+    "rpinta": "8bb2702d09"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Meses, días hábiles, Viernes Santo y agosto contra la Ley 39/2015, art. 30, y la Ley 29/1998, arts. 46 y 128, con fechas de ejemplo"
+   }
   },
   {
    "clave": "pension-reglas",
@@ -289,7 +554,24 @@
     "ppaint",
     "pcalc"
    ],
-   "contra": "RDL 670/1987, arts. 28 a 33 y 47; Ley 2/2008; Presupuestos (haberes y tope de 2026)"
+   "contra": "RDL 670/1987, arts. 28 a 33 y 47; Ley 2/2008; Presupuestos (haberes y tope de 2026)",
+   "huella": {
+    "HR": "e8b0e6e8b7",
+    "GN": "29b221cb51",
+    "PCT": "df232fa5aa",
+    "LIM": "ca9c5be91a",
+    "pc": "2b8e7adbe9",
+    "pe": "c03fb7905d",
+    "fullY": "e21eee9acf",
+    "trRows": "53d721bec3",
+    "ppaint": "9e31b59a46",
+    "pcalc": "f0a90788c6"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Haberes y límite contra el RD 241/2026; tabla contra el art. 31; 40 casos iguales a un cálculo hecho aparte"
+   }
   },
   {
    "clave": "parte-reglas",
@@ -301,7 +583,18 @@
     "cie10",
     "con"
    ],
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), anexo II"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), anexo II",
+   "huella": {
+    "partePDF": "1d43902458",
+    "bpinta": "bd9c763256",
+    "cie10": "57399bea93",
+    "con": "029a5391db"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Texto del PDF contra el anexo II"
+   }
   },
   {
    "clave": "escritos-reglas",
@@ -312,7 +605,17 @@
     "escritoPDF",
     "epinta"
    ],
-   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2015, RD 944/2001 y Ley 41/2002"
+   "contra": "Instrucción 1/2013 (35/2016 y 77/2018), Ley 39/2015, RD 944/2001 y Ley 41/2002",
+   "huella": {
+    "JF": "71d305f48b",
+    "escritoPDF": "2446f7f3f6",
+    "epinta": "89e33b83e2"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Citas y textos de los ocho PDF contra sus normas"
+   }
   },
   {
    "clave": "norma-l39",
@@ -1461,6 +1764,29 @@
    "sin_consolidar": true,
    "boe": {
     "posteriores": "BOE-A-2020-4554 BOE-A-2021-21653"
+   },
+   "huella": {
+    "d1": "a934e1e3eb",
+    "d2": "72b65ebcbe",
+    "d3": "fc630d6571",
+    "d4": "4b57521533",
+    "d5": "c331f06c98",
+    "d6": "a8bf5b0e81",
+    "d7": "5c670acae7",
+    "d8": "0d041e42d6",
+    "d9": "21e7c8da2a",
+    "d10": "844853ba1f",
+    "d11": "f189333e9d",
+    "d12": "f8325af8e1",
+    "d13": "95d93f6f5e",
+    "d14": "274fc49e3a",
+    "d15": "b92f2f61a3",
+    "d16": "2d466184b2"
+   },
+   "revisado": {
+    "fecha": "28/12/2026",
+    "version": "3.1",
+    "que": "Texto literal idéntico al del BOE de 2009; aviso añadido con el cambio al INSS (RDL 15/2020, disp. adicional 6.ª)"
    }
   },
   {

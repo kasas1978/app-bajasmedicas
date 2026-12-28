@@ -1,4 +1,4 @@
-const C='bajas-v17',F=['./','index.html','manifest.json','leyes.json','favicon.png','apple-touch-icon.png','icon-192.png'];
+const C='bajas-v18',F=['./','index.html','manifest.json','leyes.json','favicon.png','apple-touch-icon.png','icon-192.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'no-cache'})))));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x))))));
 /* Red primero. Sin conexión, o si la red tarda más de 4 segundos, la copia guardada */
